@@ -219,12 +219,12 @@
       border-radius: 6px;
       margin-bottom: 6px;
     }
-    .ranking-rank { font-weight: bold; font-size: 16px; width: 40px; color: #64748b; }
+    .ranking-rank { font-weight: bold; font-size: 16px; width: 45px; color: #64748b; flex-shrink: 0; }
     .ranking-rank.top-1 { color: #eab308; font-size: 18px; }
     .ranking-rank.top-2 { color: #94a3b8; font-size: 18px; }
     .ranking-rank.top-3 { color: #b45309; font-size: 18px; }
-    .ranking-name { font-weight: bold; flex-grow: 1; font-size: 15px; }
-    .ranking-lvl { font-weight: bold; color: #f59e0b; font-size: 16px; }
+    .ranking-name { font-weight: bold; flex-grow: 1; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 8px; }
+    .ranking-lvl { font-weight: bold; color: #f59e0b; font-size: 16px; flex-shrink: 0; }
 
     /* バトル画面 */
     .timer-header {
@@ -887,14 +887,17 @@
   // ============================================================================
   // 5. セーブ・月次リセット・クラウド連携・ランキング
   // ============================================================================
-  async function calculateFinalRank(finalLevel) {
+  async function calculateFinalRank(finalLevel, targetMonth) {
     try {
       const snapshot = await db.ref('users').once('value');
       if (!snapshot.exists()) return null;
       let higherCount = 0;
       snapshot.forEach(child => {
-        const lvl = child.val().level ?? 0;
-        if (lvl > finalLevel) higherCount++;
+        const val = child.val();
+        if (val && val.lastResetMonth === targetMonth) {
+          const lvl = Number(val.level) || 0;
+          if (lvl > finalLevel) higherCount++;
+        }
       });
       return higherCount + 1;
     } catch (e) {
@@ -911,11 +914,12 @@
     }
 
     if (lastResetMonth !== currentMonth) {
+      const prevMonthStr = lastResetMonth;
       const finalLevel = getUsedPoints() + points;
-      const finalRank = await calculateFinalRank(finalLevel);
+      const finalRank = await calculateFinalRank(finalLevel, prevMonthStr);
 
       monthlyHistory.unshift({
-        month: lastResetMonth,
+        month: prevMonthStr,
         level: finalLevel,
         rank: finalRank,
         wins: pvpWins,
@@ -933,7 +937,6 @@
       player.def = BASE_STATS.def;
       player.spd = BASE_STATS.spd;
 
-      const prevMonthStr = lastResetMonth;
       lastResetMonth = currentMonth;
 
       const rankMsg = finalRank ? ` (最終 ${finalRank}位)` : '';
@@ -1093,7 +1096,10 @@
     const container = document.getElementById('ranking-list-container');
     container.innerHTML = '<p style="color:#64748b;">読み込み中...</p>';
 
-    db.ref('users').orderByChild('level').limitToLast(30).once('value')
+    const currentMonth = getCurrentYearMonth();
+
+    // インデックス未設定エラーを防ぐため全件取得してJS側でフィルタ・ソート
+    db.ref('users').once('value')
       .then(snapshot => {
         if (!snapshot.exists()) {
           container.innerHTML = '<p style="color:#64748b;">まだランキングデータがありません。<br>クラウド連携すると登録されます！</p>';
@@ -1101,23 +1107,53 @@
         }
 
         const users = [];
-        snapshot.forEach(child => users.push(child.val()));
-        users.reverse();
+        snapshot.forEach(child => {
+          const val = child.val();
+          // 今月のデータのみを抽出（前月以前のデータが居座るのを防止）
+          if (val && val.lastResetMonth === currentMonth) {
+            users.push({
+              playerName: val.playerName || '勇者',
+              playerAvatar: val.playerAvatar || '🧙‍♂️',
+              level: Number(val.level) || 0
+            });
+          }
+        });
 
-        container.innerHTML = users.map((userData, index) => {
+        if (users.length === 0) {
+          container.innerHTML = '<p style="color:#64748b;">今月のランキングデータはまだありません。</p>';
+          return;
+        }
+
+        // レベルの降順で確実にソートし、上位30件を取得
+        users.sort((a, b) => b.level - a.level);
+        const topUsers = users.slice(0, 30);
+
+        container.innerHTML = '';
+        topUsers.forEach((userData, index) => {
           const rank = index + 1;
           const rankClass = rank <= 3 ? `top-${rank}` : '';
-          const name = userData.playerName || '勇者';
-          const avatar = userData.playerAvatar || '🧙‍♂️';
-          const lvl = userData.level ?? 0;
-          return `
-            <div class="ranking-item">
-              <div class="ranking-rank ${rankClass}">${rank}位</div>
-              <div class="ranking-name">${avatar} ${name}</div>
-              <div class="ranking-lvl">Lv.${lvl}</div>
-            </div>
-          `;
-        }).join('');
+
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'ranking-item';
+
+          const rankDiv = document.createElement('div');
+          rankDiv.className = `ranking-rank ${rankClass}`.trim();
+          rankDiv.textContent = `${rank}位`;
+
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'ranking-name';
+          // textContentを使うことで特殊文字による表示崩れ・XSSを防止
+          nameDiv.textContent = `${userData.playerAvatar} ${userData.playerName}`;
+
+          const lvlDiv = document.createElement('div');
+          lvlDiv.className = 'ranking-lvl';
+          lvlDiv.textContent = `Lv.${userData.level}`;
+
+          itemDiv.appendChild(rankDiv);
+          itemDiv.appendChild(nameDiv);
+          itemDiv.appendChild(lvlDiv);
+          container.appendChild(itemDiv);
+        });
       })
       .catch(err => {
         console.error("ランキング読み込みエラー:", err);
@@ -1455,7 +1491,6 @@
     };
 
     if (pattern === 0) {
-      // a² または a³（2乗は -15〜15 の0以外、3乗は 2〜5）
       const isCube = Math.random() < 0.3;
       if (isCube) {
         const base = Math.floor(Math.random() * 4) + 2;
@@ -1467,7 +1502,6 @@
         ans = Math.pow(base, 2);
       }
     } else if (pattern === 1) {
-      // (-a)² または (-a)³（2乗は -15〜15 の0以外、3乗は -5〜-2）
       const isCube = Math.random() < 0.3;
       if (isCube) {
         const base = -(Math.floor(Math.random() * 4) + 2);
@@ -1475,12 +1509,10 @@
         ans = Math.pow(base, 3);
       } else {
         const base = getRange15();
-        // 負の数なら (-a)²、正の数なら (a)² として出題
         expr = `(${base})²`;
         ans = Math.pow(base, 2);
       }
     } else if (pattern === 2) {
-      // -a² または -a³（2乗は 1〜15 と -15〜-1、3乗は 2〜5）
       const isCube = Math.random() < 0.3;
       if (isCube) {
         const base = Math.floor(Math.random() * 4) + 2;
@@ -1492,7 +1524,6 @@
         ans = -Math.pow(base, 2);
       }
     } else if (pattern === 3) {
-      // a² ± b
       const base = Math.floor(Math.random() * 7) + 2;
       const sq = base * base;
       const b = get1Digit();
@@ -1500,7 +1531,6 @@
       expr = `${base}² ${isAdd ? '+' : '-'} ${b}`;
       ans = isAdd ? sq + b : sq - b;
     } else if (pattern === 4) {
-      // -a² ± b（括弧なしの負の累乗＋加減算）
       const base = Math.floor(Math.random() * 7) + 2;
       const negSq = -(base * base);
       const b = get1Digit();
@@ -1508,7 +1538,6 @@
       expr = `-${base}² ${isAdd ? '+' : '-'} ${b}`;
       ans = isAdd ? negSq + b : negSq - b;
     } else {
-      // (-a)² ± b
       const base = -(Math.floor(Math.random() * 5) + 2);
       const sq = base * base;
       const b = get1Digit();
@@ -1527,7 +1556,6 @@
     const pattern = Math.floor(Math.random() * 2);
 
     if (pattern === 0) {
-      // 1文字代入：x = -3 のとき 4x + 5
       const xVal = getNonZeroSingleDigit();
       const a = getNonZeroSingleDigit();
       const b = getNonZeroSingleDigit();
@@ -1538,7 +1566,6 @@
       document.getElementById('problem').innerHTML =
         `<div style="font-size: 18px; color: #475569; margin-bottom: 4px;">x = ${xVal} のとき</div><div>${aStr} ${bStr}</div>`;
     } else {
-      // 2文字代入：a = 3, b = -2 のとき 2a - 3b
       const aVal = getNonZeroSingleDigit();
       const bVal = getNonZeroSingleDigit();
       const c1 = (Math.floor(Math.random() * 4) + 1) * (Math.random() < 0.5 ? 1 : -1);
@@ -1792,7 +1819,7 @@
     roomRef.once('value', snapshot => {
       if (!snapshot.exists()) return alert('部屋が見つかりません');
       const data = snapshot.val();
-      if (data.status !== 'waiting') return alert('満員またはすでに対戦中を開始しています');
+      if (data.status !== 'waiting') return alert('満員またはすでに対戦を開始しています');
 
       roomRef.update({
         status: 'playing',
