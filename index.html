@@ -142,6 +142,13 @@
 
     /* トレーニング画面 */
     .timer-display { font-size: 32px; font-weight: bold; color: #ef4444; margin: 10px 0; }
+    .lvl-list {
+      text-align: left;
+      margin: 15px 0;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
     .lvl-btn {
       display: block;
       width: 100%;
@@ -511,7 +518,7 @@
       <h2>⏱️ 30秒トレーニング</h2>
       <p style="font-size: 14px; color: #475569;">コースを選択してください（1問あたりの獲得PTが変わります）</p>
 
-      <div style="text-align: left; margin: 15px 0;">
+      <div class="lvl-list">
         <button type="button" class="lvl-btn selected" onclick="selectTrainingLevel(1)" id="lvl-btn-1">
           🌱 <strong>トレーニング 1</strong><br>
           <span class="lvl-desc">加法、減法、乗法（1問につき <b>1 PT</b>）</span>
@@ -536,6 +543,14 @@
           🌌 <strong>トレーニング 6</strong><br>
           <span class="lvl-desc">1次方程式（1問につき <b>10 PT</b>）</span>
         </button>
+        <button type="button" class="lvl-btn" onclick="selectTrainingLevel(7)" id="lvl-btn-7">
+          💥 <strong>トレーニング 7</strong><br>
+          <span class="lvl-desc">累乗と四則（1問につき <b>10 PT</b>）</span>
+        </button>
+        <button type="button" class="lvl-btn" onclick="selectTrainingLevel(8)" id="lvl-btn-8">
+          🔤 <strong>トレーニング 8</strong><br>
+          <span class="lvl-desc">式の値・代入（1問につき <b>8 PT</b>）</span>
+        </button>
       </div>
 
       <button onclick="startTraining()">スタート！</button>
@@ -550,7 +565,7 @@
       <p>正解数: <strong id="current-score" style="color:var(--primary);">0</strong> 問</p>
       
       <div style="font-size:28px; margin: 20px 0;">
-        <div id="problem" style="margin-bottom: 12px;">?</div>
+        <div id="problem" style="margin-bottom: 12px; line-height: 1.4;">?</div>
         <div id="answer-container">
           <input type="number" id="answer" autofocus>
         </div>
@@ -689,7 +704,8 @@
   // ============================================================================
   const BASE_STATS = { hp: 50, atk: 10, def: 5, spd: 10 };
   const STAT_LABELS = { hp: 'HP', atk: '攻撃力', def: '防御力', spd: '素早さ' };
-  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10 };
+  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10, 7: 10, 8: 8 };
+  const TOTAL_TRAINING_LEVELS = 8;
 
   const AVATAR_DATA = {
     '🧙‍♂️': { name: '魔法使い', abilityName: '高速詠唱', desc: '変化技の優先度を＋１する。' },
@@ -721,7 +737,7 @@
     guard_up:             { id: 'guard_up',             name: '⬆️ ガードアップ',             desc: '自分の防御力を25%アップ（重ね掛け可）', type: '変化', priority: 0 },
     speed_down:           { id: 'speed_down',           name: '⬇️ スピードダウン',           desc: '相手の素早さを25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
     power_down:           { id: 'power_down',           name: '⬇️ パワーダウン',             desc: '相手の攻撃力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
-    guard_down:           { id: 'guard_down',           name: '⬇️ ガードダウン',             desc: '相手の防御力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 }
+    guard_down:           { id: 'guard_down',           name: '⬇️ ガードダウン',           desc: '相手の防御力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 }
   };
 
   const DEFAULT_CPU_SKILLS = ['attack', 'reversal_strike', 'late_bloomer', 'regen', 'guard', 'curse', 'power_up', 'power_down'];
@@ -1386,7 +1402,7 @@
   // ============================================================================
   function selectTrainingLevel(lvl) {
     selectedLevel = lvl;
-    for (let i = 1; i <= 6; i++) {
+    for (let i = 1; i <= TOTAL_TRAINING_LEVELS; i++) {
       const btn = document.getElementById(`lvl-btn-${i}`);
       if (btn) btn.classList.toggle('selected', i === lvl);
     }
@@ -1425,7 +1441,124 @@
     });
   }
 
+  // トレーニング7：累乗と四則の問題生成
+  function generatePowerProblem() {
+    const pattern = Math.floor(Math.random() * 6);
+    let expr = '';
+    let ans = 0;
+
+    // -15〜15（0を除く）のランダムな整数を作る補助関数
+    const getRange15 = () => {
+      let n = 0;
+      while (n === 0) n = Math.floor(Math.random() * 31) - 15;
+      return n;
+    };
+
+    if (pattern === 0) {
+      // a² または a³（2乗は -15〜15 の0以外、3乗は 2〜5）
+      const isCube = Math.random() < 0.3;
+      if (isCube) {
+        const base = Math.floor(Math.random() * 4) + 2;
+        expr = `${base}³`;
+        ans = Math.pow(base, 3);
+      } else {
+        const base = getRange15();
+        expr = base < 0 ? `(${base})²` : `${base}²`;
+        ans = Math.pow(base, 2);
+      }
+    } else if (pattern === 1) {
+      // (-a)² または (-a)³（2乗は -15〜15 の0以外、3乗は -5〜-2）
+      const isCube = Math.random() < 0.3;
+      if (isCube) {
+        const base = -(Math.floor(Math.random() * 4) + 2);
+        expr = `(${base})³`;
+        ans = Math.pow(base, 3);
+      } else {
+        const base = getRange15();
+        // 負の数なら (-a)²、正の数なら (a)² として出題
+        expr = `(${base})²`;
+        ans = Math.pow(base, 2);
+      }
+    } else if (pattern === 2) {
+      // -a² または -a³（2乗は 1〜15 と -15〜-1、3乗は 2〜5）
+      const isCube = Math.random() < 0.3;
+      if (isCube) {
+        const base = Math.floor(Math.random() * 4) + 2;
+        expr = `-${base}³`;
+        ans = -Math.pow(base, 3);
+      } else {
+        const base = getRange15();
+        expr = base < 0 ? `-(${base})²` : `-${base}²`;
+        ans = -Math.pow(base, 2);
+      }
+    } else if (pattern === 3) {
+      // a² ± b
+      const base = Math.floor(Math.random() * 7) + 2;
+      const sq = base * base;
+      const b = get1Digit();
+      const isAdd = Math.random() < 0.5;
+      expr = `${base}² ${isAdd ? '+' : '-'} ${b}`;
+      ans = isAdd ? sq + b : sq - b;
+    } else if (pattern === 4) {
+      // -a² ± b（括弧なしの負の累乗＋加減算）
+      const base = Math.floor(Math.random() * 7) + 2;
+      const negSq = -(base * base);
+      const b = get1Digit();
+      const isAdd = Math.random() < 0.5;
+      expr = `-${base}² ${isAdd ? '+' : '-'} ${b}`;
+      ans = isAdd ? negSq + b : negSq - b;
+    } else {
+      // (-a)² ± b
+      const base = -(Math.floor(Math.random() * 5) + 2);
+      const sq = base * base;
+      const b = get1Digit();
+      const isAdd = Math.random() < 0.5;
+      expr = `(${base})² ${isAdd ? '+' : '-'} ${b}`;
+      ans = isAdd ? sq + b : sq - b;
+    }
+
+    currentAns = ans;
+    document.getElementById('problem').innerHTML = expr;
+    setupAnswerInput();
+  }
+
+  // トレーニング8：式の値・代入の問題生成
+  function generateSubstitutionProblem() {
+    const pattern = Math.floor(Math.random() * 2);
+
+    if (pattern === 0) {
+      // 1文字代入：x = -3 のとき 4x + 5
+      const xVal = getNonZeroSingleDigit();
+      const a = getNonZeroSingleDigit();
+      const b = getNonZeroSingleDigit();
+      const aStr = a === 1 ? 'x' : (a === -1 ? '-x' : `${a}x`);
+      const bStr = b > 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+
+      currentAns = a * xVal + b;
+      document.getElementById('problem').innerHTML =
+        `<div style="font-size: 18px; color: #475569; margin-bottom: 4px;">x = ${xVal} のとき</div><div>${aStr} ${bStr}</div>`;
+    } else {
+      // 2文字代入：a = 3, b = -2 のとき 2a - 3b
+      const aVal = getNonZeroSingleDigit();
+      const bVal = getNonZeroSingleDigit();
+      const c1 = (Math.floor(Math.random() * 4) + 1) * (Math.random() < 0.5 ? 1 : -1);
+      const c2 = (Math.floor(Math.random() * 4) + 1) * (Math.random() < 0.5 ? 1 : -1);
+
+      const c1Str = c1 === 1 ? 'a' : (c1 === -1 ? '-a' : `${c1}a`);
+      const c2Str = c2 === 1 ? '+ b' : (c2 === -1 ? '- b' : (c2 > 0 ? `+ ${c2}b` : `- ${Math.abs(c2)}b`));
+
+      currentAns = c1 * aVal + c2 * bVal;
+      document.getElementById('problem').innerHTML =
+        `<div style="font-size: 18px; color: #475569; margin-bottom: 4px;">a = ${aVal}, b = ${bVal} のとき</div><div>${c1Str} ${c2Str}</div>`;
+    }
+
+    setupAnswerInput();
+  }
+
   function generateProblem() {
+    if (selectedLevel === 7) return generatePowerProblem();
+    if (selectedLevel === 8) return generateSubstitutionProblem();
+
     const formatNum = n => n < 0 ? `(${n})` : n;
 
     // Lv5, Lv6: 1次方程式
