@@ -9,86 +9,209 @@
       --primary: #4f46e5;
       --bg: #f0f2f5;
     }
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); text-align: center; margin: 0; padding: 10px; }
-    .card { background: white; max-width: 480px; margin: 0 auto; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); box-sizing: border-box; position: relative; }
-    
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      text-align: center;
+      margin: 0;
+      padding: 10px;
+    }
+
+    .card {
+      background: white;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+      position: relative;
+    }
+
     .screen { display: none; }
     .screen.active { display: block; }
 
-    button { background: var(--primary); color: white; border: none; padding: 12px 18px; margin: 6px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: opacity 0.2s; user-select: none; }
+    /* ボタン共通スタイル */
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      margin: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: opacity 0.2s;
+      user-select: none;
+    }
     button:disabled { background: #9ca3af; cursor: not-allowed; }
     button.secondary { background: #6b7280; }
     button.danger { background: #ef4444; }
     button.success { background: #10b981; }
     button.info { background: #0284c7; }
-    
-    input[type="number"] { font-size: 18px; padding: 6px; border: 2px solid #cbd5e1; border-radius: 8px; text-align: center; width: 80px; }
-    input[type="text"] { font-size: 16px; padding: 8px; width: 180px; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; }
-    
-    .status-row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; background: #f8fafc; padding: 8px 12px; border-radius: 8px; }
+    button.warning { background: #f59e0b; }
+    button.cpu-btn { background: #4338ca; width: 100%; margin: 0; }
+
+    /* フォーム要素 */
+    input[type="number"] {
+      font-size: 18px;
+      padding: 6px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: center;
+      width: 80px;
+    }
+    input[type="text"] {
+      font-size: 16px;
+      padding: 8px;
+      width: 180px;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    /* ボックス・レイアウト */
+    .box-panel {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .room-box {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .room-box.cpu-box {
+      background: #e0e7ff;
+      border-color: #c7d2fe;
+    }
+    .menu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ホーム・キャラクター表示 */
+    .home-char-card {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .home-char-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+    .record-badge {
+      font-size: 13px;
+      color: #475569;
+      font-weight: bold;
+      background: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    /* ステータス強化画面 */
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
     .status-label { font-weight: bold; font-size: 15px; width: 80px; text-align: left; }
     .stat-input-group { display: flex; align-items: center; gap: 6px; }
     .btn-group { display: flex; gap: 4px; align-items: center; }
     .btn-small { padding: 6px 10px; font-size: 13px; margin: 0; }
     .btn-reset { padding: 6px 8px; font-size: 12px; margin: 0; background: #f59e0b; }
-    
-    .hp-bar { width: 100%; background: #e5e7eb; height: 16px; border-radius: 8px; overflow: hidden; margin: 6px 0; }
-    .hp-fill { height: 100%; background: #22c55e; transition: width 0.3s; }
-    .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
-    .cmd-btn-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
-    .cmd-btn-container button { width: 100%; margin: 0; }
-    .cmd-preview { font-size: 11px; color: #475569; margin-top: 4px; font-weight: bold; display: flex; gap: 4px; align-items: center; justify-content: center; width: 100%; }
-    
-    #log { height: 120px; overflow-y: auto; background: #1e293b; color: #f8fafc; padding: 10px; border-radius: 8px; text-align: left; font-size: 13px; line-height: 1.5; }
-    
+
+    /* トレーニング画面 */
     .timer-display { font-size: 32px; font-weight: bold; color: #ef4444; margin: 10px 0; }
-    
-    .avatar-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
-    .avatar-option { font-size: 26px; cursor: pointer; padding: 4px 8px; border: 2px solid transparent; border-radius: 8px; display: inline-block; }
-    .avatar-option.selected { border-color: var(--primary); background: #e0e7ff; }
-    
-    .char-box { position: relative; width: 48%; display: inline-block; }
-    .char-icon { font-size: 36px; line-height: 1; margin-bottom: 2px; position: relative; z-index: 1; }
-    
-    .room-box { background: #f8fafc; padding: 12px; border-radius: 8px; margin: 10px 0; border: 1px solid #e2e8f0; }
-
-    .result-banner { font-size: 48px; margin: 15px 0 5px 0; }
-    .result-title { font-size: 28px; font-weight: bold; margin-bottom: 15px; }
-
-    .lvl-btn { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 10px 14px; background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 8px; }
+    .lvl-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+    }
     .lvl-btn.selected { border-color: var(--primary); background: #e0e7ff; font-weight: bold; }
-    
-    .record-badge { font-size: 13px; color: #475569; font-weight: bold; background: #e2e8f0; padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 4px; }
-    
-    .timer-header { display: flex; justify-content: space-between; background: #1e293b; color: white; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-weight: bold; font-size: 14px; }
+    .lvl-desc { font-size: 12px; color: #64748b; }
 
+    /* 技デッキ編集画面 */
     .skill-card {
-      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 10px; margin: 8px 0;
-      text-align: left; display: flex; justify-content: space-between; align-items: center;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 0;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     .skill-card.selected { border-color: var(--primary); background: #e0e7ff; }
     .skill-title { font-weight: bold; font-size: 15px; color: #1e293b; }
 
-    /* キャラ選択画面用スタイル */
+    /* キャラ選択画面 */
     .char-select-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-      max-height: 360px; overflow-y: auto; padding: 4px; margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 4px;
+      margin-top: 10px;
     }
     .char-select-card {
-      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; padding: 10px;
-      cursor: pointer; text-align: center; transition: all 0.2s;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
     }
     .char-select-card.selected {
-      border-color: var(--primary); background: #e0e7ff; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+      border-color: var(--primary);
+      background: #e0e7ff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
     }
     .char-select-icon { font-size: 32px; display: block; margin-bottom: 4px; }
     .char-select-name { font-weight: bold; font-size: 14px; color: #1e293b; margin-bottom: 2px; }
     .char-select-ability { font-size: 11px; color: var(--primary); font-weight: bold; }
     .char-select-desc { font-size: 10px; color: #64748b; margin-top: 2px; line-height: 1.2; }
 
-    /* ランキング＆履歴表示用スタイル */
+    /* ランキング・履歴画面 */
     .ranking-list { text-align: left; margin: 15px 0; max-height: 300px; overflow-y: auto; }
-    .ranking-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; }
+    .ranking-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
     .ranking-rank { font-weight: bold; font-size: 16px; width: 40px; color: #64748b; }
     .ranking-rank.top-1 { color: #eab308; font-size: 18px; }
     .ranking-rank.top-2 { color: #94a3b8; font-size: 18px; }
@@ -96,14 +219,63 @@
     .ranking-name { font-weight: bold; flex-grow: 1; font-size: 15px; }
     .ranking-lvl { font-weight: bold; color: #f59e0b; font-size: 16px; }
 
+    /* バトル画面 */
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      background: #1e293b;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .char-box { position: relative; width: 48%; display: inline-block; }
+    .char-icon { font-size: 36px; line-height: 1; margin-bottom: 2px; position: relative; z-index: 1; }
+    .hp-bar { width: 100%; background: #e5e7eb; height: 16px; border-radius: 8px; overflow: hidden; margin: 6px 0; }
+    .hp-fill { height: 100%; background: #22c55e; transition: width 0.3s; }
+    .buff-line { font-size: 11px; color: #eab308; font-weight: bold; height: 16px; }
+
+    .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
+    .cmd-btn-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .cmd-btn-container button { width: 100%; margin: 0; }
+    .cmd-preview {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 4px;
+      font-weight: bold;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    #log {
+      height: 120px;
+      overflow-y: auto;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    .result-banner { font-size: 48px; margin: 15px 0 5px 0; }
+    .result-title { font-size: 28px; font-weight: bold; margin-bottom: 15px; }
+
+    /* バトルエフェクト */
     .fx-shake { animation: shake 0.4s ease-in-out; }
     @keyframes shake {
-      0% { transform: translateX(0); }
+      0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-12px); }
       40% { transform: translateX(12px); }
       60% { transform: translateX(-8px); }
       80% { transform: translateX(8px); }
-      100% { transform: translateX(0); }
     }
 
     .fx-overlay {
@@ -141,20 +313,30 @@
     }
 
     .fx-guard {
-      width: 50px; height: 50px; border: 4px solid #38bdf8; background: rgba(56, 189, 248, 0.3);
-      border-radius: 50%; box-shadow: 0 0 15px #38bdf8; opacity: 0; transform: scale(0.5);
+      width: 50px; height: 50px;
+      border: 4px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.3);
+      border-radius: 50%;
+      box-shadow: 0 0 15px #38bdf8;
+      opacity: 0;
+      transform: scale(0.5);
     }
     .fx-guard.active { animation: guardAnim 0.6s ease-out forwards; }
     @keyframes guardAnim {
       0% { opacity: 0; transform: scale(0.3); }
-      40% { opacity: 0.9; transform: scale(1.2); }
-      70% { opacity: 0.9; transform: scale(1.0); }
+      40%, 70% { opacity: 0.9; transform: scale(1.1); }
       100% { opacity: 0; transform: scale(1.3); }
     }
 
     .pop-text {
-      position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-      font-size: 20px; font-weight: bold; z-index: 15; opacity: 0; pointer-events: none;
+      position: absolute;
+      top: -15px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      font-weight: bold;
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
     }
     .pop-text.active { animation: popAnim 0.8s ease-out forwards; }
     @keyframes popAnim {
@@ -163,17 +345,30 @@
       100% { opacity: 0; transform: translate(-50%, -30px) scale(1); }
     }
 
+    /* モーダル */
     .modal-bg {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(15, 23, 42, 0.85); border-radius: 16px;
-      display: flex; justify-content: center; align-items: center; z-index: 100;
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 16px;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
     }
     .modal-card {
-      background: white; padding: 20px; border-radius: 12px; border: 3px solid #4f46e5;
-      width: 85%; max-width: 320px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      border: 3px solid var(--primary);
+      width: 85%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
   </style>
 
+  <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -182,7 +377,7 @@
   <div class="card">
 
     <!-- 呪い試練用ポップアップモーダル -->
-    <div id="curse-modal" class="modal-bg" style="display: none;">
+    <div id="curse-modal" class="modal-bg">
       <div class="modal-card" style="border-color: #8b5cf6;">
         <h3 style="margin: 0 0 10px 0; color: #7c3aed;">💀 呪いの解呪試練！</h3>
         <p style="font-size: 13px; color: #475569; margin: 4px 0;">時間内に解答せよ！失敗すると体力が削られる！</p>
@@ -195,7 +390,7 @@
     </div>
 
     <!-- 技の効果確認ポップアップモーダル -->
-    <div id="skill-desc-modal" class="modal-bg" style="display: none;">
+    <div id="skill-desc-modal" class="modal-bg">
       <div class="modal-card">
         <h3 id="modal-skill-title" style="margin: 0 0 10px 0; color: var(--primary);">技の名前</h3>
         <p id="modal-skill-desc" style="font-size: 14px; color: #1e293b; line-height: 1.6; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 15px; font-weight: bold;"></p>
@@ -207,22 +402,21 @@
     <div id="screen-home" class="screen active">
       <h1 style="margin-bottom: 5px;">⚔️ キソモン</h1>
       
-      <div style="background:#f8fafc; padding:12px; border-radius:8px; margin: 10px 0;">
+      <div class="box-panel">
         <div style="margin-bottom: 8px;">
           <label><strong>名前: </strong></label>
           <input type="text" id="player-name-input" value="勇者" maxlength="8" onchange="updatePlayerInfo()">
         </div>
         
-        <!-- 現在の選択キャラクター情報表示エリア -->
-        <div style="background: #ffffff; padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 6px; display: flex; align-items: center; justify-content: space-between;">
-          <div style="display: flex; align-items: center; gap: 8px; text-align: left;">
+        <div class="home-char-card">
+          <div class="home-char-info">
             <span id="home-avatar-display" style="font-size: 32px;">🧙‍♂️</span>
             <div>
               <div id="home-avatar-name" style="font-weight: bold; font-size: 14px;">魔法使い</div>
               <div id="home-avatar-skill" style="font-size: 11px; color: var(--primary); font-weight: bold;">【高速詠唱】変化技の優先度を＋１する。</div>
             </div>
           </div>
-          <button class="info" style="padding: 6px 10px; font-size: 12px; margin: 0;" onclick="showScreen('screen-character-select')">変更</button>
+          <button class="info btn-small" onclick="showScreen('screen-character-select')">変更</button>
         </div>
       </div>
 
@@ -231,18 +425,18 @@
       
       <div class="record-badge">🏆 今月の対人戦: <span id="home-pvp-wins">0</span>勝 <span id="home-pvp-losses">0</span>敗 <span id="home-pvp-draws">0</span>分</div>
 
-      <div style="background:#f8fafc; padding:12px; border-radius:8px; margin: 15px 0; text-align:left;">
+      <div class="box-panel" style="margin: 15px 0; text-align:left;">
         <strong>ステータス概要:</strong><br>
         HP: <span id="home-hp">50</span> / 攻撃: <span id="home-atk">10</span> / 防御: <span id="home-def">5</span> / 素早さ: <span id="home-spd">10</span>
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div class="menu-stack">
         <button onclick="showScreen('screen-training-ready')">⏱️ トレーニング (30秒)</button>
         <button onclick="showScreen('screen-status')">⚙️ ステータス強化</button>
         <button onclick="showScreen('screen-skills')">📖 技デッキ編集</button>
         <button onclick="showScreen('screen-battle')">⚔️ 対戦モード</button>
-        <button style="background: #0284c7;" onclick="showScreen('screen-history')">📅 月ごとの記録</button>
-        <button style="background: #f59e0b;" onclick="showScreen('screen-ranking')">🏆 レベルランキング</button>
+        <button class="info" onclick="showScreen('screen-history')">📅 月ごとの記録</button>
+        <button class="warning" onclick="showScreen('screen-ranking')">🏆 レベルランキング</button>
         <button class="secondary" onclick="showScreen('screen-save')">☁️ クラウド連携・引き継ぎ</button>
       </div>
     </div>
@@ -252,9 +446,7 @@
       <h2>🎭 キャラクター選択</h2>
       <p style="font-size: 13px; color: #64748b;">使用するキャラクターを選択してください。<br>キャラクターごとに固有のパッシブスキル（特性）を持っています。</p>
 
-      <div class="char-select-grid" id="char-select-grid">
-        <!-- JSで動的に一覧描画 -->
-      </div>
+      <div class="char-select-grid" id="char-select-grid"></div>
 
       <br>
       <button class="success" onclick="showScreen('screen-home')">決定してホームへ戻る</button>
@@ -265,9 +457,7 @@
       <h2>🏆 レベルランキング</h2>
       <p style="font-size: 13px; color: #64748b;">クラウドに連携しているプレイヤーの今月のレベルランキングです。</p>
       
-      <div id="ranking-list-container" class="ranking-list">
-        <!-- JSでランキングを挿入 -->
-      </div>
+      <div id="ranking-list-container" class="ranking-list"></div>
 
       <button class="secondary" onclick="showScreen('screen-home')">ホームへ戻る</button>
     </div>
@@ -277,9 +467,7 @@
       <h2>📅 月ごとの最終レベル記録</h2>
       <p style="font-size: 13px; color: #64748b;">過去の月で達成した最終レベルと戦績を振り返ることができます。</p>
 
-      <div id="history-list-container" class="ranking-list">
-        <!-- JSで履歴一覧を挿入 -->
-      </div>
+      <div id="history-list-container" class="ranking-list"></div>
 
       <button class="secondary" onclick="showScreen('screen-home')">ホームへ戻る</button>
     </div>
@@ -290,9 +478,7 @@
       <p style="font-size: 13px; color: #64748b;">バトルに持ち込む技を <strong>4つ</strong> 選択してください。</p>
       <p style="font-weight: bold;">選択中: <span id="selected-skills-count" style="color:var(--primary);">0</span> / 4</p>
       
-      <div id="skills-list" style="max-height: 280px; overflow-y: auto; padding: 2px;">
-        <!-- JSで動的生成 -->
-      </div>
+      <div id="skills-list" style="max-height: 280px; overflow-y: auto; padding: 2px;"></div>
 
       <br>
       <button class="success" onclick="saveSkillsAndBack()">保存して戻る</button>
@@ -311,7 +497,7 @@
         <input type="text" id="cloud-id-input" placeholder="例: user-1234" maxlength="12" style="width: 200px;">
         <div style="display: flex; justify-content: center; gap: 8px; margin-top: 10px;">
           <button class="success" onclick="registerCloudId()">🔗 IDを連携（自動保存）</button>
-          <button style="background: #0284c7;" onclick="loadFromCloud()">📥 クラウドから読込</button>
+          <button class="info" onclick="loadFromCloud()">📥 クラウドから読込</button>
         </div>
       </div>
 
@@ -328,32 +514,27 @@
       <div style="text-align: left; margin: 15px 0;">
         <button type="button" class="lvl-btn selected" onclick="selectTrainingLevel(1)" id="lvl-btn-1">
           🌱 <strong>トレーニング 1</strong><br>
-          <span style="font-size: 12px; color: #64748b;">加法、減法、乗法（1問につき <b>1 PT</b>）</span>
+          <span class="lvl-desc">加法、減法、乗法（1問につき <b>1 PT</b>）</span>
         </button>
-
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(2)" id="lvl-btn-2">
           🌿 <strong>トレーニング 2</strong><br>
-          <span style="font-size: 12px; color: #64748b;">加法、減法、乗法（1問につき <b>5 PT</b>）</span>
+          <span class="lvl-desc">加法、減法、乗法（1問につき <b>5 PT</b>）</span>
         </button>
-
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(3)" id="lvl-btn-3">
           ⚡ <strong>トレーニング 3</strong><br>
-          <span style="font-size: 12px; color: #64748b;">正負の加法、減法、乗法（1問につき <b>2 PT</b>）</span>
+          <span class="lvl-desc">正負の加法、減法、乗法（1問につき <b>2 PT</b>）</span>
         </button>
-
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(4)" id="lvl-btn-4">
           🔥 <strong>トレーニング 4</strong><br>
-          <span style="font-size: 12px; color: #64748b;">正負の加法、減法、乗法（1問につき <b>6 PT</b>）</span>
+          <span class="lvl-desc">正負の加法、減法、乗法（1問につき <b>6 PT</b>）</span>
         </button>
-
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(5)" id="lvl-btn-5">
           📐 <strong>トレーニング 5</strong><br>
-          <span style="font-size: 12px; color: #64748b;">1次方程式（1問につき <b>5 PT</b>）</span>
+          <span class="lvl-desc">1次方程式（1問につき <b>5 PT</b>）</span>
         </button>
-
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(6)" id="lvl-btn-6">
           🌌 <strong>トレーニング 6</strong><br>
-          <span style="font-size: 12px; color: #64748b;">1次方程式（1問につき <b>10 PT</b>）</span>
+          <span class="lvl-desc">1次方程式（1問につき <b>10 PT</b>）</span>
         </button>
       </div>
 
@@ -392,59 +573,16 @@
     <!-- 3. ステータス強化 -->
     <div id="screen-status" class="screen">
       <h2>⚙️ ステータス強化</h2>
-      <div style="background: #f8fafc; padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e2e8f0;">
+      <div class="room-box">
         <p style="margin: 4px 0; font-size: 15px;">手持ちポイント: <strong id="status-pt" style="font-size:22px; color:var(--primary);">0</strong> PT</p>
         <p style="margin: 4px 0; font-size: 15px;">付与済みポイント: <strong id="used-pt" style="font-size:22px; color:#f59e0b;">0</strong> PT</p>
       </div>
       <p style="font-size: 12px; color: #64748b;">※ ボタン操作（長押し対応）のほか、数値を直接入力して調整できます</p>
       
-      <div class="status-row">
-        <span class="status-label">HP</span>
-        <div class="stat-input-group">
-          <input type="number" id="input-hp" onchange="onStatInputChange('hp')" oninput="onStatInputChange('hp')">
-        </div>
-        <div class="btn-group">
-          <button class="btn-small danger" onmousedown="startHoldStat('sub', 'hp')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('sub', 'hp')" ontouchend="stopHoldStat()">-</button>
-          <button class="btn-small" onmousedown="startHoldStat('add', 'hp')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('add', 'hp')" ontouchend="stopHoldStat()">+</button>
-          <button class="btn-reset" onclick="resetStat('hp')">リセット</button>
-        </div>
-      </div>
-      <div class="status-row">
-        <span class="status-label">攻撃力</span>
-        <div class="stat-input-group">
-          <input type="number" id="input-atk" onchange="onStatInputChange('atk')" oninput="onStatInputChange('atk')">
-        </div>
-        <div class="btn-group">
-          <button class="btn-small danger" onmousedown="startHoldStat('sub', 'atk')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('sub', 'atk')" ontouchend="stopHoldStat()">-</button>
-          <button class="btn-small" onmousedown="startHoldStat('add', 'atk')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('add', 'atk')" ontouchend="stopHoldStat()">+</button>
-          <button class="btn-reset" onclick="resetStat('atk')">リセット</button>
-        </div>
-      </div>
-      <div class="status-row">
-        <span class="status-label">防御力</span>
-        <div class="stat-input-group">
-          <input type="number" id="input-def" onchange="onStatInputChange('def')" oninput="onStatInputChange('def')">
-        </div>
-        <div class="btn-group">
-          <button class="btn-small danger" onmousedown="startHoldStat('sub', 'def')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('sub', 'def')" ontouchend="stopHoldStat()">-</button>
-          <button class="btn-small" onmousedown="startHoldStat('add', 'def')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('add', 'def')" ontouchend="stopHoldStat()">+</button>
-          <button class="btn-reset" onclick="resetStat('def')">リセット</button>
-        </div>
-      </div>
-      <div class="status-row">
-        <span class="status-label">素早さ</span>
-        <div class="stat-input-group">
-          <input type="number" id="input-spd" onchange="onStatInputChange('spd')" oninput="onStatInputChange('spd')">
-        </div>
-        <div class="btn-group">
-          <button class="btn-small danger" onmousedown="startHoldStat('sub', 'spd')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('sub', 'spd')" ontouchend="stopHoldStat()">-</button>
-          <button class="btn-small" onmousedown="startHoldStat('add', 'spd')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()" ontouchstart="startHoldStat('add', 'spd')" ontouchend="stopHoldStat()">+</button>
-          <button class="btn-reset" onclick="resetStat('spd')">リセット</button>
-        </div>
-      </div>
+      <div id="status-rows-container"></div>
 
       <div style="margin-top: 15px; display: flex; gap: 8px; justify-content: center;">
-        <button style="background: #f59e0b; font-size: 14px; padding: 10px 14px;" onclick="resetAllStats()">🔄 全ステータス全リセット</button>
+        <button class="warning" style="font-size: 14px; padding: 10px 14px;" onclick="resetAllStats()">🔄 全ステータス全リセット</button>
         <button class="secondary" style="font-size: 14px; padding: 10px 14px;" onclick="showScreen('screen-home')">ホームへ戻る</button>
       </div>
     </div>
@@ -458,14 +596,14 @@
           <span class="record-badge">🏆 今月の対人戦戦績: <span id="battle-pvp-wins">0</span>勝 <span id="battle-pvp-losses">0</span>敗 <span id="battle-pvp-draws">0</span>分</span>
         </div>
 
-        <div class="room-box" style="background: #e0e7ff; border-color: #c7d2fe;">
+        <div class="room-box cpu-box">
           <label style="font-weight: bold; display: block; margin-bottom: 5px;">🤖 CPUのレベル設定（付与PT）</label>
           <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 10px;">
             <span>Lv.</span>
             <input type="number" id="cpu-level-input" value="10" min="1" style="width: 100px;" onchange="updateCpuLevel()">
             <span>（<span id="cpu-pt-text">10</span> PT分強化）</span>
           </div>
-          <button style="background: #4338ca; width: 100%; margin: 0;" onclick="startCpuBattle()">🤖 このレベルのCPUと対戦</button>
+          <button class="cpu-btn" onclick="startCpuBattle()">🤖 このレベルのCPUと対戦</button>
         </div>
 
         <p style="margin: 10px 0; color: #64748b; font-size: 13px;">— またはオンライン対戦 —</p>
@@ -484,7 +622,6 @@
       </div>
 
       <div id="battle-area" style="display:none; margin-top:15px;">
-        
         <div class="timer-header">
           <span>⏱️ 戦闘制限: <span id="match-timer-text" style="color:#fa8c16;">3:00</span></span>
           <span>⏳ 選択時間: <span id="turn-timer-text" style="color:#f5222d;">20</span>秒</span>
@@ -498,7 +635,7 @@
             <strong id="p-display-name">勇者</strong>
             <div class="hp-bar"><div id="p-hp-bar" class="hp-fill" style="width:100%;"></div></div>
             <span id="p-hp-text">50/50</span>
-            <div id="p-status-buff" style="font-size:11px; color:#eab308; font-weight:bold; height:16px;"></div>
+            <div id="p-status-buff" class="buff-line"></div>
           </div>
 
           <div id="e-box" class="char-box">
@@ -508,18 +645,17 @@
             <strong id="e-name">対戦相手</strong>
             <div class="hp-bar"><div id="e-hp-bar" class="hp-fill" style="width:100%;"></div></div>
             <span id="e-hp-text">100%</span>
-            <div id="e-status-buff" style="font-size:11px; color:#eab308; font-weight:bold; height:16px;"></div>
+            <div id="e-status-buff" class="buff-line"></div>
           </div>
         </div>
 
-        <!-- 選択された4つの技を動的に描画 -->
         <div class="cmd-grid" id="battle-cmd-grid"></div>
 
         <div style="margin-top: 10px;">
           <button id="btn-surrender" class="secondary" style="width:100%; font-size:14px; padding:8px 0; margin:0;" onclick="surrender()">🏳️ 降参する</button>
         </div>
 
-        <div id="log" style="margin-top: 12px;"></div>
+        <div id="log"></div>
       </div>
 
       <br>
@@ -548,68 +684,51 @@
   </div>
 
 <script>
-  // --- ログ出力関数 ---
-  function logMsg(msg) {
-    const logEl = document.getElementById('log');
-    if (!logEl) return;
-    logEl.innerHTML += `<div>${msg}</div>`;
-    logEl.scrollTop = logEl.scrollHeight;
-  }
+  // ============================================================================
+  // 1. 定数・マスターデータ定義
+  // ============================================================================
+  const BASE_STATS = { hp: 50, atk: 10, def: 5, spd: 10 };
+  const STAT_LABELS = { hp: 'HP', atk: '攻撃力', def: '防御力', spd: '素早さ' };
+  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10 };
 
-  // --- キャラクター＆固有パッシブ能力定義 ---
   const AVATAR_DATA = {
     '🧙‍♂️': { name: '魔法使い', abilityName: '高速詠唱', desc: '変化技の優先度を＋１する。' },
-    '🥷': { name: '忍者', abilityName: '神出鬼没', desc: '毎ターン20％の確率で相手の技を回避する。' },
-    '😈': { name: '悪魔', abilityName: '悪魔の契り', desc: '解呪の制限時間が1秒になる。バトル開始時相手を「のろい」にする。' },
-    '🤖': { name: 'ロボット', abilityName: '堅牢装甲', desc: 'HPが75%以上の時、必ず１耐える。' },
-    '🐱': { name: 'キャット', abilityName: 'きまぐれ', desc: '毎ターン20％の確率で素早さと優先度に関係なく、相手より先に行動する。' },
-    '🐲': { name: 'ドラゴン', abilityName: '竜の威圧', desc: '毎ターン10％の確率で相手は技が出せなくなる。' }
+    '🥷':   { name: '忍者',     abilityName: '神出鬼没', desc: '毎ターン20％の確率で相手の技を回避する。' },
+    '😈':   { name: '悪魔',     abilityName: '悪魔の契り', desc: '解呪の制限時間が1秒になる。バトル開始時相手を「のろい」にする。' },
+    '🤖':   { name: 'ロボット', abilityName: '堅牢装甲', desc: 'HPが75%以上の時、必ず１耐える。' },
+    '🐱':   { name: 'キャット', abilityName: 'きまぐれ', desc: '毎ターン20％の確率で素早さと優先度に関係なく、相手より先に行動する。' },
+    '🐲':   { name: 'ドラゴン', abilityName: '竜の威圧', desc: '毎ターン10％の確率で相手は技が出せなくなる。' }
   };
 
-  // --- 技の定義データ ---
   const SKILLS = {
-    attack:                 { id: 'attack',                 name: '⚔️ こうげき',                 desc: '自分の攻撃力ー相手の防御力', type: '攻撃', priority: 0 },
-    first_attack:           { id: 'first_attack',           name: '⚡ 先制攻撃',                 desc: '先制で、自分の攻撃力70%ー相手の防御力', type: '攻撃', priority: 1 },
-    life_burst:             { id: 'life_burst',             name: '💥 ライフバースト',           desc: '自分の最大HP20%を削り、削った分を相手の防御力を無視して与える', type: '攻撃', priority: 0 },
-    reversal_strike:        { id: 'reversal_strike',        name: '🔄 逆転の一撃',               desc: '自分の攻撃力×（相手の攻撃力÷自分の攻撃力）ー相手の防御力', type: '攻撃', priority: 0 },
-    late_bloomer:           { id: 'late_bloomer',           name: '🌸 遅咲き',                   desc: '自分の攻撃力×（相手の素早さ÷自分の素早さ）ー相手の防御力', type: '攻撃', priority: 0 },
-    royal_straight_flush:   { id: 'royal_straight_flush',   name: '🃏 ロイヤルストレートフラッシュ', desc: '超低確率の一撃必殺技（成功率1%）', type: '攻撃', priority: 0 },
-    counter:                { id: 'counter',                name: '↩️ カウンター',               desc: '後攻で、受けたダメージ＋自分の防御力ー相手の防御力', type: '攻撃', priority: -1 },
-    curse:                  { id: 'curse',                  name: '💀 のろい',                   desc: '指定ターンの間、毎ターン最大HPの1/8を削る。かつ、計算問題を与え不正解ならさらに最大HPの1/8を削る', type: '攻撃', priority: 0 },
-    heal:                   { id: 'heal',                   name: '🧪 かいふく',                 desc: '最大HPの20%を回復', type: '特殊', priority: 0 },
-    regen:                  { id: 'regen',                  name: '💖 リジェネ',                 desc: '3ターンの間、毎ターンHPを10%回復', type: '特殊', priority: 0 },
-    charge:                 { id: 'charge',                 name: '🔥 溜める',                   desc: '次の攻撃力を2倍', type: '特殊', priority: 0 },
-    guard:                  { id: 'guard',                  name: '🛡️ まもる',                   desc: '先制で攻撃を無効化', type: '特殊', priority: 2 },
-    speed_swap:             { id: 'speed_swap',             name: '🔀 スピードスワップ',         desc: '3ターンの間、自分と相手の素早さを入れかえる', type: '変化', priority: 0 },
-    power_swap:             { id: 'power_swap',             name: '🔀 パワースワップ',           desc: '3ターンの間、自分と相手の攻撃力を入れかえる', type: '変化', priority: 0 },
-    guard_swap:             { id: 'guard_swap',             name: '🔀 ガードスワップ',           desc: '3ターンの間、自分と相手の防御力を入れかえる', type: '変化', priority: 0 },
-    speed_up:               { id: 'speed_up',               name: '⬆️ スピードアップ',           desc: '自分の素早さを25%アップ（重ね掛け可）', type: '変化', priority: 0 },
-    power_up:               { id: 'power_up',               name: '⬆️ パワーアップ',             desc: '自分の攻撃力を25%アップ（重ね掛け可）', type: '変化', priority: 0 },
-    guard_up:               { id: 'guard_up',               name: '⬆️ ガードアップ',             desc: '自分の防御力を25%アップ（重ね掛け可）', type: '変化', priority: 0 },
-    speed_down:             { id: 'speed_down',             name: '⬇️ スピードダウン',           desc: '相手の素早さを25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
-    power_down:             { id: 'power_down',             name: '⬇️ パワーダウン',             desc: '相手の攻撃力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
-    guard_down:             { id: 'guard_down',             name: '⬇️ ガードダウン',             desc: '相手の防御力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 }
+    attack:               { id: 'attack',               name: '⚔️ こうげき',                 desc: '自分の攻撃力ー相手の防御力', type: '攻撃', priority: 0 },
+    first_attack:         { id: 'first_attack',         name: '⚡ 先制攻撃',                 desc: '先制で、自分の攻撃力70%ー相手の防御力', type: '攻撃', priority: 1 },
+    life_burst:           { id: 'life_burst',           name: '💥 ライフバースト',           desc: '自分の最大HP20%を削り、削った分を相手の防御力を無視して与える', type: '攻撃', priority: 0 },
+    reversal_strike:      { id: 'reversal_strike',      name: '🔄 逆転の一撃',               desc: '自分の攻撃力×（相手の攻撃力÷自分の攻撃力）ー相手の防御力', type: '攻撃', priority: 0 },
+    late_bloomer:         { id: 'late_bloomer',         name: '🌸 遅咲き',                   desc: '自分の攻撃力×（相手の素早さ÷自分の素早さ）ー相手の防御力', type: '攻撃', priority: 0 },
+    royal_straight_flush: { id: 'royal_straight_flush', name: '🃏 ロイヤルストレートフラッシュ', desc: '超低確率の一撃必殺技（成功率1%）', type: '攻撃', priority: 0 },
+    counter:              { id: 'counter',              name: '↩️ カウンター',               desc: '後攻で、受けたダメージ＋自分の防御力ー相手の防御力', type: '攻撃', priority: -1 },
+    curse:                { id: 'curse',                name: '💀 のろい',                   desc: '指定ターンの間、毎ターン最大HPの1/8を削る。かつ、計算問題を与え不正解ならさらに最大HPの1/8を削る', type: '攻撃', priority: 0 },
+    heal:                 { id: 'heal',                 name: '🧪 かいふく',                 desc: '最大HPの20%を回復', type: '特殊', priority: 0 },
+    regen:                { id: 'regen',                name: '💖 リジェネ',                 desc: '3ターンの間、毎ターンHPを10%回復', type: '特殊', priority: 0 },
+    charge:               { id: 'charge',               name: '🔥 溜める',                   desc: '次の攻撃力を2倍', type: '特殊', priority: 0 },
+    guard:                { id: 'guard',                name: '🛡️ まもる',                   desc: '先制で攻撃を無効化', type: '特殊', priority: 2 },
+    speed_swap:           { id: 'speed_swap',           name: '🔀 スピードスワップ',         desc: '3ターンの間、自分と相手の素早さを入れかえる', type: '変化', priority: 0 },
+    power_swap:           { id: 'power_swap',           name: '🔀 パワースワップ',           desc: '3ターンの間、自分と相手の攻撃力を入れかえる', type: '変化', priority: 0 },
+    guard_swap:           { id: 'guard_swap',           name: '🔀 ガードスワップ',           desc: '3ターンの間、自分と相手の防御力を入れかえる', type: '変化', priority: 0 },
+    speed_up:             { id: 'speed_up',             name: '⬆️ スピードアップ',           desc: '自分の素早さを25%アップ（重ね掛け可）', type: '変化', priority: 0 },
+    power_up:             { id: 'power_up',             name: '⬆️ パワーアップ',             desc: '自分の攻撃力を25%アップ（重ね掛け可）', type: '変化', priority: 0 },
+    guard_up:             { id: 'guard_up',             name: '⬆️ ガードアップ',             desc: '自分の防御力を25%アップ（重ね掛け可）', type: '変化', priority: 0 },
+    speed_down:           { id: 'speed_down',           name: '⬇️ スピードダウン',           desc: '相手の素早さを25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
+    power_down:           { id: 'power_down',           name: '⬇️ パワーダウン',             desc: '相手の攻撃力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
+    guard_down:           { id: 'guard_down',           name: '⬇️ ガードダウン',             desc: '相手の防御力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 }
   };
 
-  function formatPriority(priority) {
-    return priority > 0 ? `+${priority}` : `${priority}`;
-  }
+  const DEFAULT_CPU_SKILLS = ['attack', 'reversal_strike', 'late_bloomer', 'regen', 'guard', 'curse', 'power_up', 'power_down'];
 
-  function showSkillDescModal(skillId, event) {
-    if (event) event.stopPropagation();
-    const skill = SKILLS[skillId];
-    if (!skill) return;
-    document.getElementById('modal-skill-title').innerText = skill.name;
-    document.getElementById('modal-skill-desc').innerText = `【分類: ${skill.type}】\n${skill.desc}（優先度: ${formatPriority(skill.priority)}）`;
-    document.getElementById('skill-desc-modal').style.display = 'flex';
-  }
-
-  function closeSkillDescModal() {
-    document.getElementById('skill-desc-modal').style.display = 'none';
-  }
-
-  let selectedSkills = ['attack', 'heal', 'charge', 'guard'];
-
+  // ============================================================================
+  // 2. Firebase 初期化
+  // ============================================================================
   const firebaseConfig = {
     apiKey: "AIzaSyDV-djYmRPSfCV8NHitKoorCztH3LqLeI8",
     authDomain: "kisomon-ddfb8.firebaseapp.com",
@@ -619,16 +738,16 @@
     messagingSenderId: "661403943554",
     appId: "1:661403943554:web:0b319cedcec300d26a2a9b"
   };
-    
+
   if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
   }
-
-  const auth = firebase.auth();
-  auth.signInAnonymously().catch(error => console.error("匿名認証エラー:", error));
-
+  firebase.auth().signInAnonymously().catch(error => console.error("匿名認証エラー:", error));
   const db = firebase.database();
 
+  // ============================================================================
+  // 3. ゲーム状態管理
+  // ============================================================================
   let points = 0;
   let pvpWins = 0;
   let pvpLosses = 0;
@@ -636,33 +755,25 @@
   let monthlyHistory = [];
   let lastResetMonth = "";
 
+  let playerName = "勇者";
+  let playerAvatar = "🧙‍♂️";
+  let selectedSkills = ['attack', 'heal', 'charge', 'guard'];
+
+  // トレーニング状態
   let currentAns = 0;
   let timerInterval = null;
   let timeLeft = 30;
   let trainingScore = 0;
   let selectedLevel = 1;
 
-  let playerName = "勇者";
-  let playerAvatar = "🧙‍♂️";
-  let turnCount = 1;
+  // ステータス長押し制御
+  let holdTimeout = null;
+  let holdInterval = null;
 
-  const BASE_STATS = { hp: 50, atk: 10, def: 5, spd: 10 };
-  const player = { 
-    ...BASE_STATS, maxHp: 50, hp: 50, lastAction: '', isCharged: false, isGuarding: false, turnDamageTaken: 0, curseTurns: 0, regenTurns: 0,
-    atkUpCount: 0, defUpCount: 0, spdUpCount: 0,
-    atkDownCount: 0, defDownCount: 0, spdDownCount: 0,
-    swapAtkTurns: 0, swapDefTurns: 0, swapSpdTurns: 0
-  };
-  let enemy = { 
-    name: '', avatar: '🐉', maxHp: 0, hp: 0, atk: 0, def: 0, spd: 0, lastAction: '', isCharged: false, isGuarding: false, turnDamageTaken: 0, curseTurns: 0, regenTurns: 0,
-    atkUpCount: 0, defUpCount: 0, spdUpCount: 0,
-    atkDownCount: 0, defDownCount: 0, spdDownCount: 0,
-    swapAtkTurns: 0, swapDefTurns: 0, swapSpdTurns: 0,
-    selectedSkills: ['attack', 'reversal_strike', 'late_bloomer', 'regen', 'guard', 'curse', 'power_up', 'power_down'] 
-  };
+  // バトル状態
+  let turnCount = 1;
   let inBattle = false;
   let isCpuBattle = false;
-
   let currentRoomCode = null;
   let myRole = null;
   let roomRef = null;
@@ -676,16 +787,70 @@
   let curseTimeLeft = 3;
   let curseAns = 0;
 
-  let holdTimeout = null;
-  let holdInterval = null;
+  function createBattleUnit(overrides = {}) {
+    return {
+      name: '',
+      avatar: '🧙‍♂️',
+      maxHp: BASE_STATS.hp,
+      hp: BASE_STATS.hp,
+      atk: BASE_STATS.atk,
+      def: BASE_STATS.def,
+      spd: BASE_STATS.spd,
+      lastAction: '',
+      isCharged: false,
+      isGuarding: false,
+      turnDamageTaken: 0,
+      curseTurns: 0,
+      regenTurns: 0,
+      atkUpCount: 0,
+      defUpCount: 0,
+      spdUpCount: 0,
+      atkDownCount: 0,
+      defDownCount: 0,
+      spdDownCount: 0,
+      swapAtkTurns: 0,
+      swapDefTurns: 0,
+      swapSpdTurns: 0,
+      selectedSkills: [],
+      ...overrides
+    };
+  }
 
-  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10 };
+  const player = createBattleUnit({ name: playerName, avatar: playerAvatar });
+  let enemy = createBattleUnit({ avatar: '🐉', maxHp: 0, hp: 0, atk: 0, def: 0, spd: 0, selectedSkills: DEFAULT_CPU_SKILLS });
+
+  // ============================================================================
+  // 4. 汎用ユーティリティ・計算関数
+  // ============================================================================
+  function logMsg(msg) {
+    const logEl = document.getElementById('log');
+    if (!logEl) return;
+    logEl.innerHTML += `<div>${msg}</div>`;
+    logEl.scrollTop = logEl.scrollHeight;
+  }
 
   function getCurrentYearMonth() {
     const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    return `${yyyy}-${mm}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function getUsedPoints() {
+    return (player.maxHp - BASE_STATS.hp) +
+           (player.atk - BASE_STATS.atk) +
+           (player.def - BASE_STATS.def) +
+           (player.spd - BASE_STATS.spd);
+  }
+
+  function formatPriority(priority) {
+    return priority > 0 ? `+${priority}` : `${priority}`;
+  }
+
+  function get1Digit() { return Math.floor(Math.random() * 9) + 1; }
+  function get2Digit() { return Math.floor(Math.random() * 90) + 10; }
+  function getNonZeroSingleDigit() {
+    let num = 0;
+    while (num === 0) num = Math.floor(Math.random() * 19) - 9;
+    return num;
   }
 
   function getEffectiveStat(unit, statType, otherUnit) {
@@ -697,58 +862,23 @@
       base = otherUnit[statType];
     }
 
-    let upCount = statType === 'atk' ? unit.atkUpCount : (statType === 'def' ? unit.defUpCount : unit.spdUpCount);
-    let downCount = statType === 'atk' ? unit.atkDownCount : (statType === 'def' ? unit.defDownCount : unit.spdDownCount);
-
-    let val = Math.floor(base * Math.pow(1.25, upCount) * Math.pow(0.75, downCount));
+    const upCount = unit[`${statType}UpCount`];
+    const downCount = unit[`${statType}DownCount`];
+    const val = Math.floor(base * Math.pow(1.25, upCount) * Math.pow(0.75, downCount));
     return Math.max(1, val);
   }
 
-  function playEffect(targetSide, effectType, popText = '', popColor = '#ef4444') {
-    const boxEl = document.getElementById(targetSide === 'player' ? 'p-box' : 'e-box');
-    const fxOverlay = document.getElementById(targetSide === 'player' ? 'p-fx' : 'e-fx');
-    const popEl = document.getElementById(targetSide === 'player' ? 'p-pop' : 'e-pop');
-
-    if (!fxOverlay || !boxEl) return;
-
-    fxOverlay.innerHTML = '';
-    boxEl.classList.remove('fx-shake');
-
-    if (effectType === 'shake') {
-      void boxEl.offsetWidth;
-      boxEl.classList.add('fx-shake');
-    }
-
-    if (effectType === 'slash') {
-      fxOverlay.innerHTML = '<div class="fx-slash active">⚔️</div>';
-    } else if (effectType === 'heal') {
-      fxOverlay.innerHTML = '<div class="fx-heal active">✨</div>';
-    } else if (effectType === 'charge') {
-      fxOverlay.innerHTML = '<div class="fx-charge active">🔥</div>';
-    } else if (effectType === 'guard') {
-      fxOverlay.innerHTML = '<div class="fx-guard active"></div>';
-    }
-
-    if (popText !== '' && popEl) {
-      popEl.innerText = popText;
-      popEl.style.color = popColor;
-      popEl.classList.remove('active');
-      void popEl.offsetWidth;
-      popEl.classList.add('active');
-    }
-  }
-
+  // ============================================================================
+  // 5. セーブ・月次リセット・クラウド連携・ランキング
+  // ============================================================================
   async function calculateFinalRank(finalLevel) {
     try {
       const snapshot = await db.ref('users').once('value');
       if (!snapshot.exists()) return null;
       let higherCount = 0;
       snapshot.forEach(child => {
-        const userData = child.val();
-        const lvl = userData.level !== undefined ? userData.level : 0;
-        if (lvl > finalLevel) {
-          higherCount++;
-        }
+        const lvl = child.val().level ?? 0;
+        if (lvl > finalLevel) higherCount++;
       });
       return higherCount + 1;
     } catch (e) {
@@ -765,12 +895,7 @@
     }
 
     if (lastResetMonth !== currentMonth) {
-      const usedPoints = (player.maxHp - BASE_STATS.hp) + 
-                         (player.atk - BASE_STATS.atk) + 
-                         (player.def - BASE_STATS.def) + 
-                         (player.spd - BASE_STATS.spd);
-      const finalLevel = usedPoints + points;
-
+      const finalLevel = getUsedPoints() + points;
       const finalRank = await calculateFinalRank(finalLevel);
 
       monthlyHistory.unshift({
@@ -794,31 +919,51 @@
 
       const prevMonthStr = lastResetMonth;
       lastResetMonth = currentMonth;
-      
+
       const rankMsg = finalRank ? ` (最終 ${finalRank}位)` : '';
       alert(`🗓️ 月が変わったためレベルとポイントがリセットされました！\n前月(${prevMonthStr})の最終記録: Lv.${finalLevel}${rankMsg}`);
     }
   }
 
+  function applyLoadedSaveData(data) {
+    playerName = data.playerName || "勇者";
+    playerAvatar = data.playerAvatar || "🧙‍♂️";
+    points = data.points || 0;
+    pvpWins = data.pvpWins || 0;
+    pvpLosses = data.pvpLosses || 0;
+    pvpDraws = data.pvpDraws || 0;
+    monthlyHistory = data.monthlyHistory || [];
+    lastResetMonth = data.lastResetMonth || getCurrentYearMonth();
+
+    if (Array.isArray(data.selectedSkills)) {
+      selectedSkills = data.selectedSkills;
+    }
+
+    if (data.stats) {
+      player.maxHp = data.stats.maxHp || BASE_STATS.hp;
+      player.hp = player.maxHp;
+      player.atk = data.stats.atk || BASE_STATS.atk;
+      player.def = data.stats.def || BASE_STATS.def;
+      player.spd = data.stats.spd || BASE_STATS.spd;
+    }
+
+    document.getElementById('player-name-input').value = playerName;
+    selectAvatar(playerAvatar, false);
+  }
+
   function saveData() {
     checkAndResetMonthlyData().then(() => {
-      const usedPoints = (player.maxHp - BASE_STATS.hp) + 
-                         (player.atk - BASE_STATS.atk) + 
-                         (player.def - BASE_STATS.def) + 
-                         (player.spd - BASE_STATS.spd);
-      const calculatedLevel = usedPoints + points;
-
       const saveDataObj = {
-        playerName: playerName,
-        playerAvatar: playerAvatar,
-        level: calculatedLevel,
-        points: points,
-        pvpWins: pvpWins,
-        pvpLosses: pvpLosses,
-        pvpDraws: pvpDraws,
-        selectedSkills: selectedSkills,
-        monthlyHistory: monthlyHistory,
-        lastResetMonth: lastResetMonth,
+        playerName,
+        playerAvatar,
+        level: getUsedPoints() + points,
+        points,
+        pvpWins,
+        pvpLosses,
+        pvpDraws,
+        selectedSkills,
+        monthlyHistory,
+        lastResetMonth,
         stats: {
           maxHp: player.maxHp,
           atk: player.atk,
@@ -841,51 +986,27 @@
 
   function loadLocal() {
     const raw = localStorage.getItem('kisomon_local_save');
-    if (raw) {
-      try {
-        const data = JSON.parse(raw);
-        playerName = data.playerName || "勇者";
-        playerAvatar = data.playerAvatar || "🧙‍♂️";
-        points = data.points || 0;
-        pvpWins = data.pvpWins || 0;
-        pvpLosses = data.pvpLosses || 0;
-        pvpDraws = data.pvpDraws || 0;
-        monthlyHistory = data.monthlyHistory || [];
-        lastResetMonth = data.lastResetMonth || getCurrentYearMonth();
-
-        if (data.selectedSkills && Array.isArray(data.selectedSkills)) {
-          selectedSkills = data.selectedSkills;
-        }
-
-        if (data.stats) {
-          player.maxHp = data.stats.maxHp || BASE_STATS.hp;
-          player.hp = player.maxHp;
-          player.atk = data.stats.atk || BASE_STATS.atk;
-          player.def = data.stats.def || BASE_STATS.def;
-          player.spd = data.stats.spd || BASE_STATS.spd;
-        }
-        document.getElementById('player-name-input').value = playerName;
-        selectAvatar(playerAvatar, false);
-
-        checkAndResetMonthlyData().then(() => saveData());
-      } catch(e) {
-        console.error("Local save load failed", e);
-      }
-    } else {
+    if (!raw) {
       lastResetMonth = getCurrentYearMonth();
+      return;
+    }
+    try {
+      applyLoadedSaveData(JSON.parse(raw));
+      checkAndResetMonthlyData().then(() => saveData());
+    } catch (e) {
+      console.error("Local save load failed", e);
     }
   }
 
   function registerCloudId() {
     const userId = document.getElementById('cloud-id-input').value.trim();
     const msg = document.getElementById('save-msg');
-    
+
     if (!userId) {
       msg.style.color = '#ef4444';
       msg.innerText = '⚠️ 引き継ぎ用IDを入力してください';
       return;
     }
-
     if (!/^[a-zA-Z0-9_-]+$/.test(userId)) {
       msg.style.color = '#ef4444';
       msg.innerText = '⚠️ IDには半角英数字とハイフン(-)、アンダースコア(_)のみ使用できます';
@@ -911,7 +1032,6 @@
         } else {
           localStorage.setItem('kisomon_cloud_id', userId);
           saveData();
-
           msg.style.color = '#22c55e';
           msg.innerText = `✅ ID「${userId}」と連携しました！今後は自動でクラウド保存されます。`;
         }
@@ -938,30 +1058,7 @@
           msg.innerText = '❌ 指定したIDのデータが見つかりません';
           return;
         }
-        const data = snapshot.val();
-        playerName = data.playerName || "勇者";
-        playerAvatar = data.playerAvatar || "🧙‍♂️";
-        points = data.points || 0;
-        pvpWins = data.pvpWins || 0;
-        pvpLosses = data.pvpLosses || 0;
-        pvpDraws = data.pvpDraws || 0;
-        monthlyHistory = data.monthlyHistory || [];
-        lastResetMonth = data.lastResetMonth || getCurrentYearMonth();
-
-        if (data.selectedSkills && Array.isArray(data.selectedSkills)) {
-          selectedSkills = data.selectedSkills;
-        }
-
-        if (data.stats) {
-          player.maxHp = data.stats.maxHp || BASE_STATS.hp;
-          player.hp = player.maxHp;
-          player.atk = data.stats.atk || BASE_STATS.atk;
-          player.def = data.stats.def || BASE_STATS.def;
-          player.spd = data.stats.spd || BASE_STATS.spd;
-        }
-        document.getElementById('player-name-input').value = playerName;
-        selectAvatar(playerAvatar, false);
-
+        applyLoadedSaveData(snapshot.val());
         localStorage.setItem('kisomon_cloud_id', userId);
         await checkAndResetMonthlyData();
         saveData();
@@ -988,29 +1085,23 @@
         }
 
         const users = [];
-        snapshot.forEach(child => {
-          users.push(child.val());
-        });
-
+        snapshot.forEach(child => users.push(child.val()));
         users.reverse();
 
-        container.innerHTML = '';
-        users.forEach((userData, index) => {
+        container.innerHTML = users.map((userData, index) => {
           const rank = index + 1;
           const rankClass = rank <= 3 ? `top-${rank}` : '';
           const name = userData.playerName || '勇者';
           const avatar = userData.playerAvatar || '🧙‍♂️';
-          const lvl = userData.level !== undefined ? userData.level : 0;
-
-          const item = document.createElement('div');
-          item.className = 'ranking-item';
-          item.innerHTML = `
-            <div class="ranking-rank ${rankClass}">${rank}位</div>
-            <div class="ranking-name">${avatar} ${name}</div>
-            <div class="ranking-lvl">Lv.${lvl}</div>
+          const lvl = userData.level ?? 0;
+          return `
+            <div class="ranking-item">
+              <div class="ranking-rank ${rankClass}">${rank}位</div>
+              <div class="ranking-name">${avatar} ${name}</div>
+              <div class="ranking-lvl">Lv.${lvl}</div>
+            </div>
           `;
-          container.appendChild(item);
-        });
+        }).join('');
       })
       .catch(err => {
         console.error("ランキング読み込みエラー:", err);
@@ -1025,21 +1116,43 @@
       return;
     }
 
-    container.innerHTML = '';
-    monthlyHistory.forEach(item => {
-      const el = document.createElement('div');
-      el.className = 'ranking-item';
+    container.innerHTML = monthlyHistory.map(item => {
       const rankText = item.rank ? `🏆 ${item.rank}位` : '順位記録なし';
-      el.innerHTML = `
-        <div style="font-weight: bold; width: 85px; color: #475569;">🗓️ ${item.month}</div>
-        <div class="ranking-name" style="font-size: 13px; color: #64748b;">
-          ${rankText}<br>
-          <span style="font-size: 11px;">対人: ${item.wins}勝 ${item.losses}敗 ${item.draws}分</span>
+      return `
+        <div class="ranking-item">
+          <div style="font-weight: bold; width: 85px; color: #475569;">🗓️ ${item.month}</div>
+          <div class="ranking-name" style="font-size: 13px; color: #64748b;">
+            ${rankText}<br>
+            <span style="font-size: 11px;">対人: ${item.wins}勝 ${item.losses}敗 ${item.draws}分</span>
+          </div>
+          <div class="ranking-lvl">最終 Lv.${item.level}</div>
         </div>
-        <div class="ranking-lvl">最終 Lv.${item.level}</div>
       `;
-      container.appendChild(el);
-    });
+    }).join('');
+  }
+
+  // ============================================================================
+  // 6. 画面遷移・ホーム・キャラ選択・技デッキ編集
+  // ============================================================================
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+
+    if (screenId === 'screen-battle') updateCpuLevel();
+    if (screenId === 'screen-skills') renderSkillsList();
+    if (screenId === 'screen-character-select') renderCharacterSelectGrid();
+    if (screenId === 'screen-save') document.getElementById('save-msg').innerText = '';
+    if (screenId === 'screen-ranking') loadRanking();
+    if (screenId === 'screen-history') renderHistoryList();
+
+    updateUI();
+  }
+
+  function updatePlayerInfo() {
+    const inputName = document.getElementById('player-name-input').value.trim();
+    playerName = inputName !== "" ? inputName : "勇者";
+    document.getElementById('p-display-name').innerText = playerName;
+    saveData();
   }
 
   function renderCharacterSelectGrid() {
@@ -1047,17 +1160,13 @@
     if (!container) return;
 
     container.innerHTML = '';
-    Object.keys(AVATAR_DATA).forEach(icon => {
-      const char = AVATAR_DATA[icon];
-      const isSelected = (playerAvatar === icon);
-
+    Object.entries(AVATAR_DATA).forEach(([icon, char]) => {
       const card = document.createElement('div');
-      card.className = `char-select-card ${isSelected ? 'selected' : ''}`;
+      card.className = `char-select-card ${playerAvatar === icon ? 'selected' : ''}`;
       card.onclick = () => {
         selectAvatar(icon);
         renderCharacterSelectGrid();
       };
-
       card.innerHTML = `
         <span class="char-select-icon">${icon}</span>
         <div class="char-select-name">${char.name}</div>
@@ -1072,32 +1181,26 @@
     playerAvatar = icon;
     player.avatar = icon;
 
-    const charData = AVATAR_DATA[icon] || { name: '魔法使い', abilityName: '高速詠唱', desc: '変化技の優先度を＋１する。' };
+    const charData = AVATAR_DATA[icon] || AVATAR_DATA['🧙‍♂️'];
     document.getElementById('home-avatar-display').innerText = icon;
     document.getElementById('home-avatar-name').innerText = charData.name;
     document.getElementById('home-avatar-skill').innerText = `【${charData.abilityName}】${charData.desc}`;
-
     document.getElementById('p-icon').innerText = playerAvatar;
+
     if (doSave) saveData();
   }
 
-  function updatePlayerInfo() {
-    const inputName = document.getElementById('player-name-input').value.trim();
-    playerName = inputName !== "" ? inputName : "勇者";
-    document.getElementById('p-display-name').innerText = playerName;
-    saveData();
+  function showSkillDescModal(skillId, event) {
+    if (event) event.stopPropagation();
+    const skill = SKILLS[skillId];
+    if (!skill) return;
+    document.getElementById('modal-skill-title').innerText = skill.name;
+    document.getElementById('modal-skill-desc').innerText = `【分類: ${skill.type}】\n${skill.desc}（優先度: ${formatPriority(skill.priority)}）`;
+    document.getElementById('skill-desc-modal').style.display = 'flex';
   }
 
-  function showScreen(screenId) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(screenId).classList.add('active');
-    if (screenId === 'screen-battle') updateCpuLevel();
-    if (screenId === 'screen-skills') renderSkillsList();
-    if (screenId === 'screen-character-select') renderCharacterSelectGrid();
-    if (screenId === 'screen-save') document.getElementById('save-msg').innerText = '';
-    if (screenId === 'screen-ranking') loadRanking();
-    if (screenId === 'screen-history') renderHistoryList();
-    updateUI();
+  function closeSkillDescModal() {
+    document.getElementById('skill-desc-modal').style.display = 'none';
   }
 
   function renderSkillsList() {
@@ -1105,10 +1208,8 @@
     listContainer.innerHTML = '';
     document.getElementById('selected-skills-count').innerText = selectedSkills.length;
 
-    Object.keys(SKILLS).forEach(key => {
-      const skill = SKILLS[key];
+    Object.entries(SKILLS).forEach(([key, skill]) => {
       const isSelected = selectedSkills.includes(key);
-
       const div = document.createElement('div');
       div.className = `skill-card ${isSelected ? 'selected' : ''}`;
       div.onclick = () => toggleSkillSelection(key);
@@ -1128,67 +1229,56 @@
   function toggleSkillSelection(skillId) {
     const idx = selectedSkills.indexOf(skillId);
     if (idx > -1) {
-      if (selectedSkills.length <= 1) {
-        alert('技は最低1つ以上選択してください');
-        return;
-      }
+      if (selectedSkills.length <= 1) return alert('技は最低1つ以上選択してください');
       selectedSkills.splice(idx, 1);
     } else {
-      if (selectedSkills.length >= 4) {
-        alert('技は最大4つまでしか選択できません');
-        return;
-      }
+      if (selectedSkills.length >= 4) return alert('技は最大4つまでしか選択できません');
       selectedSkills.push(skillId);
     }
     renderSkillsList();
   }
 
   function saveSkillsAndBack() {
-    if (selectedSkills.length !== 4) {
-      alert('技をちょうど4つ選択してください');
-      return;
-    }
+    if (selectedSkills.length !== 4) return alert('技をちょうど4つ選択してください');
     saveData();
     showScreen('screen-home');
   }
 
-  function renderBattleCommands() {
-    const grid = document.getElementById('battle-cmd-grid');
-    grid.innerHTML = '';
-
-    selectedSkills.forEach(skillId => {
-      const skill = SKILLS[skillId];
-      if (!skill) return;
-
-      const container = document.createElement('div');
-      container.className = 'cmd-btn-container';
-      container.innerHTML = `
-        <button id="btn-skill-${skill.id}" onclick="playerAction('${skill.id}')">${skill.name}</button>
-        <div id="prev-${skill.id}" class="cmd-preview">
-          <button class="info" style="padding: 2px 6px; font-size: 10px; margin: 0;" onclick="showSkillDescModal('${skill.id}', event)">効果を見る</button>
+  // ============================================================================
+  // 7. ステータス強化画面・ポイント割り振り
+  // ============================================================================
+  function initStatusRows() {
+    const container = document.getElementById('status-rows-container');
+    container.innerHTML = Object.entries(STAT_LABELS).map(([type, label]) => `
+      <div class="status-row">
+        <span class="status-label">${label}</span>
+        <div class="stat-input-group">
+          <input type="number" id="input-${type}" onchange="onStatInputChange('${type}')" oninput="onStatInputChange('${type}')">
         </div>
-      `;
-      grid.appendChild(container);
-    });
+        <div class="btn-group">
+          <button class="btn-small danger"
+            onmousedown="startHoldStat('sub', '${type}')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()"
+            ontouchstart="startHoldStat('sub', '${type}')" ontouchend="stopHoldStat()">-</button>
+          <button class="btn-small"
+            onmousedown="startHoldStat('add', '${type}')" onmouseup="stopHoldStat()" onmouseleave="stopHoldStat()"
+            ontouchstart="startHoldStat('add', '${type}')" ontouchend="stopHoldStat()">+</button>
+          <button class="btn-reset" onclick="resetStat('${type}')">リセット</button>
+        </div>
+      </div>
+    `).join('');
   }
 
   function updateUI() {
-    const usedPoints = (player.maxHp - BASE_STATS.hp) + 
-                       (player.atk - BASE_STATS.atk) + 
-                       (player.def - BASE_STATS.def) + 
-                       (player.spd - BASE_STATS.spd);
+    const usedPoints = getUsedPoints();
     const totalLevel = usedPoints + points;
 
     document.getElementById('home-level').innerText = totalLevel;
     document.getElementById('home-pt').innerText = points;
     document.getElementById('status-pt').innerText = points;
-    
-    // 付与済みポイント（ステータス割り振りの合計値）を更新表示
+
     const usedPtEl = document.getElementById('used-pt');
-    if (usedPtEl) {
-      usedPtEl.innerText = usedPoints;
-    }
-    
+    if (usedPtEl) usedPtEl.innerText = usedPoints;
+
     document.getElementById('home-pvp-wins').innerText = pvpWins;
     document.getElementById('home-pvp-losses').innerText = pvpLosses;
     document.getElementById('home-pvp-draws').innerText = pvpDraws;
@@ -1202,28 +1292,103 @@
     document.getElementById('home-def').innerText = player.def;
     document.getElementById('home-spd').innerText = player.spd;
 
-    if (document.activeElement !== document.getElementById('input-hp')) document.getElementById('input-hp').value = player.maxHp;
-    if (document.activeElement !== document.getElementById('input-atk')) document.getElementById('input-atk').value = player.atk;
-    if (document.activeElement !== document.getElementById('input-def')) document.getElementById('input-def').value = player.def;
-    if (document.activeElement !== document.getElementById('input-spd')) document.getElementById('input-spd').value = player.spd;
+    const statMap = { hp: player.maxHp, atk: player.atk, def: player.def, spd: player.spd };
+    Object.entries(statMap).forEach(([type, val]) => {
+      const inputEl = document.getElementById(`input-${type}`);
+      if (inputEl && document.activeElement !== inputEl) {
+        inputEl.value = val;
+      }
+    });
   }
 
-  // 全ステータスを一括リセットする関数
+  function onStatInputChange(type) {
+    const inputEl = document.getElementById(`input-${type}`);
+    let newVal = parseInt(inputEl.value, 10);
+    const minVal = BASE_STATS[type];
+
+    if (isNaN(newVal) || newVal < minVal) newVal = minVal;
+
+    const currentVal = (type === 'hp') ? player.maxHp : player[type];
+    let diff = newVal - currentVal;
+
+    if (diff > 0) {
+      if (diff > points) diff = points;
+      points -= diff;
+      if (type === 'hp') { player.maxHp += diff; player.hp += diff; }
+      else player[type] += diff;
+    } else if (diff < 0) {
+      const refund = Math.abs(diff);
+      points += refund;
+      if (type === 'hp') { player.maxHp -= refund; player.hp -= refund; }
+      else player[type] -= refund;
+    }
+
+    saveData();
+    updateUI();
+  }
+
+  function addStat(type) {
+    if (points < 1) return;
+    points -= 1;
+    if (type === 'hp') { player.maxHp += 1; player.hp += 1; }
+    else player[type] += 1;
+    saveData();
+    updateUI();
+  }
+
+  function subStat(type) {
+    const currentVal = (type === 'hp') ? player.maxHp : player[type];
+    if (currentVal <= BASE_STATS[type]) return;
+
+    if (type === 'hp') { player.maxHp -= 1; player.hp -= 1; }
+    else player[type] -= 1;
+    points += 1;
+
+    saveData();
+    updateUI();
+  }
+
+  function startHoldStat(action, type) {
+    stopHoldStat();
+    const fn = action === 'add' ? () => addStat(type) : () => subStat(type);
+    fn();
+
+    holdTimeout = setTimeout(() => {
+      holdInterval = setInterval(fn, 70);
+    }, 400);
+  }
+
+  function stopHoldStat() {
+    if (holdTimeout) clearTimeout(holdTimeout);
+    if (holdInterval) clearInterval(holdInterval);
+    holdTimeout = null;
+    holdInterval = null;
+  }
+
+  function resetStat(type) {
+    const currentVal = (type === 'hp') ? player.maxHp : player[type];
+    const addedCount = currentVal - BASE_STATS[type];
+    if (addedCount > 0) {
+      points += addedCount;
+      if (type === 'hp') { player.maxHp = BASE_STATS.hp; player.hp = BASE_STATS.hp; }
+      else player[type] = BASE_STATS[type];
+    }
+    saveData();
+    updateUI();
+  }
+
   function resetAllStats() {
-    resetStat('hp');
-    resetStat('atk');
-    resetStat('def');
-    resetStat('spd');
+    ['hp', 'atk', 'def', 'spd'].forEach(resetStat);
   }
 
+  // ============================================================================
+  // 8. 30秒トレーニング機能
+  // ============================================================================
   function selectTrainingLevel(lvl) {
     selectedLevel = lvl;
     for (let i = 1; i <= 6; i++) {
       const btn = document.getElementById(`lvl-btn-${i}`);
-      if (btn) {
-        if (i === lvl) btn.classList.add('selected');
-        else btn.classList.remove('selected');
-      }
+      if (btn) btn.classList.toggle('selected', i === lvl);
     }
   }
 
@@ -1234,7 +1399,7 @@
     document.getElementById('current-score').innerText = trainingScore;
     document.getElementById('calc-msg').innerText = '';
     document.getElementById('play-level-label').innerText = `トレーニング ${selectedLevel}`;
-    
+
     showScreen('screen-training-play');
     generateProblem();
 
@@ -1249,68 +1414,61 @@
     }, 1000);
   }
 
-  function get1Digit() { return Math.floor(Math.random() * 9) + 1; }
-  function get2Digit() { return Math.floor(Math.random() * 90) + 10; }
-  function getNonZeroSingleDigit() {
-    let num = 0;
-    while (num === 0) {
-      num = Math.floor(Math.random() * 19) - 9;
-    }
-    return num;
+  function setupAnswerInput(prefixHtml = '') {
+    const ansContainer = document.getElementById('answer-container');
+    ansContainer.innerHTML = `${prefixHtml}<input type="number" id="answer" autofocus>`;
+    const ansInput = document.getElementById('answer');
+    ansInput.value = '';
+    ansInput.focus();
+    ansInput.addEventListener('keypress', e => {
+      if (e.key === 'Enter') checkAnswer();
+    });
   }
 
   function generateProblem() {
-    let num1, num2, op;
     const formatNum = n => n < 0 ? `(${n})` : n;
-    const ansContainer = document.getElementById('answer-container');
 
-    if (selectedLevel === 1) {
-      const ops = ['+', '-', '*'];
-      op = ops[Math.floor(Math.random() * ops.length)];
-      num1 = get1Digit();
-      num2 = get1Digit();
-      if (op === '-' && num1 < num2) [num1, num2] = [num2, num1];
-      ansContainer.innerHTML = '<input type="number" id="answer" autofocus>';
-    } 
-    else if (selectedLevel === 2) {
+    // Lv5, Lv6: 1次方程式
+    if (selectedLevel === 5 || selectedLevel === 6) {
+      const isLv5 = selectedLevel === 5;
+      const xVal = isLv5
+        ? getNonZeroSingleDigit()
+        : (Math.floor(Math.random() * 99) + 1) * (Math.random() < 0.5 ? 1 : -1);
+      currentAns = xVal;
+
+      setupAnswerInput('x = ');
+
       const pattern = Math.floor(Math.random() * 3);
-      if (pattern === 0) {
-        const ops = ['+', '-', '*'];
-        op = ops[Math.floor(Math.random() * ops.length)];
-        num1 = get1Digit();
-        num2 = get1Digit();
-        if (op === '-' && num1 < num2) [num1, num2] = [num2, num1];
-      } else if (pattern === 1) {
-        const ops = ['+', '-', '*'];
-        op = ops[Math.floor(Math.random() * ops.length)];
-        if (Math.random() < 0.5) { num1 = get2Digit(); num2 = get1Digit(); }
-        else { num1 = get1Digit(); num2 = get2Digit(); }
-        if (op === '-' && num1 < num2) [num1, num2] = [num2, num1];
+      if (pattern === 0 || pattern === 1) {
+        const b = isLv5
+          ? getNonZeroSingleDigit()
+          : (Math.floor(Math.random() * 50) + 1) * (Math.random() < 0.5 ? 1 : -1);
+        const c = pattern === 0 ? xVal + b : xVal - b;
+        const isPlus = (pattern === 0 && b >= 0) || (pattern === 1 && b < 0);
+        const signStr = `${isPlus ? '+' : '-'} ${Math.abs(b)}`;
+        document.getElementById('problem').innerText = `x ${signStr} = ${c}`;
       } else {
-        const ops = ['+', '-'];
-        op = ops[Math.floor(Math.random() * ops.length)];
-        num1 = get2Digit();
-        num2 = get2Digit();
-        if (op === '-' && num1 < num2) [num1, num2] = [num2, num1];
+        const a = isLv5
+          ? getNonZeroSingleDigit()
+          : (Math.floor(Math.random() * 9) + 1) * (Math.random() < 0.5 ? 1 : -1);
+        const c = a * xVal;
+        const aStr = a === 1 ? 'x' : (a === -1 ? '-x' : `${a}x`);
+        document.getElementById('problem').innerText = `${aStr} = ${c}`;
       }
-      ansContainer.innerHTML = '<input type="number" id="answer" autofocus>';
-    } 
-    else if (selectedLevel === 3) {
+      return;
+    }
+
+    // Lv1〜4: 四則演算（加法・減法・乗法）
+    let num1, num2, op;
+    const isEasyLevel = selectedLevel === 1 || selectedLevel === 3;
+    const isSignedLevel = selectedLevel === 3 || selectedLevel === 4;
+
+    if (isEasyLevel) {
       const ops = ['+', '-', '*'];
       op = ops[Math.floor(Math.random() * ops.length)];
       num1 = get1Digit();
       num2 = get1Digit();
-
-      if (op === '*') {
-        if (Math.random() < 0.5) num1 = -num1;
-        if (Math.random() < 0.5) num2 = -num2;
-      } else {
-        if (Math.random() < 0.5) num1 = -num1;
-        if (Math.random() < 0.5) num2 = -num2;
-      }
-      ansContainer.innerHTML = '<input type="number" id="answer" autofocus>';
-    }
-    else if (selectedLevel === 4) {
+    } else {
       const pattern = Math.floor(Math.random() * 3);
       if (pattern === 0) {
         const ops = ['+', '-', '*'];
@@ -1328,87 +1486,13 @@
         num1 = get2Digit();
         num2 = get2Digit();
       }
-
-      if (op === '*') {
-        if (Math.random() < 0.5) num1 = -num1;
-        if (Math.random() < 0.5) num2 = -num2;
-      } else {
-        if (Math.random() < 0.5) num1 = -num1;
-        if (Math.random() < 0.5) num2 = -num2;
-      }
-      ansContainer.innerHTML = '<input type="number" id="answer" autofocus>';
     }
-    else if (selectedLevel === 5) {
-      let xVal = getNonZeroSingleDigit();
-      currentAns = xVal;
 
-      ansContainer.innerHTML = 'x = <input type="number" id="answer" autofocus>';
-
-      const pattern = Math.floor(Math.random() * 3);
-
-      if (pattern === 0) {
-        let b = getNonZeroSingleDigit();
-        let c = xVal + b;
-        let signStr = b > 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
-        document.getElementById('problem').innerText = `x ${signStr} = ${c}`;
-      } else if (pattern === 1) {
-        let b = getNonZeroSingleDigit();
-        let c = xVal - b;
-        let signStr = b > 0 ? `- ${b}` : `+ ${Math.abs(b)}`;
-        document.getElementById('problem').innerText = `x ${signStr} = ${c}`;
-      } else {
-        let a = getNonZeroSingleDigit();
-        let c = a * xVal;
-        let aStr = '';
-        if (a === 1) aStr = 'x';
-        else if (a === -1) aStr = '-x';
-        else aStr = `${a}x`;
-        document.getElementById('problem').innerText = `${aStr} = ${c}`;
-      }
-
-      const ansInput = document.getElementById('answer');
-      ansInput.value = '';
-      ansInput.focus();
-      ansInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') checkAnswer();
-      });
-      return;
-    }
-    else if (selectedLevel === 6) {
-      let xVal = (Math.floor(Math.random() * 99) + 1) * (Math.random() < 0.5 ? 1 : -1);
-      currentAns = xVal;
-
-      ansContainer.innerHTML = 'x = <input type="number" id="answer" autofocus>';
-
-      const pattern = Math.floor(Math.random() * 3);
-
-      if (pattern === 0) {
-        let b = (Math.floor(Math.random() * 50) + 1) * (Math.random() < 0.5 ? 1 : -1);
-        let c = xVal + b;
-        let signStr = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
-        document.getElementById('problem').innerText = `x ${signStr} = ${c}`;
-      } else if (pattern === 1) {
-        let b = (Math.floor(Math.random() * 50) + 1) * (Math.random() < 0.5 ? 1 : -1);
-        let c = xVal - b;
-        let signStr = b >= 0 ? `- ${b}` : `+ ${Math.abs(b)}`;
-        document.getElementById('problem').innerText = `x ${signStr} = ${c}`;
-      } else {
-        let a = (Math.floor(Math.random() * 9) + 1) * (Math.random() < 0.5 ? 1 : -1);
-        let c = a * xVal;
-        let aStr = '';
-        if (a === 1) aStr = 'x';
-        else if (a === -1) aStr = '-x';
-        else aStr = `${a}x`;
-        document.getElementById('problem').innerText = `${aStr} = ${c}`;
-      }
-
-      const ansInput = document.getElementById('answer');
-      ansInput.value = '';
-      ansInput.focus();
-      ansInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') checkAnswer();
-      });
-      return;
+    if (isSignedLevel) {
+      if (Math.random() < 0.5) num1 = -num1;
+      if (Math.random() < 0.5) num2 = -num2;
+    } else if (op === '-' && num1 < num2) {
+      [num1, num2] = [num2, num1];
     }
 
     if (op === '+') currentAns = num1 + num2;
@@ -1416,12 +1500,7 @@
     if (op === '*') currentAns = num1 * num2;
 
     document.getElementById('problem').innerText = `${formatNum(num1)} ${op === '*' ? '×' : op} ${formatNum(num2)}`;
-    const ansInput = document.getElementById('answer');
-    ansInput.value = '';
-    ansInput.focus();
-    ansInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') checkAnswer();
-    });
+    setupAnswerInput();
   }
 
   function checkAnswer() {
@@ -1448,7 +1527,7 @@
     const earnedPoints = trainingScore * ptPerAns;
     document.getElementById('fb-score').innerText = trainingScore;
     document.getElementById('fb-pt').innerText = `+${earnedPoints}`;
-    
+
     let comment = 'ナイスチャレンジ！';
     if (trainingScore >= 12) comment = '🔥 素晴らしい計算スピード！';
     else if (trainingScore >= 6) comment = '👍 かなり調子が上がってきた！';
@@ -1458,97 +1537,206 @@
     showScreen('screen-training-fb');
   }
 
-  function onStatInputChange(type) {
-    const inputEl = document.getElementById(`input-${type}`);
-    let newVal = parseInt(inputEl.value, 10);
-    const minVal = BASE_STATS[type];
+  // ============================================================================
+  // 9. バトル準備・オンライン通信・タイマー・呪い試練
+  // ============================================================================
+  function generateCpuStats(level) {
+    const pts = Math.max(1, level);
+    const hpPts = Math.floor(pts * 0.25);
+    const atkPts = Math.floor(pts * 0.35);
+    const defPts = Math.floor(pts * 0.20);
+    const spdPts = pts - (hpPts + atkPts + defPts);
 
-    if (isNaN(newVal) || newVal < minVal) {
-      newVal = minVal;
+    return {
+      hp: BASE_STATS.hp + hpPts,
+      atk: BASE_STATS.atk + atkPts,
+      def: BASE_STATS.def + defPts,
+      spd: BASE_STATS.spd + spdPts
+    };
+  }
+
+  function updateCpuLevel() {
+    let lvl = parseInt(document.getElementById('cpu-level-input').value, 10);
+    if (isNaN(lvl) || lvl < 1) lvl = 1;
+    document.getElementById('cpu-level-input').value = lvl;
+    document.getElementById('cpu-pt-text').innerText = lvl;
+  }
+
+  function initBattleState(enemyConfig, startLogMsg) {
+    inBattle = true;
+    turnCount = 1;
+
+    Object.assign(player, createBattleUnit({
+      name: playerName,
+      avatar: playerAvatar,
+      maxHp: player.maxHp,
+      hp: player.maxHp,
+      atk: player.atk,
+      def: player.def,
+      spd: player.spd,
+      selectedSkills
+    }));
+
+    enemy = createBattleUnit(enemyConfig);
+
+    // 😈 悪魔の契り: バトル開始時に相手を「のろい」にする
+    if (player.avatar === '😈') enemy.curseTurns = 3;
+    if (enemy.avatar === '😈') player.curseTurns = 3;
+
+    renderBattleCommands();
+
+    document.getElementById('enemy-select-area').style.display = 'none';
+    document.getElementById('btn-battle-back').style.display = 'none';
+    document.getElementById('battle-area').style.display = 'block';
+
+    document.getElementById('p-icon').innerText = playerAvatar;
+    document.getElementById('p-display-name').innerText = playerName;
+    document.getElementById('e-icon').innerText = enemy.avatar;
+    document.getElementById('e-name').innerText = enemy.name;
+
+    document.getElementById('log').innerHTML = startLogMsg;
+    if (player.avatar === '😈') logMsg('😈 【悪魔の契り】により、相手は呪い状態でスタート！');
+    if (enemy.avatar === '😈') logMsg('😈 相手の【悪魔の契り】により、呪い状態でスタート！');
+
+    updateCmdButtons();
+    updateHpDisplay();
+    startBattleTimers();
+  }
+
+  function startCpuBattle() {
+    isCpuBattle = true;
+    const lvl = parseInt(document.getElementById('cpu-level-input').value, 10) || 10;
+    const cpuStats = generateCpuStats(lvl);
+    const cpuAvatars = Object.keys(AVATAR_DATA);
+    const selectedAvatar = cpuAvatars[Math.floor(Math.random() * cpuAvatars.length)];
+    const enemyName = `Lv.${lvl} ${AVATAR_DATA[selectedAvatar].name}`;
+
+    initBattleState({
+      name: enemyName,
+      avatar: selectedAvatar,
+      maxHp: cpuStats.hp,
+      hp: cpuStats.hp,
+      atk: cpuStats.atk,
+      def: cpuStats.def,
+      spd: cpuStats.spd,
+      selectedSkills: DEFAULT_CPU_SKILLS
+    }, `${enemyName} が 現れた！`);
+  }
+
+  function createRoom() {
+    isCpuBattle = false;
+    const code = Math.floor(10000000 + Math.random() * 90000000).toString();
+    currentRoomCode = code;
+    myRole = 'host';
+    roomRef = db.ref('rooms/' + code);
+
+    document.getElementById('created-code-display').innerText = `部屋コード: ${code}`;
+    document.getElementById('room-status').innerText = '対戦相手を待っています...';
+
+    roomRef.set({
+      status: 'waiting',
+      host: {
+        name: playerName, avatar: playerAvatar,
+        maxHp: player.maxHp, atk: player.atk, def: player.def, spd: player.spd,
+        selectedSkills
+      },
+      turn: 1
+    });
+
+    roomRef.onDisconnect().remove();
+    listenRoom();
+  }
+
+  function joinRoom() {
+    isCpuBattle = false;
+    const code = document.getElementById('join-room-code').value.trim();
+    if (code.length !== 8) return alert('8桁の部屋コードを入力してください');
+
+    currentRoomCode = code;
+    myRole = 'guest';
+    roomRef = db.ref('rooms/' + code);
+
+    roomRef.once('value', snapshot => {
+      if (!snapshot.exists()) return alert('部屋が見つかりません');
+      const data = snapshot.val();
+      if (data.status !== 'waiting') return alert('満員またはすでに対戦中を開始しています');
+
+      roomRef.update({
+        status: 'playing',
+        guest: {
+          name: playerName, avatar: playerAvatar,
+          maxHp: player.maxHp, atk: player.atk, def: player.def, spd: player.spd,
+          selectedSkills
+        }
+      });
+
+      listenRoom();
+    });
+  }
+
+  function leaveRoom() {
+    stopBattleTimers();
+    if (roomRef) {
+      roomRef.off();
+      if (myRole === 'host') roomRef.remove();
+      roomRef = null;
     }
-
-    let currentVal = (type === 'hp') ? player.maxHp : player[type];
-    let diff = newVal - currentVal;
-
-    if (diff > 0) {
-      if (diff > points) diff = points;
-      points -= diff;
-      if (type === 'hp') { player.maxHp += diff; player.hp += diff; }
-      else player[type] += diff;
-    } else if (diff < 0) {
-      const refund = Math.abs(diff);
-      points += refund;
-      if (type === 'hp') { player.maxHp -= refund; player.hp -= refund; }
-      else player[type] -= refund;
-    }
-
-    saveData();
-    updateUI();
+    currentRoomCode = null;
+    myRole = null;
+    isCpuBattle = false;
+    document.getElementById('created-code-display').innerText = '';
+    document.getElementById('room-status').innerText = '';
   }
 
-  function addStat(type) {
-    if (points < 1) return;
-    points -= 1;
-    if (type === 'hp') { player.maxHp += 1; player.hp += 1; }
-    if (type === 'atk') player.atk += 1;
-    if (type === 'def') player.def += 1;
-    if (type === 'spd') player.spd += 1;
-    saveData();
-    updateUI();
+  function listenRoom() {
+    roomRef.on('value', snapshot => {
+      const data = snapshot.val();
+      if (!data) {
+        if (inBattle && !isCpuBattle) {
+          alert('対戦相手が退出しました');
+          finishBattle('win');
+        }
+        return;
+      }
+
+      if (data.status === 'playing' && !inBattle) {
+        const oppData = (myRole === 'host') ? data.guest : data.host;
+        initBattleState({
+          name: oppData.name,
+          avatar: oppData.avatar,
+          maxHp: oppData.maxHp,
+          hp: oppData.maxHp,
+          atk: oppData.atk,
+          def: oppData.def,
+          spd: oppData.spd,
+          selectedSkills: oppData.selectedSkills || ['attack', 'first_attack', 'heal', 'charge', 'guard', 'curse']
+        }, `${oppData.name} との対戦が始まりました！`);
+      }
+
+      if (inBattle && myRole === 'host' && data.hostCmd && data.guestCmd && !data.resolving) {
+        roomRef.update({ resolving: true });
+        roomRef.update({
+          turnResult: { turn: turnCount, hostCmd: data.hostCmd, guestCmd: data.guestCmd },
+          hostCmd: null,
+          guestCmd: null,
+          resolving: false
+        });
+      }
+
+      if (inBattle && data.turnResult && data.turnResult.turn === turnCount) {
+        const myCmd = (myRole === 'host') ? data.turnResult.hostCmd : data.turnResult.guestCmd;
+        const oppCmd = (myRole === 'host') ? data.turnResult.guestCmd : data.turnResult.hostCmd;
+        executeTurnSequence(myCmd, oppCmd);
+      }
+
+      if (inBattle && data.surrender && data.surrender !== myRole) {
+        logMsg(`🏳️ ${enemy.name}が 降参した！`);
+        finishBattle('win');
+      }
+    });
   }
 
-  function subStat(type) {
-    if (type === 'hp' && player.maxHp > BASE_STATS.hp) {
-      player.maxHp -= 1; player.hp -= 1; points += 1;
-    } else if (type === 'atk' && player.atk > BASE_STATS.atk) {
-      player.atk -= 1; points += 1;
-    } else if (type === 'def' && player.def > BASE_STATS.def) {
-      player.def -= 1; points += 1;
-    } else if (type === 'spd' && player.spd > BASE_STATS.spd) {
-      player.spd -= 1; points += 1;
-    }
-    saveData();
-    updateUI();
-  }
-
-  function startHoldStat(action, type) {
-    stopHoldStat();
-    if (action === 'add') addStat(type);
-    else if (action === 'sub') subStat(type);
-
-    holdTimeout = setTimeout(() => {
-      holdInterval = setInterval(() => {
-        if (action === 'add') addStat(type);
-        else if (action === 'sub') subStat(type);
-      }, 70);
-    }, 400);
-  }
-
-  function stopHoldStat() {
-    if (holdTimeout) clearTimeout(holdTimeout);
-    if (holdInterval) clearInterval(holdInterval);
-    holdTimeout = null;
-    holdInterval = null;
-  }
-
-  function resetStat(type) {
-    if (type === 'hp') {
-      const addedCount = player.maxHp - BASE_STATS.hp;
-      if (addedCount > 0) { points += addedCount; player.maxHp = BASE_STATS.hp; player.hp = BASE_STATS.hp; }
-    } else if (type === 'atk') {
-      const addedCount = player.atk - BASE_STATS.atk;
-      if (addedCount > 0) { points += addedCount; player.atk = BASE_STATS.atk; }
-    } else if (type === 'def') {
-      const addedCount = player.def - BASE_STATS.def;
-      if (addedCount > 0) { points += addedCount; player.def = BASE_STATS.def; }
-    } else if (type === 'spd') {
-      const addedCount = player.spd - BASE_STATS.spd;
-      if (addedCount > 0) { points += addedCount; player.spd = BASE_STATS.spd; }
-    }
-    saveData();
-    updateUI();
-  }
-
+  // タイマー制御
   function startBattleTimers() {
     stopBattleTimers();
     matchTimeLeft = 180;
@@ -1581,9 +1769,7 @@
       }
     }, 1000);
 
-    if (player.curseTurns > 0) {
-      promptCurseChallenge();
-    }
+    if (player.curseTurns > 0) promptCurseChallenge();
   }
 
   function stopBattleTimers() {
@@ -1598,14 +1784,14 @@
     document.getElementById('match-timer-text').innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
   }
 
+  // 呪いの解呪試練
   function promptCurseChallenge() {
     setAllButtonsDisabled(true);
-    
+
     const ops = ['+', '-', '*'];
     const op = ops[Math.floor(Math.random() * ops.length)];
     let n1 = get1Digit();
     let n2 = get1Digit();
-
     if (op === '-' && n1 < n2) [n1, n2] = [n2, n1];
 
     if (op === '+') curseAns = n1 + n2;
@@ -1644,7 +1830,7 @@
     }
   }
 
-  document.getElementById('curse-answer').addEventListener('keypress', (e) => {
+  document.getElementById('curse-answer').addEventListener('keypress', e => {
     if (e.key === 'Enter') checkCurseAnswer();
   });
 
@@ -1656,11 +1842,8 @@
     playEffect('player', 'slash', '', '#8b5cf6');
     updateHpDisplay();
 
-    if (player.hp <= 0) {
-      finishBattle('lose');
-    } else {
-      updateCmdButtons();
-    }
+    if (player.hp <= 0) finishBattle('lose');
+    else updateCmdButtons();
   }
 
   function closeCurseModal() {
@@ -1675,7 +1858,6 @@
       if (act === 'charge' && player.lastAction === 'charge') return false;
       return true;
     });
-
     const randomAction = availableActions[Math.floor(Math.random() * availableActions.length)] || selectedSkills[0];
     logMsg('⏳ 時間切れ！技が自動で選ばれました。');
     playerAction(randomAction);
@@ -1691,112 +1873,21 @@
       const enemyHpRatio = enemy.hp / enemy.maxHp;
 
       if (playerHpRatio > enemyHpRatio) {
-        logMsg(`残りHP率で上回った！`);
+        logMsg('残りHP率で上回った！');
         finishBattle('win');
       } else if (playerHpRatio < enemyHpRatio) {
-        logMsg(`残りHP率で下回った...`);
+        logMsg('残りHP率で下回った...');
         finishBattle('lose');
       } else {
-        logMsg(`HP率が同じため引き分け！`);
+        logMsg('HP率が同じため引き分け！');
         finishBattle('draw');
       }
     }, 1500);
   }
 
-  function generateCpuStats(level) {
-    let pts = Math.max(1, level);
-    let hpPts = Math.floor(pts * 0.25);
-    let atkPts = Math.floor(pts * 0.35);
-    let defPts = Math.floor(pts * 0.20);
-    let spdPts = pts - (hpPts + atkPts + defPts);
-
-    return {
-      hp: BASE_STATS.hp + hpPts,
-      atk: BASE_STATS.atk + atkPts,
-      def: BASE_STATS.def + defPts,
-      spd: BASE_STATS.spd + spdPts
-    };
-  }
-
-  function updateCpuLevel() {
-    let lvl = parseInt(document.getElementById('cpu-level-input').value, 10);
-    if (isNaN(lvl) || lvl < 1) lvl = 1;
-    document.getElementById('cpu-level-input').value = lvl;
-    document.getElementById('cpu-pt-text').innerText = lvl;
-  }
-
-  function startCpuBattle() {
-    isCpuBattle = true;
-    inBattle = true;
-    turnCount = 1;
-
-    player.hp = player.maxHp;
-    player.lastAction = '';
-    player.isCharged = false;
-    player.isGuarding = false;
-    player.turnDamageTaken = 0;
-    player.curseTurns = 0;
-    player.regenTurns = 0;
-    player.atkUpCount = 0; player.defUpCount = 0; player.spdUpCount = 0;
-    player.atkDownCount = 0; player.defDownCount = 0; player.spdDownCount = 0;
-    player.swapAtkTurns = 0; player.swapDefTurns = 0; player.swapSpdTurns = 0;
-    player.avatar = playerAvatar;
-
-    let lvl = parseInt(document.getElementById('cpu-level-input').value, 10) || 10;
-    const cpuStats = generateCpuStats(lvl);
-
-    const cpuAvatars = Object.keys(AVATAR_DATA);
-    const selectedAvatar = cpuAvatars[Math.floor(Math.random() * cpuAvatars.length)];
-    const cpuCharInfo = AVATAR_DATA[selectedAvatar];
-
-    enemy = {
-      name: `Lv.${lvl} ${cpuCharInfo.name}`,
-      avatar: selectedAvatar,
-      maxHp: cpuStats.hp,
-      hp: cpuStats.hp,
-      atk: cpuStats.atk,
-      def: cpuStats.def,
-      spd: cpuStats.spd,
-      lastAction: '',
-      isCharged: false,
-      isGuarding: false,
-      turnDamageTaken: 0,
-      curseTurns: 0,
-      regenTurns: 0,
-      atkUpCount: 0, defUpCount: 0, spdUpCount: 0,
-      atkDownCount: 0, defDownCount: 0, spdDownCount: 0,
-      swapAtkTurns: 0, swapDefTurns: 0, swapSpdTurns: 0,
-      selectedSkills: ['attack', 'reversal_strike', 'late_bloomer', 'regen', 'guard', 'curse', 'power_up', 'power_down']
-    };
-
-    // 😈 悪魔の契り: バトル開始時に相手を「のろい」にする
-    if (player.avatar === '😈') {
-      enemy.curseTurns = 3;
-    }
-    if (enemy.avatar === '😈') {
-      player.curseTurns = 3;
-    }
-
-    renderBattleCommands();
-
-    document.getElementById('enemy-select-area').style.display = 'none';
-    document.getElementById('btn-battle-back').style.display = 'none';
-    document.getElementById('battle-area').style.display = 'block';
-
-    document.getElementById('p-icon').innerText = playerAvatar;
-    document.getElementById('p-display-name').innerText = playerName;
-    document.getElementById('e-icon').innerText = enemy.avatar;
-    document.getElementById('e-name').innerText = enemy.name;
-
-    document.getElementById('log').innerHTML = `${enemy.name} が 現れた！`;
-    if (player.avatar === '😈') logMsg('😈 【悪魔の契り】により、相手は呪い状態でスタート！');
-    if (enemy.avatar === '😈') logMsg('😈 相手の【悪魔の契り】により、呪い状態でスタート！');
-
-    updateCmdButtons();
-    updateHpDisplay();
-    startBattleTimers();
-  }
-
+  // ============================================================================
+  // 10. バトル進行・行動処理・ダメージ計算・エフェクト
+  // ============================================================================
   function chooseCpuAction() {
     let validActions = enemy.selectedSkills.filter(act => {
       if (act === 'guard' && enemy.lastAction === 'guard') return false;
@@ -1812,163 +1903,6 @@
     return validActions[Math.floor(Math.random() * validActions.length)] || enemy.selectedSkills[0];
   }
 
-  function createRoom() {
-    isCpuBattle = false;
-    const code = Math.floor(10000000 + Math.random() * 90000000).toString();
-    currentRoomCode = code;
-    myRole = 'host';
-    roomRef = db.ref('rooms/' + code);
-
-    document.getElementById('created-code-display').innerText = `部屋コード: ${code}`;
-    document.getElementById('room-status').innerText = '対戦相手を待っています...';
-
-    roomRef.set({
-      status: 'waiting',
-      host: { 
-        name: playerName, avatar: playerAvatar, 
-        maxHp: player.maxHp, atk: player.atk, def: player.def, spd: player.spd,
-        selectedSkills: selectedSkills
-      },
-      turn: 1
-    });
-
-    roomRef.onDisconnect().remove();
-    listenRoom();
-  }
-
-  function joinRoom() {
-    isCpuBattle = false;
-    const code = document.getElementById('join-room-code').value.trim();
-    if (code.length !== 8) return alert('8桁の部屋コードを入力してください');
-
-    currentRoomCode = code;
-    myRole = 'guest';
-    roomRef = db.ref('rooms/' + code);
-
-    roomRef.once('value', snapshot => {
-      if (!snapshot.exists()) return alert('部屋が見つかりません');
-      const data = snapshot.val();
-      if (data.status !== 'waiting') return alert('満員またはすでに対戦中を開始しています');
-
-      roomRef.update({
-        status: 'playing',
-        guest: { 
-          name: playerName, avatar: playerAvatar, 
-          maxHp: player.maxHp, atk: player.atk, def: player.def, spd: player.spd,
-          selectedSkills: selectedSkills
-        }
-      });
-
-      listenRoom();
-    });
-  }
-
-  function leaveRoom() {
-    stopBattleTimers();
-    if (roomRef) {
-      roomRef.off();
-      if (myRole === 'host') roomRef.remove();
-      roomRef = null;
-    }
-    currentRoomCode = null;
-    myRole = null;
-    isCpuBattle = false;
-    document.getElementById('created-code-display').innerText = '';
-    document.getElementById('room-status').innerText = '';
-  }
-
-  function listenRoom() {
-    roomRef.on('value', snapshot => {
-      const data = snapshot.val();
-      if (!data) {
-        if (inBattle && !isCpuBattle) {
-          alert('対戦相手が退出しました');
-          finishBattle('win');
-        }
-        return;
-      }
-
-      if (data.status === 'playing' && !inBattle) {
-        startOnlineBattle(data);
-      }
-
-      if (inBattle && myRole === 'host' && data.hostCmd && data.guestCmd && !data.resolving) {
-        roomRef.update({ resolving: true });
-        resolveTurn(data.hostCmd, data.guestCmd);
-      }
-
-      if (inBattle && data.turnResult && data.turnResult.turn === turnCount) {
-        applyTurnResult(data.turnResult);
-      }
-
-      if (inBattle && data.surrender) {
-        if (data.surrender !== myRole) {
-          logMsg(`🏳️ ${enemy.name}が 降参した！`);
-          finishBattle('win');
-        }
-      }
-    });
-  }
-
-  function startOnlineBattle(data) {
-    inBattle = true;
-    turnCount = 1;
-    player.hp = player.maxHp;
-    player.lastAction = '';
-    player.isCharged = false;
-    player.isGuarding = false;
-    player.turnDamageTaken = 0;
-    player.curseTurns = 0;
-    player.regenTurns = 0;
-    player.atkUpCount = 0; player.defUpCount = 0; player.spdUpCount = 0;
-    player.atkDownCount = 0; player.defDownCount = 0; player.spdDownCount = 0;
-    player.swapAtkTurns = 0; player.swapDefTurns = 0; player.swapSpdTurns = 0;
-    player.avatar = playerAvatar;
-
-    const oppData = (myRole === 'host') ? data.guest : data.host;
-    enemy = {
-      name: oppData.name,
-      avatar: oppData.avatar,
-      maxHp: oppData.maxHp,
-      hp: oppData.maxHp,
-      atk: oppData.atk,
-      def: oppData.def,
-      spd: oppData.spd,
-      lastAction: '', isCharged: false, isGuarding: false, turnDamageTaken: 0, curseTurns: 0, regenTurns: 0,
-      atkUpCount: 0, defUpCount: 0, spdUpCount: 0,
-      atkDownCount: 0, defDownCount: 0, spdDownCount: 0,
-      swapAtkTurns: 0, swapDefTurns: 0, swapSpdTurns: 0,
-      selectedSkills: oppData.selectedSkills || ['attack', 'first_attack', 'heal', 'charge', 'guard', 'curse']
-    };
-
-    // 😈 悪魔の契り: バトル開始時に相手を「のろい」にする
-    if (player.avatar === '😈') {
-      enemy.curseTurns = 3;
-    }
-    if (enemy.avatar === '😈') {
-      player.curseTurns = 3;
-    }
-
-    renderBattleCommands();
-
-    document.getElementById('enemy-select-area').style.display = 'none';
-    document.getElementById('btn-battle-back').style.display = 'none';
-    document.getElementById('battle-area').style.display = 'block';
-
-    document.getElementById('p-icon').innerText = playerAvatar;
-    document.getElementById('p-display-name').innerText = playerName;
-    document.getElementById('e-icon').innerText = enemy.avatar;
-    document.getElementById('e-name').innerText = enemy.name;
-
-    document.getElementById('log').innerHTML = `${enemy.name} との対戦が始まりました！`;
-    if (player.avatar === '😈') logMsg('😈 【悪魔の契り】により、相手は呪い状態でスタート！');
-    if (enemy.avatar === '😈') logMsg('😈 相手の【悪魔の契り】により、呪い状態でスタート！');
-
-    updateCmdButtons();
-    updateHpDisplay();
-    startBattleTimers();
-  }
-
   function playerAction(pAction) {
     if (!inBattle) return;
     clearInterval(turnTimerInterval);
@@ -1977,20 +1911,16 @@
     document.getElementById('btn-surrender').disabled = false;
 
     if (isCpuBattle) {
-      const cpuCmd = chooseCpuAction();
-      applyCpuTurnResult(pAction, cpuCmd);
+      executeTurnSequence(pAction, chooseCpuAction());
     } else {
       logMsg('選択完了。相手の行動を待っています...');
-      const updateObj = {};
-      updateObj[myRole + 'Cmd'] = pAction;
-      roomRef.update(updateObj);
+      roomRef.update({ [`${myRole}Cmd`]: pAction });
     }
   }
 
   function getActionPriority(cmd, unit) {
     const skill = SKILLS[cmd];
     let basePrio = skill ? skill.priority : 0;
-
     // 🧙‍♂️ 魔法使い【高速詠唱】: 変化技の優先度を＋1する
     if (unit && unit.avatar === '🧙‍♂️' && skill && skill.type === '変化') {
       basePrio += 1;
@@ -1998,32 +1928,29 @@
     return basePrio;
   }
 
-  function applyCpuTurnResult(pCmd, cpuCmd) {
+  function executeTurnSequence(pCmd, eCmd) {
     logMsg(`<strong>--- 第 ${turnCount} ターン ---</strong>`);
     player.turnDamageTaken = 0;
     enemy.turnDamageTaken = 0;
 
     // 🐱 キャット【きまぐれ】判定（20%で先制）
-    let pCatWhim = (player.avatar === '🐱' && Math.random() < 0.20);
-    let eCatWhim = (enemy.avatar === '🐱' && Math.random() < 0.20);
+    const pCatWhim = (player.avatar === '🐱' && Math.random() < 0.20);
+    const eCatWhim = (enemy.avatar === '🐱' && Math.random() < 0.20);
 
-    let pPriority = pCatWhim ? 999 : getActionPriority(pCmd, player);
-    let ePriority = eCatWhim ? 999 : getActionPriority(cpuCmd, enemy);
+    const pPriority = pCatWhim ? 999 : getActionPriority(pCmd, player);
+    const ePriority = eCatWhim ? 999 : getActionPriority(eCmd, enemy);
 
     if (pCatWhim) logMsg(`🐱 【きまぐれ】発動！ ${playerName} は相手より先に行動する！`);
     if (eCatWhim) logMsg(`🐱 【きまぐれ】発動！ ${enemy.name} は相手より先に行動する！`);
 
     let playerFirst = false;
-    if (pPriority > ePriority) playerFirst = true;
-    else if (ePriority > pPriority) playerFirst = false;
-    else {
-      const pSpd = getEffectiveStat(player, 'spd', enemy);
-      const eSpd = getEffectiveStat(enemy, 'spd', player);
-      playerFirst = pSpd >= eSpd;
+    if (pPriority !== ePriority) {
+      playerFirst = pPriority > ePriority;
+    } else {
+      playerFirst = getEffectiveStat(player, 'spd', enemy) >= getEffectiveStat(enemy, 'spd', player);
     }
 
-    // 🐲 行動実行ヘルパー関数
-    const executePlayerAction = () => {
+    const runPlayerAction = () => {
       if (enemy.avatar === '🐲' && Math.random() < 0.10) {
         logMsg(`🐲 【竜の威圧】を受けた！ ${playerName} は威圧されて技が出せない！`);
       } else {
@@ -2031,114 +1958,36 @@
       }
     };
 
-    const executeEnemyAction = () => {
+    const runEnemyAction = () => {
       if (player.avatar === '🐲' && Math.random() < 0.10) {
         logMsg(`🐲 【竜の威圧】を発動！ ${enemy.name} は威圧されて技が出せない！`);
       } else {
-        processAction(enemy, player, cpuCmd, enemy.name, 'enemy');
+        processAction(enemy, player, eCmd, enemy.name, 'enemy');
       }
     };
 
-    if (playerFirst) {
-      executePlayerAction();
-      if (enemy.hp > 0) {
-        setTimeout(() => {
-          executeEnemyAction();
-          endTurn();
-        }, 1000);
-      } else {
+    const firstStep = playerFirst ? runPlayerAction : runEnemyAction;
+    const secondStep = playerFirst ? runEnemyAction : runPlayerAction;
+    const secondActor = playerFirst ? enemy : player;
+
+    firstStep();
+    if (secondActor.hp > 0) {
+      setTimeout(() => {
+        secondStep();
         endTurn();
-      }
+      }, 1000);
     } else {
-      executeEnemyAction();
-      if (player.hp > 0) {
-        setTimeout(() => {
-          executePlayerAction();
-          endTurn();
-        }, 1000);
-      } else {
-        endTurn();
-      }
+      endTurn();
     }
   }
 
-  function resolveTurn(hostCmd, guestCmd) {
-    roomRef.update({
-      turnResult: {
-        turn: turnCount,
-        hostCmd: hostCmd,
-        guestCmd: guestCmd
-      },
-      hostCmd: null,
-      guestCmd: null,
-      resolving: false
-    });
-  }
-
-  function applyTurnResult(result) {
-    logMsg(`<strong>--- 第 ${turnCount} ターン ---</strong>`);
-    player.turnDamageTaken = 0;
-    enemy.turnDamageTaken = 0;
-    
-    const myCmd = (myRole === 'host') ? result.hostCmd : result.guestCmd;
-    const oppCmd = (myRole === 'host') ? result.guestCmd : result.hostCmd;
-
-    // 🐱 キャット【きまぐれ】判定（20%で先制）
-    let pCatWhim = (player.avatar === '🐱' && Math.random() < 0.20);
-    let eCatWhim = (enemy.avatar === '🐱' && Math.random() < 0.20);
-
-    let pPriority = pCatWhim ? 999 : getActionPriority(myCmd, player);
-    let ePriority = eCatWhim ? 999 : getActionPriority(oppCmd, enemy);
-
-    if (pCatWhim) logMsg(`🐱 【きまぐれ】発動！ ${playerName} は相手より先に行動する！`);
-    if (eCatWhim) logMsg(`🐱 【きまぐれ】発動！ ${enemy.name} は相手より先に行動する！`);
-
-    let playerFirst = false;
-    if (pPriority > ePriority) playerFirst = true;
-    else if (ePriority > pPriority) playerFirst = false;
-    else {
-      const pSpd = getEffectiveStat(player, 'spd', enemy);
-      const eSpd = getEffectiveStat(enemy, 'spd', player);
-      playerFirst = pSpd >= eSpd;
-    }
-
-    // 🐲 行動実行ヘルパー関数
-    const executePlayerAction = () => {
-      if (enemy.avatar === '🐲' && Math.random() < 0.10) {
-        logMsg(`🐲 【竜の威圧】を受けた！ ${playerName} は威圧されて技が出せない！`);
-      } else {
-        processAction(player, enemy, myCmd, playerName, 'player');
-      }
-    };
-
-    const executeEnemyAction = () => {
-      if (player.avatar === '🐲' && Math.random() < 0.10) {
-        logMsg(`🐲 【竜の威圧】を発動！ ${enemy.name} は威圧されて技が出せない！`);
-      } else {
-        processAction(enemy, player, oppCmd, enemy.name, 'enemy');
-      }
-    };
-
-    if (playerFirst) {
-      executePlayerAction();
-      if (enemy.hp > 0) {
-        setTimeout(() => {
-          executeEnemyAction();
-          endTurn();
-        }, 1000);
-      } else {
-        endTurn();
-      }
+  // ダメージ適用（🤖 ロボットの堅牢装甲判定を含む）
+  function applyDamageWithArmor(target, damage, endureMsg = 'ダメージを耐え、HP1で残った！') {
+    if (target.avatar === '🤖' && (target.hp / target.maxHp) >= 0.75 && damage >= target.hp) {
+      target.hp = 1;
+      logMsg(`🤖 【堅牢装甲】発動！ ${endureMsg}`);
     } else {
-      executeEnemyAction();
-      if (player.hp > 0) {
-        setTimeout(() => {
-          executePlayerAction();
-          endTurn();
-        }, 1000);
-      } else {
-        endTurn();
-      }
+      target.hp = Math.max(0, target.hp - damage);
     }
   }
 
@@ -2146,7 +1995,7 @@
     const targetSide = (actorSide === 'player') ? 'enemy' : 'player';
     const skillData = SKILLS[actionName] || { name: actionName };
 
-    // 🥷 忍者【神出鬼没】: 毎ターン20%の確率で相手の技を回避する
+    // 🥷 忍者【神出鬼没】: 毎ターン20%の確率で相手の攻撃技を回避する
     if (target.avatar === '🥷' && skillData.type === '攻撃' && Math.random() < 0.20) {
       logMsg(`🥷 【神出鬼没】発動！ ${target.name || actorLabel} の攻撃を華麗に回避した！`);
       playEffect(targetSide, 'guard');
@@ -2154,174 +2003,164 @@
       return;
     }
 
-    if (actionName === 'guard') {
-      actor.isGuarding = true;
-      logMsg(`${actorLabel}は **${skillData.name}** の態勢に入った！`);
-      playEffect(actorSide, 'guard');
-    } 
-    else if (actionName === 'charge') {
-      actor.isCharged = true;
-      logMsg(`${actorLabel}は **${skillData.name}**！ 力を溜めた！`);
-      playEffect(actorSide, 'charge');
-    } 
-    else if (actionName === 'heal') {
-      const healAmt = Math.max(10, Math.floor(actor.maxHp * 0.2));
-      actor.hp = Math.min(actor.maxHp, actor.hp + healAmt);
-      logMsg(`${actorLabel}は **${skillData.name}** を使った！ 体力が回復した！`);
-      playEffect(actorSide, 'heal', '', '#22c55e');
-    }
-    else if (actionName === 'regen') {
-      actor.regenTurns = 3;
-      logMsg(`${actorLabel}は **${skillData.name}** を使った！ 持続回復状態になった！`);
-      playEffect(actorSide, 'heal', '💖持続回復', '#22c55e');
-    }
-    else if (actionName === 'life_burst') {
-      if (target.isGuarding) {
-        logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
-        playEffect(targetSide, 'guard');
-      } else {
-        const selfCost = Math.floor(actor.maxHp * 0.2);
-        actor.hp = Math.max(0, actor.hp - selfCost);
-        logMsg(`${actorLabel}は **${skillData.name}** を発動！ 自身の命を削った！`);
-        playEffect(actorSide, 'slash', '', '#ef4444');
+    switch (actionName) {
+      case 'guard':
+        actor.isGuarding = true;
+        logMsg(`${actorLabel}は **${skillData.name}** の態勢に入った！`);
+        playEffect(actorSide, 'guard');
+        break;
 
-        let damage = Math.max(1, selfCost);
-        logMsg(`${actorLabel}の命をかけた一撃！ 防御無視ダメージを与えた！`);
+      case 'charge':
+        actor.isCharged = true;
+        logMsg(`${actorLabel}は **${skillData.name}**！ 力を溜めた！`);
+        playEffect(actorSide, 'charge');
+        break;
 
-        // 🤖 ロボット【堅牢装甲】: HPが75%以上の時、必ず1耐える
-        if (target.avatar === '🤖' && (target.hp / target.maxHp) >= 0.75 && damage >= target.hp) {
-          target.hp = 1;
-          logMsg(`🤖 【堅牢装甲】発動！ ダメージを耐え、HP1で残った！`);
-        } else {
-          target.hp = Math.max(0, target.hp - damage);
-        }
-
-        target.turnDamageTaken += damage;
-        
-        playEffect(targetSide, 'slash', '', '#ef4444');
-        setTimeout(() => playEffect(targetSide, 'shake'), 100);
+      case 'heal': {
+        const healAmt = Math.max(10, Math.floor(actor.maxHp * 0.2));
+        actor.hp = Math.min(actor.maxHp, actor.hp + healAmt);
+        logMsg(`${actorLabel}は **${skillData.name}** を使った！ 体力が回復した！`);
+        playEffect(actorSide, 'heal', '', '#22c55e');
+        break;
       }
-    }
-    else if (actionName === 'attack' || actionName === 'first_attack' || actionName === 'reversal_strike' || actionName === 'late_bloomer') {
-      if (target.isGuarding) {
-        logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
-        playEffect(targetSide, 'guard');
-      } else {
-        let effAtk = getEffectiveStat(actor, 'atk', target);
-        let effDef = getEffectiveStat(target, 'def', actor);
 
-        if (actionName === 'first_attack') effAtk = Math.floor(effAtk * 0.7);
+      case 'regen':
+        actor.regenTurns = 3;
+        logMsg(`${actorLabel}は **${skillData.name}** を使った！ 持続回復状態になった！`);
+        playEffect(actorSide, 'heal', '💖持続回復', '#22c55e');
+        break;
 
-        if (actor.isCharged) {
-          effAtk *= 2;
-          actor.isCharged = false;
-        }
-
-        let calcAtk = effAtk;
-        if (actionName === 'reversal_strike') {
-          let effTargetAtk = getEffectiveStat(target, 'atk', actor);
-          calcAtk = Math.floor(effAtk * (effTargetAtk / effAtk));
-        } else if (actionName === 'late_bloomer') {
-          let effActorSpd = getEffectiveStat(actor, 'spd', target);
-          let effTargetSpd = getEffectiveStat(target, 'spd', actor);
-          calcAtk = Math.floor(effAtk * (effTargetSpd / effActorSpd));
-        }
-
-        let damage = Math.max(1, calcAtk - effDef);
-
-        logMsg(`${actorLabel}の **${skillData.name}**！ ダメージを与えた！`);
-
-        // 🤖 ロボット【堅牢装甲】: HPが75%以上の時、必ず1耐える
-        if (target.avatar === '🤖' && (target.hp / target.maxHp) >= 0.75 && damage >= target.hp) {
-          target.hp = 1;
-          logMsg(`🤖 【堅牢装甲】発動！ ダメージを耐え、HP1で残った！`);
+      case 'life_burst':
+        if (target.isGuarding) {
+          logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
+          playEffect(targetSide, 'guard');
         } else {
-          target.hp = Math.max(0, target.hp - damage);
-        }
+          const selfCost = Math.floor(actor.maxHp * 0.2);
+          actor.hp = Math.max(0, actor.hp - selfCost);
+          logMsg(`${actorLabel}は **${skillData.name}** を発動！ 自身の命を削った！`);
+          playEffect(actorSide, 'slash', '', '#ef4444');
 
-        target.turnDamageTaken += damage;
-        
-        playEffect(targetSide, 'slash', '', '#ef4444');
-        setTimeout(() => playEffect(targetSide, 'shake'), 100);
-      }
-    }
-    else if (actionName === 'royal_straight_flush') {
-      if (target.isGuarding) {
-        logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
-        playEffect(targetSide, 'guard');
-      } else {
-        const isSuccess = Math.random() < 0.01;
-        if (isSuccess) {
-          logMsg(`${actorLabel}の **${skillData.name}**！ 神がかったカードが揃った！ 一撃必殺！`);
-          
-          if (target.avatar === '🤖' && (target.hp / target.maxHp) >= 0.75) {
-            target.hp = 1;
-            logMsg(`🤖 【堅牢装甲】発動！ 一撃必殺を耐え、HP1で残った！`);
-          } else {
-            target.hp = 0;
+          const damage = Math.max(1, selfCost);
+          logMsg(`${actorLabel}の命をかけた一撃！ 防御無視ダメージを与えた！`);
+          applyDamageWithArmor(target, damage);
+          target.turnDamageTaken += damage;
+
+          playEffect(targetSide, 'slash', '', '#ef4444');
+          setTimeout(() => playEffect(targetSide, 'shake'), 100);
+        }
+        break;
+
+      case 'attack':
+      case 'first_attack':
+      case 'reversal_strike':
+      case 'late_bloomer':
+        if (target.isGuarding) {
+          logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
+          playEffect(targetSide, 'guard');
+        } else {
+          let effAtk = getEffectiveStat(actor, 'atk', target);
+          const effDef = getEffectiveStat(target, 'def', actor);
+
+          if (actionName === 'first_attack') effAtk = Math.floor(effAtk * 0.7);
+          if (actor.isCharged) {
+            effAtk *= 2;
+            actor.isCharged = false;
           }
 
+          let calcAtk = effAtk;
+          if (actionName === 'reversal_strike') {
+            const effTargetAtk = getEffectiveStat(target, 'atk', actor);
+            calcAtk = Math.floor(effAtk * (effTargetAtk / effAtk));
+          } else if (actionName === 'late_bloomer') {
+            const effActorSpd = getEffectiveStat(actor, 'spd', target);
+            const effTargetSpd = getEffectiveStat(target, 'spd', actor);
+            calcAtk = Math.floor(effAtk * (effTargetSpd / effActorSpd));
+          }
+
+          const damage = Math.max(1, calcAtk - effDef);
+          logMsg(`${actorLabel}の **${skillData.name}**！ ダメージを与えた！`);
+          applyDamageWithArmor(target, damage);
+          target.turnDamageTaken += damage;
+
+          playEffect(targetSide, 'slash', '', '#ef4444');
+          setTimeout(() => playEffect(targetSide, 'shake'), 100);
+        }
+        break;
+
+      case 'royal_straight_flush':
+        if (target.isGuarding) {
+          logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
+          playEffect(targetSide, 'guard');
+        } else if (Math.random() < 0.01) {
+          logMsg(`${actorLabel}の **${skillData.name}**！ 神がかったカードが揃った！ 一撃必殺！`);
+          applyDamageWithArmor(target, target.hp, '一撃必殺を耐え、HP1で残った！');
           target.turnDamageTaken += target.maxHp;
           playEffect(targetSide, 'slash', '一撃必殺!', '#ef4444');
           setTimeout(() => playEffect(targetSide, 'shake'), 100);
         } else {
           logMsg(`${actorLabel}の **${skillData.name}**！ 役が揃わなかった... 失敗！`);
         }
-      }
-    }
-    else if (actionName === 'counter') {
-      if (actor.turnDamageTaken > 0) {
-        let effActorDef = getEffectiveStat(actor, 'def', target);
-        let effTargetDef = getEffectiveStat(target, 'def', actor);
-        let counterDamage = Math.max(1, actor.turnDamageTaken + effActorDef - effTargetDef);
+        break;
 
-        logMsg(`${actorLabel}の **${skillData.name}**！ 受けた攻撃を跳ね返した！`);
+      case 'counter':
+        if (actor.turnDamageTaken > 0) {
+          const effActorDef = getEffectiveStat(actor, 'def', target);
+          const effTargetDef = getEffectiveStat(target, 'def', actor);
+          const counterDamage = Math.max(1, actor.turnDamageTaken + effActorDef - effTargetDef);
 
-        if (target.avatar === '🤖' && (target.hp / target.maxHp) >= 0.75 && counterDamage >= target.hp) {
-          target.hp = 1;
-          logMsg(`🤖 【堅牢装甲】発動！ カウンターを耐え、HP1で残った！`);
+          logMsg(`${actorLabel}の **${skillData.name}**！ 受けた攻撃を跳ね返した！`);
+          applyDamageWithArmor(target, counterDamage, 'カウンターを耐え、HP1で残った！');
+          playEffect(targetSide, 'slash', '', '#ef4444');
+          setTimeout(() => playEffect(targetSide, 'shake'), 100);
         } else {
-          target.hp = Math.max(0, target.hp - counterDamage);
+          logMsg(`${actorLabel}の **${skillData.name}**！ しかし攻撃を受けていないため失敗した！`);
         }
+        break;
 
-        playEffect(targetSide, 'slash', '', '#ef4444');
-        setTimeout(() => playEffect(targetSide, 'shake'), 100);
-      } else {
-        logMsg(`${actorLabel}の **${skillData.name}**！ しかし攻撃を受けていないため失敗した！`);
+      case 'curse':
+        if (target.isGuarding) {
+          logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
+          playEffect(targetSide, 'guard');
+        } else {
+          target.curseTurns = 3;
+          logMsg(`${actorLabel}の **${skillData.name}**！ 相手に3ターンの呪いをかけた！`);
+          playEffect(targetSide, 'slash', '💀呪い', '#8b5cf6');
+        }
+        break;
+
+      case 'speed_swap':
+      case 'power_swap':
+      case 'guard_swap': {
+        const typeKey = actionName === 'speed_swap' ? 'swapSpdTurns' : (actionName === 'power_swap' ? 'swapAtkTurns' : 'swapDefTurns');
+        actor[typeKey] = 3;
+        target[typeKey] = 3;
+        logMsg(`${actorLabel}の **${skillData.name}**！ お互いのステータスが入れかわった！`);
+        playEffect(actorSide, 'charge', '🔀', '#38bdf8');
+        playEffect(targetSide, 'charge', '🔀', '#38bdf8');
+        break;
       }
-    }
-    else if (actionName === 'curse') {
-      if (target.isGuarding) {
-        logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
-        playEffect(targetSide, 'guard');
-      } else {
-        target.curseTurns = 3;
-        logMsg(`${actorLabel}の **${skillData.name}**！ 相手に3ターンの呪いをかけた！`);
-        playEffect(targetSide, 'slash', '💀呪い', '#8b5cf6');
+
+      case 'speed_up':
+      case 'power_up':
+      case 'guard_up': {
+        const statKey = actionName === 'speed_up' ? 'spdUpCount' : (actionName === 'power_up' ? 'atkUpCount' : 'defUpCount');
+        const statLabel = actionName === 'speed_up' ? '素早さ' : (actionName === 'power_up' ? '攻撃力' : '防御力');
+        actor[statKey]++;
+        logMsg(`${actorLabel}の **${skillData.name}**！ ${statLabel}がアップした！`);
+        playEffect(actorSide, 'charge', `⬆️${statLabel}`, '#22c55e');
+        break;
       }
-    }
-    else if (actionName === 'speed_swap' || actionName === 'power_swap' || actionName === 'guard_swap') {
-      const typeKey = actionName === 'speed_swap' ? 'swapSpdTurns' : (actionName === 'power_swap' ? 'swapAtkTurns' : 'swapDefTurns');
-      actor[typeKey] = 3;
-      target[typeKey] = 3;
-      logMsg(`${actorLabel}の **${skillData.name}**！ お互いのステータスが入れかわった！`);
-      playEffect(actorSide, 'charge', '🔀', '#38bdf8');
-      playEffect(targetSide, 'charge', '🔀', '#38bdf8');
-    }
-    else if (actionName === 'speed_up' || actionName === 'power_up' || actionName === 'guard_up') {
-      const statKey = actionName === 'speed_up' ? 'spdUpCount' : (actionName === 'power_up' ? 'atkUpCount' : 'defUpCount');
-      const statLabel = actionName === 'speed_up' ? '素早さ' : (actionName === 'power_up' ? '攻撃力' : '防御力');
-      actor[statKey]++;
-      logMsg(`${actorLabel}の **${skillData.name}**！ ${statLabel}がアップした！`);
-      playEffect(actorSide, 'charge', `⬆️${statLabel}`, '#22c55e');
-    }
-    else if (actionName === 'speed_down' || actionName === 'power_down' || actionName === 'guard_down') {
-      const statKey = actionName === 'speed_down' ? 'spdDownCount' : (actionName === 'power_down' ? 'atkDownCount' : 'defDownCount');
-      const statLabel = actionName === 'speed_down' ? '素早さ' : (actionName === 'power_down' ? '攻撃力' : '防御力');
-      
-      target[statKey]++;
-      logMsg(`${actorLabel}の **${skillData.name}**！ 相手の${statLabel}がダウンした！`);
-      playEffect(targetSide, 'charge', `⬇️${statLabel}`, '#ef4444');
+
+      case 'speed_down':
+      case 'power_down':
+      case 'guard_down': {
+        const statKey = actionName === 'speed_down' ? 'spdDownCount' : (actionName === 'power_down' ? 'atkDownCount' : 'defDownCount');
+        const statLabel = actionName === 'speed_down' ? '素早さ' : (actionName === 'power_down' ? '攻撃力' : '防御力');
+        target[statKey]++;
+        logMsg(`${actorLabel}の **${skillData.name}**！ 相手の${statLabel}がダウンした！`);
+        playEffect(targetSide, 'charge', `⬇️${statLabel}`, '#ef4444');
+        break;
+      }
     }
 
     actor.lastAction = actionName;
@@ -2330,25 +2169,20 @@
 
   function endTurn() {
     [player, enemy].forEach(unit => {
+      const unitLabel = unit === player ? playerName : enemy.name;
+
       if (unit.curseTurns > 0) {
         const curseDmg = Math.max(1, Math.floor(unit.maxHp / 8));
-        
-        // 🤖 ロボット【堅牢装甲】
-        if (unit.avatar === '🤖' && (unit.hp / unit.maxHp) >= 0.75 && curseDmg >= unit.hp) {
-          unit.hp = 1;
-          logMsg(`🤖 【堅牢装甲】発動！ 呪いダメージを耐え、HP1で残った！`);
-        } else {
-          unit.hp = Math.max(0, unit.hp - curseDmg);
-        }
-
+        applyDamageWithArmor(unit, curseDmg, '呪いダメージを耐え、HP1で残った！');
         unit.curseTurns--;
-        logMsg(`${unit === player ? playerName : enemy.name}は 呪いにより最大HPの1/8が削られた！`);
+        logMsg(`${unitLabel}は 呪いにより最大HPの1/8が削られた！`);
       }
+
       if (unit.regenTurns > 0) {
         const healAmt = Math.max(5, Math.floor(unit.maxHp * 0.1));
         unit.hp = Math.min(unit.maxHp, unit.hp + healAmt);
         unit.regenTurns--;
-        logMsg(`${unit === player ? playerName : enemy.name}は リジェネでHPが回復した！`);
+        logMsg(`${unitLabel}は リジェネでHPが回復した！`);
       }
 
       if (unit.swapAtkTurns > 0) unit.swapAtkTurns--;
@@ -2358,7 +2192,6 @@
 
     player.isGuarding = false;
     enemy.isGuarding = false;
-
     updateHpDisplay();
 
     if (player.hp <= 0 && enemy.hp <= 0) {
@@ -2408,6 +2241,25 @@
     }
   }
 
+  // ============================================================================
+  // 11. バトルUI・エフェクト表示更新
+  // ============================================================================
+  function renderBattleCommands() {
+    const grid = document.getElementById('battle-cmd-grid');
+    grid.innerHTML = selectedSkills.map(skillId => {
+      const skill = SKILLS[skillId];
+      if (!skill) return '';
+      return `
+        <div class="cmd-btn-container">
+          <button id="btn-skill-${skill.id}" onclick="playerAction('${skill.id}')">${skill.name}</button>
+          <div id="prev-${skill.id}" class="cmd-preview">
+            <button class="info" style="padding: 2px 6px; font-size: 10px; margin: 0;" onclick="showSkillDescModal('${skill.id}', event)">効果を見る</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
   function resetBattleUI() {
     document.getElementById('battle-area').style.display = 'none';
     document.getElementById('enemy-select-area').style.display = 'block';
@@ -2427,57 +2279,79 @@
     selectedSkills.forEach(skillId => {
       const btn = document.getElementById(`btn-skill-${skillId}`);
       if (!btn) return;
-      
-      let isDisabled = false;
-      if (skillId === 'guard' && player.lastAction === 'guard') isDisabled = true;
-      if (skillId === 'charge' && player.lastAction === 'charge') isDisabled = true;
-
-      btn.disabled = isDisabled;
+      const isConsecutiveRestricted = (skillId === 'guard' || skillId === 'charge') && player.lastAction === skillId;
+      btn.disabled = isConsecutiveRestricted;
     });
     document.getElementById('btn-surrender').disabled = false;
   }
 
+  function formatUnitBuffs(unit) {
+    const buffs = [];
+    if (unit.isCharged) buffs.push('🔥溜め');
+    if (unit.curseTurns > 0) buffs.push(`💀呪い(${unit.curseTurns})`);
+    if (unit.regenTurns > 0) buffs.push(`💖回復(${unit.regenTurns})`);
+    if (unit.swapAtkTurns > 0) buffs.push(`🔀攻換(${unit.swapAtkTurns})`);
+    if (unit.swapDefTurns > 0) buffs.push(`🔀防換(${unit.swapDefTurns})`);
+    if (unit.swapSpdTurns > 0) buffs.push(`🔀速換(${unit.swapSpdTurns})`);
+    if (unit.atkUpCount > 0) buffs.push(`⬆️攻x${unit.atkUpCount}`);
+    if (unit.defUpCount > 0) buffs.push(`⬆️防x${unit.defUpCount}`);
+    if (unit.spdUpCount > 0) buffs.push(`⬆️速x${unit.spdUpCount}`);
+    if (unit.atkDownCount > 0) buffs.push(`⬇️攻x${unit.atkDownCount}`);
+    if (unit.defDownCount > 0) buffs.push(`⬇️防x${unit.defDownCount}`);
+    if (unit.spdDownCount > 0) buffs.push(`⬇️速x${unit.spdDownCount}`);
+    return buffs.join(' ');
+  }
+
   function updateHpDisplay() {
     const pPct = Math.max(0, Math.floor((player.hp / player.maxHp) * 100));
-    document.getElementById('p-hp-bar').style.width = pPct + '%';
+    document.getElementById('p-hp-bar').style.width = `${pPct}%`;
     document.getElementById('p-hp-text').innerText = `${player.hp}/${player.maxHp}`;
 
     const ePct = Math.max(0, Math.floor((enemy.hp / enemy.maxHp) * 100));
-    document.getElementById('e-hp-bar').style.width = ePct + '%';
+    document.getElementById('e-hp-bar').style.width = `${ePct}%`;
     document.getElementById('e-hp-text').innerText = `${ePct}%`;
 
-    let pBuffs = [];
-    if (player.isCharged) pBuffs.push('🔥溜め');
-    if (player.curseTurns > 0) pBuffs.push(`💀呪い(${player.curseTurns})`);
-    if (player.regenTurns > 0) pBuffs.push(`💖回復(${player.regenTurns})`);
-    if (player.swapAtkTurns > 0) pBuffs.push(`🔀攻換(${player.swapAtkTurns})`);
-    if (player.swapDefTurns > 0) pBuffs.push(`🔀防換(${player.swapDefTurns})`);
-    if (player.swapSpdTurns > 0) pBuffs.push(`🔀速換(${player.swapSpdTurns})`);
-    if (player.atkUpCount > 0) pBuffs.push(`⬆️攻x${player.atkUpCount}`);
-    if (player.defUpCount > 0) pBuffs.push(`⬆️防x${player.defUpCount}`);
-    if (player.spdUpCount > 0) pBuffs.push(`⬆️速x${player.spdUpCount}`);
-    if (player.atkDownCount > 0) pBuffs.push(`⬇️攻x${player.atkDownCount}`);
-    if (player.defDownCount > 0) pBuffs.push(`⬇️防x${player.defDownCount}`);
-    if (player.spdDownCount > 0) pBuffs.push(`⬇️速x${player.spdDownCount}`);
-    document.getElementById('p-status-buff').innerText = pBuffs.join(' ');
-
-    let eBuffs = [];
-    if (enemy.isCharged) eBuffs.push('🔥溜め');
-    if (enemy.curseTurns > 0) eBuffs.push(`💀呪い(${enemy.curseTurns})`);
-    if (enemy.regenTurns > 0) eBuffs.push(`💖回復(${enemy.regenTurns})`);
-    if (enemy.swapAtkTurns > 0) eBuffs.push(`🔀攻換(${enemy.swapAtkTurns})`);
-    if (enemy.swapDefTurns > 0) eBuffs.push(`🔀防換(${enemy.swapDefTurns})`);
-    if (enemy.swapSpdTurns > 0) eBuffs.push(`🔀速換(${enemy.swapSpdTurns})`);
-    if (enemy.atkUpCount > 0) eBuffs.push(`⬆️攻x${enemy.atkUpCount}`);
-    if (enemy.defUpCount > 0) eBuffs.push(`⬆️防x${enemy.defUpCount}`);
-    if (enemy.spdUpCount > 0) eBuffs.push(`⬆️速x${enemy.spdUpCount}`);
-    if (enemy.atkDownCount > 0) eBuffs.push(`⬇️攻x${enemy.atkDownCount}`);
-    if (enemy.defDownCount > 0) eBuffs.push(`⬇️防x${enemy.defDownCount}`);
-    if (enemy.spdDownCount > 0) eBuffs.push(`⬇️速x${enemy.spdDownCount}`);
-    document.getElementById('e-status-buff').innerText = eBuffs.join(' ');
+    document.getElementById('p-status-buff').innerText = formatUnitBuffs(player);
+    document.getElementById('e-status-buff').innerText = formatUnitBuffs(enemy);
   }
 
-  // 初回読み込み時のデータロードとUI更新
+  function playEffect(targetSide, effectType, popText = '', popColor = '#ef4444') {
+    const prefix = targetSide === 'player' ? 'p' : 'e';
+    const boxEl = document.getElementById(`${prefix}-box`);
+    const fxOverlay = document.getElementById(`${prefix}-fx`);
+    const popEl = document.getElementById(`${prefix}-pop`);
+
+    if (!fxOverlay || !boxEl) return;
+
+    fxOverlay.innerHTML = '';
+    boxEl.classList.remove('fx-shake');
+
+    if (effectType === 'shake') {
+      void boxEl.offsetWidth;
+      boxEl.classList.add('fx-shake');
+    } else if (effectType === 'slash') {
+      fxOverlay.innerHTML = '<div class="fx-slash active">⚔️</div>';
+    } else if (effectType === 'heal') {
+      fxOverlay.innerHTML = '<div class="fx-heal active">✨</div>';
+    } else if (effectType === 'charge') {
+      fxOverlay.innerHTML = '<div class="fx-charge active">🔥</div>';
+    } else if (effectType === 'guard') {
+      fxOverlay.innerHTML = '<div class="fx-guard active"></div>';
+    }
+
+    if (popText !== '' && popEl) {
+      popEl.innerText = popText;
+      popEl.style.color = popColor;
+      popEl.classList.remove('active');
+      void popEl.offsetWidth;
+      popEl.classList.add('active');
+    }
+  }
+
+  // ============================================================================
+  // 12. アプリ初期化
+  // ============================================================================
+  initStatusRows();
   loadLocal();
   updateUI();
 </script>
