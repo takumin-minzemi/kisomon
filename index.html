@@ -551,6 +551,10 @@
           🔤 <strong>トレーニング 8</strong><br>
           <span class="lvl-desc">式の値・代入（1問につき <b>15 PT</b>）</span>
         </button>
+        <button type="button" class="lvl-btn" onclick="selectTrainingLevel(9)" id="lvl-btn-9">
+          🧮 <strong>トレーニング 9</strong><br>
+          <span class="lvl-desc">1次方程式・移項と係数（1問につき <b>20 PT</b>）</span>
+        </button>
       </div>
 
       <button onclick="startTraining()">スタート！</button>
@@ -704,8 +708,8 @@
   // ============================================================================
   const BASE_STATS = { hp: 50, atk: 10, def: 5, spd: 10 };
   const STAT_LABELS = { hp: 'HP', atk: '攻撃力', def: '防御力', spd: '素早さ' };
-  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10, 7: 15, 8: 15 };
-  const TOTAL_TRAINING_LEVELS = 8;
+  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10, 7: 15, 8: 15, 9: 20 };
+  const TOTAL_TRAINING_LEVELS = 9;
 
   const AVATAR_DATA = {
     '🧙‍♂️': { name: '魔法使い', abilityName: '高速詠唱', desc: '変化技の優先度を＋１する。' },
@@ -737,7 +741,7 @@
     guard_up:             { id: 'guard_up',             name: '⬆️ ガードアップ',             desc: '自分の防御力を25%アップ（重ね掛け可）', type: '変化', priority: 0 },
     speed_down:           { id: 'speed_down',           name: '⬇️ スピードダウン',           desc: '相手の素早さを25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
     power_down:           { id: 'power_down',           name: '⬇️ パワーダウン',             desc: '相手の攻撃力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 },
-    guard_down:           { id: 'guard_down',           name: '⬇️ ガードダウン',           desc: '相手の防御力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 }
+    guard_down:           { id: 'guard_down',           name: '⬇️ ガードダウン',             desc: '相手の防御力を25%ダウン（重ね掛け可）', type: '変化', priority: 0 }
   };
 
   const DEFAULT_CPU_SKILLS = ['attack', 'reversal_strike', 'late_bloomer', 'regen', 'guard', 'curse', 'power_up', 'power_down'];
@@ -1582,9 +1586,53 @@
     setupAnswerInput();
   }
 
+  // トレーニング9：移項と1以外の係数を含む1次方程式（解は整数）
+  function generateLinearEquationLv9() {
+    // 答え x を -9〜9（0以外）から決定
+    const xVal = getNonZeroSingleDigit();
+    currentAns = xVal;
+
+    // 係数 a は ±2〜±7（1と-1を除外）
+    const getCoeffNotOne = () => {
+      const n = Math.floor(Math.random() * 6) + 2; // 2〜7
+      return Math.random() < 0.5 ? n : -n;
+    };
+
+    const pattern = Math.floor(Math.random() * 2);
+
+    if (pattern === 0) {
+      // パターン1: ax + b = c （定数項の移項 ＋ 係数で割る）
+      const a = getCoeffNotOne();
+      const b = getNonZeroSingleDigit();
+      const c = a * xVal + b;
+      const bStr = b > 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+
+      document.getElementById('problem').innerText = `${a}x ${bStr} = ${c}`;
+    } else {
+      // パターン2: ax + b = cx + d （文字の移項 ＋ 定数項の移項 ＋ 係数で割る）
+      const a = getCoeffNotOne();
+      let c = getNonZeroSingleDigit();
+      // 移項後の x の係数 (a - c) が 0, 1, -1 にならないように調整
+      while (c === a || Math.abs(a - c) <= 1) {
+        c = getNonZeroSingleDigit();
+      }
+      const b = getNonZeroSingleDigit();
+      const d = (a - c) * xVal + b;
+
+      const bStr = b > 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+      const cStr = c === 1 ? 'x' : (c === -1 ? '-x' : `${c}x`);
+      const dStr = d === 0 ? '' : (d > 0 ? ` + ${d}` : ` - ${Math.abs(d)}`);
+
+      document.getElementById('problem').innerText = `${a}x ${bStr} = ${cStr}${dStr}`;
+    }
+
+    setupAnswerInput('x = ');
+  }
+
   function generateProblem() {
     if (selectedLevel === 7) return generatePowerProblem();
     if (selectedLevel === 8) return generateSubstitutionProblem();
+    if (selectedLevel === 9) return generateLinearEquationLv9();
 
     const formatNum = n => n < 0 ? `(${n})` : n;
 
