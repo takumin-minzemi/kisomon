@@ -175,6 +175,92 @@
     .lvl-btn.selected { border-color: var(--primary); background: #e0e7ff; font-weight: bold; }
     .lvl-desc { font-size: 12px; color: #64748b; }
 
+    /* コンボ・自己ベスト・ミス問題用スタイル */
+    .combo-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      box-shadow: 0 1px 4px rgba(239, 68, 68, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .combo-badge.bonus-pop {
+      background: linear-gradient(135deg, #eab308, #f97316);
+      transform: scale(1.03);
+    }
+    .best-score-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+    .miss-list-box {
+      text-align: left;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 14px 0;
+    }
+    .miss-list-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #be123c;
+      margin: 0 0 8px 0;
+    }
+    .miss-item {
+      background: #ffffff;
+      border: 1px solid #ffe4e6;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .miss-item summary {
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #1e293b;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .miss-item summary::-webkit-details-marker { display: none; }
+    .miss-item summary .tap-hint {
+      font-size: 11px;
+      color: #e11d48;
+      background: #ffe4e6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    .miss-answer-body {
+      padding: 6px 10px 8px 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #15803d;
+      background: #f0fdf4;
+      border-top: 1px dashed #bbf7d0;
+    }
+    .miss-steps {
+      font-size: 12px;
+      font-weight: normal;
+      color: #334155;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
     /* 技デッキ編集画面 */
     .skill-card {
       background: #f8fafc;
@@ -528,44 +614,44 @@
     <!-- 2-1. トレーニング準備 -->
     <div id="screen-training-ready" class="screen">
       <h2>⏱️ 30秒トレーニング</h2>
-      <p style="font-size: 14px; color: #475569;">コースを選択してください（1問あたりの獲得PTが変わります）</p>
+      <p style="font-size: 14px; color: #475569;">コースを選択してください（5コンボごとに一律 <b>+5 PT</b> ボーナス！）</p>
 
       <div class="lvl-list">
         <button type="button" class="lvl-btn selected" onclick="selectTrainingLevel(1)" id="lvl-btn-1">
           🌱 <strong>トレーニング 1</strong><br>
-          <span class="lvl-desc">加法、減法、乗法（1問につき <b>1 PT</b>）</span>
+          <span class="lvl-desc">加法、減法、乗法（1問につき <b>1 PT</b>） <span id="best-badge-1"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(2)" id="lvl-btn-2">
           🌿 <strong>トレーニング 2</strong><br>
-          <span class="lvl-desc">加法、減法、乗法（1問につき <b>5 PT</b>）</span>
+          <span class="lvl-desc">加法、減法、乗法（1問につき <b>5 PT</b>） <span id="best-badge-2"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(3)" id="lvl-btn-3">
           ⚡ <strong>トレーニング 3</strong><br>
-          <span class="lvl-desc">正負の加法、減法、乗法（1問につき <b>2 PT</b>）</span>
+          <span class="lvl-desc">正負の加法、減法、乗法（1問につき <b>2 PT</b>） <span id="best-badge-3"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(4)" id="lvl-btn-4">
           🔥 <strong>トレーニング 4</strong><br>
-          <span class="lvl-desc">正負の加法、減法、乗法（1問につき <b>6 PT</b>）</span>
+          <span class="lvl-desc">正負の加法、減法、乗法（1問につき <b>6 PT</b>） <span id="best-badge-4"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(5)" id="lvl-btn-5">
           📐 <strong>トレーニング 5</strong><br>
-          <span class="lvl-desc">1次方程式（1問につき <b>5 PT</b>）</span>
+          <span class="lvl-desc">1次方程式（1問につき <b>5 PT</b>） <span id="best-badge-5"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(6)" id="lvl-btn-6">
           🌌 <strong>トレーニング 6</strong><br>
-          <span class="lvl-desc">1次方程式（1問につき <b>10 PT</b>）</span>
+          <span class="lvl-desc">1次方程式（1問につき <b>10 PT</b>） <span id="best-badge-6"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(7)" id="lvl-btn-7">
           💥 <strong>トレーニング 7</strong><br>
-          <span class="lvl-desc">累乗と四則（1問につき <b>15 PT</b>）</span>
+          <span class="lvl-desc">累乗と四則（1問につき <b>15 PT</b>） <span id="best-badge-7"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(8)" id="lvl-btn-8">
           🔤 <strong>トレーニング 8</strong><br>
-          <span class="lvl-desc">式の値・代入（1問につき <b>15 PT</b>）</span>
+          <span class="lvl-desc">式の値・代入（1問につき <b>15 PT</b>） <span id="best-badge-8"></span></span>
         </button>
         <button type="button" class="lvl-btn" onclick="selectTrainingLevel(9)" id="lvl-btn-9">
           🧮 <strong>トレーニング 9</strong><br>
-          <span class="lvl-desc">1次方程式・移項と係数（1問につき <b>25 PT</b>）</span>
+          <span class="lvl-desc">1次方程式・移項と係数（1問につき <b>25 PT</b>） <span id="best-badge-9"></span></span>
         </button>
       </div>
 
@@ -578,7 +664,10 @@
     <div id="screen-training-play" class="screen">
       <div style="font-size: 14px; color: #64748b; font-weight: bold;"><span id="play-level-label">トレーニング 1</span></div>
       <div class="timer-display">残り: <span id="timer">30</span> 秒</div>
-      <p>正解数: <strong id="current-score" style="color:var(--primary);">0</strong> 問</p>
+      <p style="margin: 6px 0;">
+        正解数: <strong id="current-score" style="color:var(--primary);">0</strong> 問
+        <span id="combo-display" class="combo-badge" style="display:none;">🔥 0コンボ!</span>
+      </p>
       
       <div style="font-size:28px; margin: 20px 0;">
         <div id="problem" style="margin-bottom: 12px; line-height: 1.4;">?</div>
@@ -593,10 +682,18 @@
     <!-- 2-3. トレーニングFB -->
     <div id="screen-training-fb" class="screen">
       <h2>🎉 タイムアップ！</h2>
-      <p style="font-size: 18px;">正解数: <strong id="fb-score" style="font-size: 28px; color: var(--primary);">0</strong> 問</p>
-      <p style="font-size: 20px;">獲得ポイント: <strong id="fb-pt" style="color: #22c55e;">+0</strong> PT</p>
-      <p id="fb-comment" style="color: #6b7280; font-weight: bold; margin: 15px 0;"></p>
+      <p style="font-size: 18px; margin: 6px 0;">正解数: <strong id="fb-score" style="font-size: 28px; color: var(--primary);">0</strong> 問</p>
+      <div id="fb-best-area" style="margin: 4px 0 8px 0;"></div>
+      <p style="font-size: 15px; color: #b45309; font-weight: bold; margin: 4px 0;">
+        最大コンボ: <span id="fb-max-combo">0</span> 回
+        <span id="fb-bonus-text" style="color: #ea580c; margin-left: 6px;"></span>
+      </p>
+      <p style="font-size: 20px; margin: 8px 0;">獲得ポイント: <strong id="fb-pt" style="color: #22c55e;">+0</strong> PT</p>
+      <p id="fb-comment" style="color: #6b7280; font-weight: bold; margin: 10px 0;"></p>
       
+      <!-- 間違えた問題リスト（タップで答えを表示） -->
+      <div id="fb-miss-container"></div>
+
       <button onclick="showScreen('screen-training-ready')">もう一度挑戦</button>
       <button class="secondary" onclick="showScreen('screen-home')">ホームへ戻る</button>
     </div>
@@ -722,6 +819,9 @@
   const STAT_LABELS = { hp: 'HP', atk: '攻撃力', def: '防御力', spd: '素早さ' };
   const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10, 7: 15, 8: 15, 9: 25 };
   const TOTAL_TRAINING_LEVELS = 9;
+  const COMBO_BONUS_INTERVAL = 5; // 5コンボごとに
+  const COMBO_BONUS_PT = 5;       // 全コース一律 +5 PT
+  const BEST_SCORES_KEY = 'kisomon_best_scores';
 
   const AVATAR_DATA = {
     '🧙‍♂️': { name: '魔法使い', abilityName: '高速詠唱', desc: '変化技の優先度を＋１する。' },
@@ -793,10 +893,17 @@
 
   // トレーニング状態
   let currentAns = 0;
+  let currentProblemText = '';
+  let currentExplanation = '';
+  let currentAnswerPrefix = '';
   let timerInterval = null;
   let timeLeft = 30;
   let trainingScore = 0;
   let selectedLevel = 1;
+  let currentCombo = 0;
+  let maxCombo = 0;
+  let totalComboBonusPt = 0;
+  let missedProblems = []; // { text: string, ans: string }
 
   // ステータス長押し制御
   let holdTimeout = null;
@@ -898,6 +1005,34 @@
     const downCount = unit[`${statType}DownCount`];
     const val = Math.floor(base * Math.pow(1.25, upCount) * Math.pow(0.75, downCount));
     return Math.max(1, val);
+  }
+
+  // 自己ベスト管理（localStorageのみに安全に保存）
+  function loadBestScores() {
+    try {
+      const raw = localStorage.getItem(BEST_SCORES_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveBestScores(scoresObj) {
+    try {
+      localStorage.setItem(BEST_SCORES_KEY, JSON.stringify(scoresObj));
+    } catch (e) {
+      console.error('Best score save failed', e);
+    }
+  }
+
+  function renderBestBadgesOnReady() {
+    const bestScores = loadBestScores();
+    for (let i = 1; i <= TOTAL_TRAINING_LEVELS; i++) {
+      const badgeEl = document.getElementById(`best-badge-${i}`);
+      if (!badgeEl) continue;
+      const best = bestScores[i];
+      badgeEl.innerHTML = best ? `／ <strong style="color:#d97706;">ベスト: ${best}問</strong>` : '';
+    }
   }
 
   // ============================================================================
@@ -1206,6 +1341,7 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(screenId).classList.add('active');
 
+    if (screenId === 'screen-training-ready') renderBestBadgesOnReady();
     if (screenId === 'screen-battle') updateCpuLevel();
     if (screenId === 'screen-skills') renderSkillsList();
     if (screenId === 'screen-character-select') renderCharacterSelectGrid();
@@ -1460,13 +1596,34 @@
     }
   }
 
+  function updateComboDisplay(isBonus = false) {
+    const comboEl = document.getElementById('combo-display');
+    if (!comboEl) return;
+    if (currentCombo >= 2) {
+      comboEl.style.display = 'inline-block';
+      comboEl.textContent = isBonus
+        ? `🔥 ${currentCombo}コンボ (+${COMBO_BONUS_PT}PT)`
+        : `🔥 ${currentCombo}コンボ!`;
+      comboEl.classList.toggle('bonus-pop', isBonus);
+    } else {
+      comboEl.style.display = 'none';
+      comboEl.classList.remove('bonus-pop');
+    }
+  }
+
   function startTraining() {
     timeLeft = 30;
     trainingScore = 0;
+    currentCombo = 0;
+    maxCombo = 0;
+    totalComboBonusPt = 0;
+    missedProblems = [];
+
     document.getElementById('timer').innerText = timeLeft;
     document.getElementById('current-score').innerText = trainingScore;
     document.getElementById('calc-msg').innerText = '';
     document.getElementById('play-level-label').innerText = `トレーニング ${selectedLevel}`;
+    updateComboDisplay(false);
 
     showScreen('screen-training-play');
     generateProblem();
@@ -1483,6 +1640,7 @@
   }
 
   function setupAnswerInput(prefixHtml = '') {
+    currentAnswerPrefix = prefixHtml;
     const ansContainer = document.getElementById('answer-container');
     ansContainer.innerHTML = `${prefixHtml}<input type="number" id="answer" autofocus>`;
     const ansInput = document.getElementById('answer');
@@ -1569,6 +1727,26 @@
     }
 
     currentAns = ans;
+    currentProblemText = expr;
+    if (pattern === 0) {
+      currentExplanation = expr.includes('³')
+        ? `${expr} = ${expr.replace('³', '')}×${expr.replace('³', '')}×${expr.replace('³', '')} = ${ans}`
+        : `${expr} = ${expr.replace('²', '')}×${expr.replace('²', '')} = ${ans}`;
+    } else if (pattern === 1) {
+      currentExplanation = expr.includes('³')
+        ? `${expr} = (負)²×(負) = ${ans}`
+        : `${expr} = ${expr.replace('²', '')}×${expr.replace('²', '')} = ${ans}`;
+    } else if (pattern === 2) {
+      currentExplanation = `カッコの外の−に注意：${expr} = -(${Math.abs(ans)}) = ${ans}`;
+    } else {
+      const m = expr.match(/^(.+²)\s*([+-])\s*(\d+)$/);
+      if (m) {
+        const sqVal = m[2] === '+' ? ans - Number(m[3]) : ans + Number(m[3]);
+        currentExplanation = `${expr} = ${sqVal} ${m[2]} ${m[3]} = ${ans}`;
+      } else {
+        currentExplanation = `${expr} = ${ans}`;
+      }
+    }
     document.getElementById('problem').innerHTML = expr;
     setupAnswerInput();
   }
@@ -1585,6 +1763,9 @@
       const bStr = b > 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
 
       currentAns = a * xVal + b;
+      currentProblemText = `x = ${xVal} のとき ${aStr} ${bStr}`;
+      const xFmt = xVal < 0 ? `(${xVal})` : `${xVal}`;
+      currentExplanation = `${a}×${xFmt} ${bStr} = ${a * xVal} ${bStr} = ${currentAns}`;
       document.getElementById('problem').innerHTML =
         `<div style="font-size: 18px; color: #475569; margin-bottom: 4px;">x = ${xVal} のとき</div><div>${aStr} ${bStr}</div>`;
     } else {
@@ -1597,6 +1778,11 @@
       const c2Str = c2 === 1 ? '+ b' : (c2 === -1 ? '- b' : (c2 > 0 ? `+ ${c2}b` : `- ${Math.abs(c2)}b`));
 
       currentAns = c1 * aVal + c2 * bVal;
+      currentProblemText = `a = ${aVal}, b = ${bVal} のとき ${c1Str} ${c2Str}`;
+      const aFmt = aVal < 0 ? `(${aVal})` : `${aVal}`;
+      const bFmt = bVal < 0 ? `(${bVal})` : `${bVal}`;
+      const term2 = c2 * bVal >= 0 ? `+ ${c2 * bVal}` : `- ${Math.abs(c2 * bVal)}`;
+      currentExplanation = `${c1}×${aFmt} ${c2 >= 0 ? '+' : '-'} ${Math.abs(c2)}×${bFmt} = ${c1 * aVal} ${term2} = ${currentAns}`;
       document.getElementById('problem').innerHTML =
         `<div style="font-size: 18px; color: #475569; margin-bottom: 4px;">a = ${aVal}, b = ${bVal} のとき</div><div>${c1Str} ${c2Str}</div>`;
     }
@@ -1606,11 +1792,9 @@
 
   // トレーニング9：移項と1以外の係数を含む1次方程式（解は整数）
   function generateLinearEquationLv9() {
-    // 答え x を -9〜9（0以外）から決定
     const xVal = getNonZeroSingleDigit();
     currentAns = xVal;
 
-    // 係数 a は ±2〜±7（1と-1を除外）
     const getCoeffNotOne = () => {
       const n = Math.floor(Math.random() * 6) + 2; // 2〜7
       return Math.random() < 0.5 ? n : -n;
@@ -1619,18 +1803,17 @@
     const pattern = Math.floor(Math.random() * 2);
 
     if (pattern === 0) {
-      // パターン1: ax + b = c （定数項の移項 ＋ 係数で割る）
       const a = getCoeffNotOne();
       const b = getNonZeroSingleDigit();
       const c = a * xVal + b;
       const bStr = b > 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
-
-      document.getElementById('problem').innerText = `${a}x ${bStr} = ${c}`;
+      currentProblemText = `${a}x ${bStr} = ${c}`;
+      const bMove = b > 0 ? `- ${b}` : `+ ${Math.abs(b)}`;
+      currentExplanation = `${a}x = ${c} ${bMove} → ${a}x = ${a * xVal} → x = ${xVal}`;
+      document.getElementById('problem').innerText = currentProblemText;
     } else {
-      // パターン2: ax + b = cx + d （文字の移項 ＋ 定数項の移項 ＋ 係数で割る）
       const a = getCoeffNotOne();
       let c = getNonZeroSingleDigit();
-      // 移項後の x の係数 (a - c) が 0, 1, -1 にならないように調整
       while (c === a || Math.abs(a - c) <= 1) {
         c = getNonZeroSingleDigit();
       }
@@ -1640,8 +1823,11 @@
       const bStr = b > 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
       const cStr = c === 1 ? 'x' : (c === -1 ? '-x' : `${c}x`);
       const dStr = d === 0 ? '' : (d > 0 ? ` + ${d}` : ` - ${Math.abs(d)}`);
-
-      document.getElementById('problem').innerText = `${a}x ${bStr} = ${cStr}${dStr}`;
+      currentProblemText = `${a}x ${bStr} = ${cStr}${dStr}`;
+      const cMove = c > 0 ? `- ${c}x` : `+ ${Math.abs(c)}x`;
+      const bMove2 = b > 0 ? `- ${b}` : `+ ${Math.abs(b)}`;
+      currentExplanation = `${a}x ${cMove} = ${d} ${bMove2} → ${a - c}x = ${(a - c) * xVal} → x = ${xVal}`;
+      document.getElementById('problem').innerText = currentProblemText;
     }
 
     setupAnswerInput('x = ');
@@ -1672,14 +1858,19 @@
         const c = pattern === 0 ? xVal + b : xVal - b;
         const isPlus = (pattern === 0 && b >= 0) || (pattern === 1 && b < 0);
         const signStr = `${isPlus ? '+' : '-'} ${Math.abs(b)}`;
-        document.getElementById('problem').innerText = `x ${signStr} = ${c}`;
+        currentProblemText = `x ${signStr} = ${c}`;
+        const invSign = isPlus ? '-' : '+';
+        currentExplanation = `x = ${c} ${invSign} ${Math.abs(b)} → x = ${xVal}`;
+        document.getElementById('problem').innerText = currentProblemText;
       } else {
         const a = isLv5
           ? getNonZeroSingleDigit()
           : (Math.floor(Math.random() * 9) + 1) * (Math.random() < 0.5 ? 1 : -1);
         const c = a * xVal;
         const aStr = a === 1 ? 'x' : (a === -1 ? '-x' : `${a}x`);
-        document.getElementById('problem').innerText = `${aStr} = ${c}`;
+        currentProblemText = `${aStr} = ${c}`;
+        currentExplanation = `両辺を ${a} でわる → x = ${c} ÷ (${a}) = ${xVal}`;
+        document.getElementById('problem').innerText = currentProblemText;
       }
       return;
     }
@@ -1725,7 +1916,15 @@
     if (op === '-') currentAns = num1 - num2;
     if (op === '*') currentAns = num1 * num2;
 
-    document.getElementById('problem').innerText = `${formatNum(num1)} ${op === '*' ? '×' : op} ${formatNum(num2)}`;
+    currentProblemText = `${formatNum(num1)} ${op === '*' ? '×' : op} ${formatNum(num2)}`;
+    if (op === '-' && num2 < 0) {
+      currentExplanation = `${formatNum(num1)} + (${Math.abs(num2)}) = ${currentAns}`;
+    } else if (op === '+' && num2 < 0) {
+      currentExplanation = `${formatNum(num1)} - ${Math.abs(num2)} = ${currentAns}`;
+    } else {
+      currentExplanation = `${currentProblemText} = ${currentAns}`;
+    }
+    document.getElementById('problem').innerText = currentProblemText;
     setupAnswerInput();
   }
 
@@ -1736,13 +1935,37 @@
 
     if (userAns === currentAns) {
       trainingScore++;
-      points += ptPerAns;
+      currentCombo++;
+      if (currentCombo > maxCombo) maxCombo = currentCombo;
+
+      let earnedNow = ptPerAns;
+      const isComboBonus = (currentCombo > 0 && currentCombo % COMBO_BONUS_INTERVAL === 0);
+      if (isComboBonus) {
+        earnedNow += COMBO_BONUS_PT;
+        totalComboBonusPt += COMBO_BONUS_PT;
+      }
+
+      points += earnedNow;
       saveData();
-      msg.style.color = '#22c55e';
-      msg.innerText = '〇 正解！';
+
+      msg.style.color = isComboBonus ? '#ea580c' : '#22c55e';
+      msg.innerText = isComboBonus
+        ? `🔥 ${currentCombo}コンボ (+${COMBO_BONUS_PT}PT)`
+        : '〇 正解！';
+
       document.getElementById('current-score').innerText = trainingScore;
+      updateComboDisplay(isComboBonus);
       generateProblem();
     } else {
+      currentCombo = 0;
+      updateComboDisplay(false);
+
+      // ミス問題を重複なしで記録
+      if (!missedProblems.some(item => item.text === currentProblemText)) {
+        const ansLabel = currentAnswerPrefix ? `${currentAnswerPrefix}${currentAns}` : `${currentAns}`;
+        missedProblems.push({ text: currentProblemText, ans: ansLabel, exp: currentExplanation });
+      }
+
       msg.style.color = '#ef4444';
       msg.innerText = '✕ 不正解！';
     }
@@ -1750,9 +1973,51 @@
 
   function endTraining() {
     const ptPerAns = LEVEL_POINTS[selectedLevel] || 1;
-    const earnedPoints = trainingScore * ptPerAns;
+    const baseEarned = trainingScore * ptPerAns;
+    const totalEarned = baseEarned + totalComboBonusPt;
+
     document.getElementById('fb-score').innerText = trainingScore;
-    document.getElementById('fb-pt').innerText = `+${earnedPoints}`;
+    document.getElementById('fb-pt').innerText = `+${totalEarned}`;
+    document.getElementById('fb-max-combo').innerText = maxCombo;
+    document.getElementById('fb-bonus-text').innerText = totalComboBonusPt > 0
+      ? `（コンボボーナス +${totalComboBonusPt} PT）`
+      : '';
+
+    // 自己ベストの更新・表示
+    const bestScores = loadBestScores();
+    const prevBest = bestScores[selectedLevel] || 0;
+    const bestArea = document.getElementById('fb-best-area');
+    if (trainingScore > prevBest) {
+      bestScores[selectedLevel] = trainingScore;
+      saveBestScores(bestScores);
+      bestArea.innerHTML = prevBest > 0
+        ? `<span class="best-score-badge">🎉 自己ベスト更新！（前回: ${prevBest}問 → 今回: ${trainingScore}問）</span>`
+        : `<span class="best-score-badge">🎉 初記録！ ベスト: ${trainingScore}問</span>`;
+    } else {
+      bestArea.innerHTML = `<span class="best-score-badge">このコースのベスト: ${prevBest}問</span>`;
+    }
+
+    // 間違えた問題リスト（タップで答えを表示・最大5件）
+    const missContainer = document.getElementById('fb-miss-container');
+    if (missedProblems.length > 0) {
+      const displayMisses = missedProblems.slice(0, 5);
+      missContainer.innerHTML = `
+        <div class="miss-list-box">
+          <p class="miss-list-title">📝 今回のミス問題（タップして答えを確認）</p>
+          ${displayMisses.map(item => `
+            <details class="miss-item">
+              <summary>
+                <span>${item.text}</span>
+                <span class="tap-hint">答えを見る</span>
+              </summary>
+              <div class="miss-answer-body">正解： ${item.ans}<div class="miss-steps">途中式： ${item.exp}</div></div>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      missContainer.innerHTML = '';
+    }
 
     let comment = 'ナイスチャレンジ！';
     if (trainingScore >= 12) comment = '🔥 素晴らしい計算スピード！';
@@ -2586,6 +2851,7 @@
   // ============================================================================
   initStatusRows();
   loadLocal();
+  renderBestBadgesOnReady();
   updateUI();
 </script>
 </body>
