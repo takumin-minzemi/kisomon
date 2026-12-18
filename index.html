@@ -614,7 +614,7 @@
     <!-- 2-1. トレーニング準備 -->
     <div id="screen-training-ready" class="screen">
       <h2>⏱️ 30秒トレーニング</h2>
-      <p style="font-size: 14px; color: #475569;">コースを選択してください（5コンボごとに一律 <b>+5 PT</b> ボーナス！）</p>
+      <p style="font-size: 14px; color: #475569;">コースを選択してください（5コンボで<b>+5</b>、10コンボで<b>+10</b>、15コンボで<b>+15…</b> ボーナス！上限なし）</p>
 
       <div class="lvl-list">
         <button type="button" class="lvl-btn selected" onclick="selectTrainingLevel(1)" id="lvl-btn-1">
@@ -819,8 +819,7 @@
   const STAT_LABELS = { hp: 'HP', atk: '攻撃力', def: '防御力', spd: '素早さ' };
   const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10, 7: 15, 8: 15, 9: 25 };
   const TOTAL_TRAINING_LEVELS = 9;
-  const COMBO_BONUS_INTERVAL = 5; // 5コンボごとに
-  const COMBO_BONUS_PT = 5;       // 全コース一律 +5 PT
+  const COMBO_BONUS_INTERVAL = 5; // 5コンボごとに現在のコンボ数ぶんボーナス（上限なし）
   const BEST_SCORES_KEY = 'kisomon_best_scores';
 
   const AVATAR_DATA = {
@@ -1596,13 +1595,13 @@
     }
   }
 
-  function updateComboDisplay(isBonus = false) {
+  function updateComboDisplay(isBonus = false, bonusPt = 0) {
     const comboEl = document.getElementById('combo-display');
     if (!comboEl) return;
     if (currentCombo >= 2) {
       comboEl.style.display = 'inline-block';
       comboEl.textContent = isBonus
-        ? `🔥 ${currentCombo}コンボ (+${COMBO_BONUS_PT}PT)`
+        ? `🔥 ${currentCombo}コンボ (+${bonusPt}PT)`
         : `🔥 ${currentCombo}コンボ!`;
       comboEl.classList.toggle('bonus-pop', isBonus);
     } else {
@@ -1939,10 +1938,12 @@
       if (currentCombo > maxCombo) maxCombo = currentCombo;
 
       let earnedNow = ptPerAns;
+      let bonusPtNow = 0;
       const isComboBonus = (currentCombo > 0 && currentCombo % COMBO_BONUS_INTERVAL === 0);
       if (isComboBonus) {
-        earnedNow += COMBO_BONUS_PT;
-        totalComboBonusPt += COMBO_BONUS_PT;
+        bonusPtNow = currentCombo;
+        earnedNow += bonusPtNow;
+        totalComboBonusPt += bonusPtNow;
       }
 
       points += earnedNow;
@@ -1950,11 +1951,11 @@
 
       msg.style.color = isComboBonus ? '#ea580c' : '#22c55e';
       msg.innerText = isComboBonus
-        ? `🔥 ${currentCombo}コンボ (+${COMBO_BONUS_PT}PT)`
+        ? `🔥 ${currentCombo}コンボ (+${bonusPtNow}PT)`
         : '〇 正解！';
 
       document.getElementById('current-score').innerText = trainingScore;
-      updateComboDisplay(isComboBonus);
+      updateComboDisplay(isComboBonus, bonusPtNow);
       generateProblem();
     } else {
       currentCombo = 0;
