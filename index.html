@@ -154,6 +154,27 @@
 
     /* トレーニング画面 */
     .timer-display { font-size: 32px; font-weight: bold; color: #ef4444; margin: 10px 0; }
+    .geo-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .geo-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 8px 0;
+    }
+    .geo-note {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
     .lvl-list {
       text-align: left;
       margin: 15px 0;
@@ -658,6 +679,22 @@
           🧮 <strong>トレーニング 9</strong><br>
           <span class="lvl-desc">1次方程式・移項と係数（1問につき <b>25 PT</b>） <span id="best-badge-9"></span></span>
         </button>
+        <button type="button" class="lvl-btn" onclick="selectTrainingLevel(10)" id="lvl-btn-10">
+          📐 <strong>トレーニング 10</strong><br>
+          <span class="lvl-desc">小学校の図形・角度（1問につき <b>5 PT</b>） <span id="best-badge-10"></span></span>
+        </button>
+        <button type="button" class="lvl-btn" onclick="selectTrainingLevel(11)" id="lvl-btn-11">
+          🟩 <strong>トレーニング 11</strong><br>
+          <span class="lvl-desc">小学校の図形・面積（1問につき <b>5 PT</b>） <span id="best-badge-11"></span></span>
+        </button>
+        <button type="button" class="lvl-btn" onclick="selectTrainingLevel(12)" id="lvl-btn-12">
+          🥧 <strong>トレーニング 12</strong><br>
+          <span class="lvl-desc">中１の図形・おうぎ形／立体の体積（1問につき <b>10 PT</b>） <span id="best-badge-12"></span></span>
+        </button>
+        <button type="button" class="lvl-btn" onclick="selectTrainingLevel(13)" id="lvl-btn-13">
+          📏 <strong>トレーニング 13</strong><br>
+          <span class="lvl-desc">中２の図形・角度（1問につき <b>15 PT</b>） <span id="best-badge-13"></span></span>
+        </button>
       </div>
 
       <button onclick="startTraining()">スタート！</button>
@@ -853,8 +890,8 @@
   // ============================================================================
   const BASE_STATS = { hp: 50, atk: 10, def: 5, spd: 10 };
   const STAT_LABELS = { hp: 'HP', atk: '攻撃力', def: '防御力', spd: '素早さ' };
-  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10, 7: 15, 8: 15, 9: 25 };
-  const TOTAL_TRAINING_LEVELS = 9;
+  const LEVEL_POINTS = { 1: 1, 2: 5, 3: 2, 4: 6, 5: 5, 6: 10, 7: 15, 8: 15, 9: 25, 10: 5, 11: 5, 12: 10, 13: 15 };
+  const TOTAL_TRAINING_LEVELS = 13;
   const COMBO_BONUS_INTERVAL = 5; // 5コンボごとに現在のコンボ数ぶんボーナス（上限なし）
   const BEST_SCORES_KEY = 'kisomon_best_scores';
 
@@ -1731,10 +1768,10 @@
     }, 1000);
   }
 
-  function setupAnswerInput(prefixHtml = '') {
+  function setupAnswerInput(prefixHtml = '', suffixHtml = '') {
     currentAnswerPrefix = prefixHtml;
     const ansContainer = document.getElementById('answer-container');
-    ansContainer.innerHTML = `${prefixHtml}<input type="number" id="answer" autofocus>`;
+    ansContainer.innerHTML = `${prefixHtml}<input type="number" id="answer" autofocus>${suffixHtml ? `<span style="font-size:20px; font-weight:bold; margin-left:6px; color:#334155;">${suffixHtml}</span>` : ''}`;
     const ansInput = document.getElementById('answer');
     ansInput.value = '';
     ansInput.focus();
@@ -1925,10 +1962,418 @@
     setupAnswerInput('x = ');
   }
 
+
+  // トレーニング10：小学校の図形（角度：三角形・四角形、5°刻み：1の位が0か5）
+  function generateElemAngleProblem() {
+    const isTriangle = Math.random() < 0.5;
+    let badge = '', badgeColor = '#2563eb', svg = '', ans = 0, pText = '', exp = '', prefix = 'x = ', suffix = '°';
+
+    if (isTriangle) {
+      const a = (Math.floor(Math.random() * 13) + 6) * 5; // 30〜90（5°刻み）
+      const b = (Math.floor(Math.random() * 11) + 4) * 5; // 20〜70（5°刻み）
+      ans = 180 - a - b;
+      badge = '【三角形の角 x】';
+      pText = `三角形の角 (${a}°, ${b}°, x°)`;
+      exp = `180 - (${a} + ${b}) = ${ans}°`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="100,15 25,95 175,95" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="100" y="38" text-anchor="middle" font-size="15" font-weight="bold" fill="#ef4444">x°</text>
+        <text x="48" y="88" text-anchor="start" font-size="14" font-weight="bold" fill="#1e293b">${a}°</text>
+        <text x="152" y="88" text-anchor="end" font-size="14" font-weight="bold" fill="#1e293b">${b}°</text>
+      </svg>`;
+    } else {
+      const a = (Math.floor(Math.random() * 11) + 12) * 5; // 60〜110（5°刻み）
+      const b = (Math.floor(Math.random() * 9) + 14) * 5;  // 70〜110（5°刻み）
+      const c = (Math.floor(Math.random() * 9) + 13) * 5;  // 65〜105（5°刻み）
+      ans = 360 - a - b - c;
+      badge = '【四角形の角 x】';
+      pText = `四角形の角 (${a}°, ${b}°, ${c}°, x°)`;
+      exp = `360 - (${a} + ${b} + ${c}) = ${ans}°`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="45,20 155,25 170,95 30,95" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="54" y="40" font-size="14" font-weight="bold" fill="#1e293b">${a}°</text>
+        <text x="148" y="44" text-anchor="end" font-size="14" font-weight="bold" fill="#1e293b">${b}°</text>
+        <text x="154" y="86" text-anchor="end" font-size="14" font-weight="bold" fill="#1e293b">${c}°</text>
+        <text x="44" y="86" font-size="15" font-weight="bold" fill="#ef4444">x°</text>
+      </svg>`;
+    }
+
+    currentAns = ans;
+    currentProblemText = pText;
+    currentExplanation = exp;
+    document.getElementById('problem').innerHTML =
+      `<div class="geo-badge" style="background:${badgeColor};">${badge}</div>
+       <div class="geo-svg-wrap">${svg}<div class="geo-note">※図はイメージ</div></div>`;
+    setupAnswerInput(prefix, suffix);
+  }
+
+  // トレーニング11：小学校の図形（面積・台形追加・円の面積/円周(π)）
+  function generateElemAreaProblem() {
+    const pattern = Math.floor(Math.random() * 9);
+    let badge = '', badgeColor = '#16a34a', svg = '', ans = 0, pText = '', exp = '', prefix = '面積 = ', suffix = 'cm²';
+    let note = '※図はイメージ';
+
+    if (pattern === 0) {
+      // 普通の三角形の面積
+      const base = (Math.floor(Math.random() * 6) + 2) * 2;
+      const h = Math.floor(Math.random() * 7) + 3;
+      ans = (base * h) / 2;
+      badge = '【三角形の面積】';
+      pText = `底辺${base}cm・高さ${h}cmの三角形の面積`;
+      exp = `${base} × ${h} ÷ 2 = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="100,15 30,90 170,90" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="100" y1="15" x2="100" y2="90" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="106" y="58" font-size="14" font-weight="bold" fill="#16a34a">${h}cm</text>
+        <text x="100" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${base}cm</text>
+      </svg>`;
+    } else if (pattern === 1) {
+      // 直角三角形の面積
+      const base = (Math.floor(Math.random() * 6) + 2) * 2;
+      const h = Math.floor(Math.random() * 7) + 3;
+      ans = (base * h) / 2;
+      badge = '【直角三角形の面積】';
+      pText = `底辺${base}cm・高さ${h}cmの直角三角形の面積`;
+      exp = `${base} × ${h} ÷ 2 = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="50,20 50,90 155,90" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="50" y="80" width="10" height="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+        <text x="44" y="60" text-anchor="end" font-size="14" font-weight="bold" fill="#16a34a">${h}cm</text>
+        <text x="102" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${base}cm</text>
+      </svg>`;
+    } else if (pattern === 2) {
+      // 高さが外部にある三角形の面積
+      const base = (Math.floor(Math.random() * 6) + 2) * 2;
+      const h = Math.floor(Math.random() * 7) + 3;
+      ans = (base * h) / 2;
+      badge = '【三角形の面積（外の高さ）】';
+      pText = `底辺${base}cm・高さ${h}cmの三角形の面積`;
+      exp = `${base} × ${h} ÷ 2 = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="150,18 30,90 100,90" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="100" y1="90" x2="150" y2="90" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="150" y1="18" x2="150" y2="90" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="4,3"/>
+        <rect x="142" y="82" width="8" height="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="156" y="58" font-size="14" font-weight="bold" fill="#16a34a">${h}cm</text>
+        <text x="65" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${base}cm</text>
+      </svg>`;
+    } else if (pattern === 3) {
+      // 平行四辺形の面積
+      const base = Math.floor(Math.random() * 8) + 4;
+      const h = Math.floor(Math.random() * 7) + 3;
+      ans = base * h;
+      badge = '【平行四辺形の面積】';
+      pText = `底辺${base}cm・高さ${h}cmの平行四辺形の面積`;
+      exp = `${base} × ${h} = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="55,20 175,20 145,90 25,90" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="55" y1="20" x2="55" y2="90" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="61" y="60" font-size="14" font-weight="bold" fill="#16a34a">${h}cm</text>
+        <text x="85" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${base}cm</text>
+      </svg>`;
+    } else if (pattern === 4) {
+      // 長方形の面積
+      const w = Math.floor(Math.random() * 8) + 4;
+      const h = Math.floor(Math.random() * 6) + 3;
+      ans = w * h;
+      badge = '【長方形の面積】';
+      pText = `たて${h}cm・横${w}cmの長方形の面積`;
+      exp = `${h} × ${w} = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <rect x="45" y="25" width="120" height="65" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="38" y="62" text-anchor="end" font-size="14" font-weight="bold" fill="#1e293b">${h}cm</text>
+        <text x="105" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${w}cm</text>
+      </svg>`;
+    } else if (pattern === 5) {
+      // 正方形の面積
+      const s = Math.floor(Math.random() * 9) + 3;
+      ans = s * s;
+      badge = '【正方形の面積】';
+      pText = `1辺${s}cmの正方形の面積`;
+      exp = `${s} × ${s} = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <rect x="65" y="18" width="70" height="70" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="58" y="58" text-anchor="end" font-size="14" font-weight="bold" fill="#1e293b">${s}cm</text>
+        <text x="100" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${s}cm</text>
+      </svg>`;
+    } else if (pattern === 6) {
+      // ひし形の面積
+      const d1 = (Math.floor(Math.random() * 5) + 2) * 2;
+      const d2 = (Math.floor(Math.random() * 5) + 2) * 2;
+      ans = (d1 * d2) / 2;
+      badge = '【ひし形の面積】';
+      pText = `対角線が${d1}cmと${d2}cmのひし形の面積`;
+      exp = `${d1} × ${d2} ÷ 2 = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="100,12 160,55 100,98 40,55" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="100" y1="12" x2="100" y2="98" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <line x1="40" y1="55" x2="160" y2="55" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <text x="105" y="36" font-size="12" font-weight="bold" fill="#16a34a">${d1}cm</text>
+        <text x="130" y="70" font-size="12" font-weight="bold" fill="#2563eb">${d2}cm</text>
+      </svg>`;
+    } else if (pattern === 7) {
+      // 台形の面積（必ず整数解：上底＋下底が偶数 or 高さが偶数）
+      const top = Math.floor(Math.random() * 5) + 2; // 2〜6
+      const bot = top + Math.floor(Math.random() * 4) + 2; // 上底より長い
+      const h = (top + bot) % 2 === 0
+        ? (Math.floor(Math.random() * 5) + 3)
+        : (Math.floor(Math.random() * 4) + 2) * 2;
+      ans = ((top + bot) * h) / 2;
+      badge = '【台形の面積】';
+      pText = `上底${top}cm・下底${bot}cm・高さ${h}cmの台形の面積`;
+      exp = `(${top} + ${bot}) × ${h} ÷ 2 = ${ans} cm²`;
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="65,24 135,24 165,90 35,90" fill="#f0fdf4" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="65" y1="24" x2="65" y2="90" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+        <rect x="65" y="82" width="8" height="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="100" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">${top}cm</text>
+        <text x="100" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">${bot}cm</text>
+        <text x="71" y="62" font-size="13" font-weight="bold" fill="#16a34a">${h}cm</text>
+      </svg>`;
+    } else {
+      // 円の面積 または 円周（πの前を整数入力）
+      const r = Math.floor(Math.random() * 9) + 2;
+      const isArea = Math.random() < 0.5;
+      ans = isArea ? r * r : 2 * r;
+      badge = isArea ? '【円の面積（πの前）】' : '【円周の長さ（πの前）】';
+      badgeColor = isArea ? '#16a34a' : '#ea580c';
+      pText = `半径${r}cmの円の${isArea ? '面積' : '円周'}`;
+      exp = isArea ? `π × ${r} × ${r} = ${ans}π cm²` : `2 × ${r} × π = ${ans}π cm`;
+      prefix = isArea ? '面積 = ' : '円周 = ';
+      suffix = isArea ? 'π cm²' : 'π cm';
+      note = '※πの前の整数だけ入力';
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <circle cx="100" cy="55" r="42" fill="${isArea ? '#dcfce7' : '#ffedd5'}" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="100" cy="55" r="3" fill="#1e293b"/>
+        <line x1="100" y1="55" x2="142" y2="55" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="121" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">${r}cm</text>
+      </svg>`;
+    }
+
+    currentAns = ans;
+    currentProblemText = pText;
+    currentExplanation = exp;
+    document.getElementById('problem').innerHTML =
+      `<div class="geo-badge" style="background:${badgeColor};">${badge}</div>
+       <div class="geo-svg-wrap">${svg}<div class="geo-note">${note}</div></div>`;
+    setupAnswerInput(prefix, suffix);
+  }
+
+  // トレーニング12：中1の図形（おうぎ形の弧・面積 ＋ 角柱・円柱・角錐・円錐の体積）
+  function generateJH1GeoProblem() {
+    const mode = Math.random();
+
+    if (mode < 0.5) {
+      const combos = [
+        { r: 6, deg: 60, frac: '1/6', area: 6, arc: 2 },
+        { r: 6, deg: 120, frac: '1/3', area: 12, arc: 4 },
+        { r: 6, deg: 180, frac: '1/2', area: 18, arc: 6 },
+        { r: 4, deg: 90, frac: '1/4', area: 4, arc: 2 },
+        { r: 4, deg: 180, frac: '1/2', area: 8, arc: 4 },
+        { r: 8, deg: 90, frac: '1/4', area: 16, arc: 4 },
+        { r: 8, deg: 45, frac: '1/8', area: 8, arc: 2 },
+        { r: 6, deg: 30, frac: '1/12', area: 3, arc: 1 },
+        { r: 9, deg: 120, frac: '1/3', area: 27, arc: 6 },
+        { r: 10, deg: 180, frac: '1/2', area: 50, arc: 10 },
+        { r: 12, deg: 60, frac: '1/6', area: 24, arc: 4 },
+        { r: 12, deg: 90, frac: '1/4', area: 36, arc: 6 }
+      ];
+      const c = combos[Math.floor(Math.random() * combos.length)];
+      const isArea = Math.random() < 0.5;
+
+      const badge = isArea ? '【おうぎ形の面積（πの前）】' : '【弧の長さ（πの前）】';
+      const badgeColor = isArea ? '#16a34a' : '#ea580c';
+      const ans = isArea ? c.area : c.arc;
+      const prefix = isArea ? '面積 = ' : '弧 = ';
+      const suffix = isArea ? 'π cm²' : 'π cm';
+      const pText = `半径${c.r}cm・中心角${c.deg}°のおうぎ形の${isArea ? '面積' : '弧の長さ'}`;
+      const exp = isArea
+        ? `π × ${c.r}² × ${c.deg}/360 = ${c.r * c.r} × ${c.frac} = ${ans}π cm²`
+        : `2π × ${c.r} × ${c.deg}/360 = ${2 * c.r} × ${c.frac} = ${ans}π cm`;
+
+      const svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <path d="M 100 95 L 155 40 A 78 78 0 0 0 45 40 Z" fill="${isArea ? '#dcfce7' : '#ffedd5'}" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="100" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">${c.deg}°</text>
+        <text x="142" y="72" font-size="14" font-weight="bold" fill="#1e293b">${c.r}cm</text>
+      </svg>`;
+
+      currentAns = ans;
+      currentProblemText = pText;
+      currentExplanation = exp;
+      document.getElementById('problem').innerHTML =
+        `<div class="geo-badge" style="background:${badgeColor};">${badge}</div>
+         <div class="geo-svg-wrap">${svg}<div class="geo-note">※図はイメージ（πの前の整数だけ入力）</div></div>`;
+      setupAnswerInput(prefix, suffix);
+    } else {
+      const volType = Math.floor(Math.random() * 4);
+      let badge = '', badgeColor = '#0284c7', svg = '', ans = 0, pText = '', exp = '', prefix = '体積 = ', suffix = 'cm³', note = '※図はイメージ';
+
+      if (volType === 0) {
+        const w = Math.floor(Math.random() * 5) + 2;
+        const d = Math.floor(Math.random() * 4) + 2;
+        const h = Math.floor(Math.random() * 6) + 3;
+        ans = w * d * h;
+        badge = '【四角柱の体積】';
+        pText = `底面${w}cm×${d}cm・高さ${h}cmの四角柱の体積`;
+        exp = `(${w} × ${d}) × ${h} = ${ans} cm³`;
+        svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+          <polygon points="55,35 125,35 150,20 80,20" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="55" y="35" width="70" height="55" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+          <polygon points="125,35 150,20 150,75 125,90" fill="#7dd3fc" stroke="#1e293b" stroke-width="2"/>
+          <text x="90" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">${w}cm</text>
+          <text x="155" y="88" font-size="12" font-weight="bold" fill="#1e293b">${d}cm</text>
+          <text x="48" y="66" text-anchor="end" font-size="13" font-weight="bold" fill="#0284c7">${h}cm</text>
+        </svg>`;
+      } else if (volType === 1) {
+        const r = Math.floor(Math.random() * 4) + 2;
+        const h = Math.floor(Math.random() * 6) + 3;
+        ans = r * r * h;
+        badge = '【円柱の体積（πの前）】';
+        pText = `半径${r}cm・高さ${h}cmの円柱の体積`;
+        exp = `π × ${r}² × ${h} = ${ans}π cm³`;
+        suffix = 'π cm³';
+        note = '※πの前の整数だけ入力';
+        svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+          <ellipse cx="100" cy="82" rx="38" ry="12" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+          <rect x="62" y="28" width="76" height="54" fill="#e0f2fe" stroke="none"/>
+          <line x1="62" y1="28" x2="62" y2="82" stroke="#1e293b" stroke-width="2"/>
+          <line x1="138" y1="28" x2="138" y2="82" stroke="#1e293b" stroke-width="2"/>
+          <ellipse cx="100" cy="28" rx="38" ry="12" fill="#f0f9ff" stroke="#1e293b" stroke-width="2"/>
+          <line x1="100" y1="28" x2="138" y2="28" stroke="#dc2626" stroke-width="2"/>
+          <text x="119" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">${r}cm</text>
+          <text x="55" y="59" text-anchor="end" font-size="13" font-weight="bold" fill="#0284c7">${h}cm</text>
+        </svg>`;
+      } else if (volType === 2) {
+        const s = Math.floor(Math.random() * 4) + 2;
+        const h = (Math.floor(Math.random() * 3) + 1) * 3;
+        ans = (s * s * h) / 3;
+        badge = '【正四角錐の体積】';
+        pText = `底面1辺${s}cm・高さ${h}cmの正四角錐の体積`;
+        exp = `${s}² × ${h} ÷ 3 = ${ans} cm³`;
+        svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+          <polygon points="100,14 50,82 125,94 155,74" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+          <line x1="100" y1="14" x2="125" y2="94" stroke="#1e293b" stroke-width="2"/>
+          <line x1="100" y1="14" x2="105" y2="82" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,3"/>
+          <text x="112" y="56" font-size="12" font-weight="bold" fill="#0284c7">高さ${h}cm</text>
+          <text x="84" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">${s}cm</text>
+        </svg>`;
+      } else {
+        const r = Math.floor(Math.random() * 4) + 2;
+        const h = (Math.floor(Math.random() * 3) + 1) * 3;
+        ans = (r * r * h) / 3;
+        badge = '【円錐の体積（πの前）】';
+        pText = `半径${r}cm・高さ${h}cmの円錐の体積`;
+        exp = `π × ${r}² × ${h} ÷ 3 = ${ans}π cm³`;
+        suffix = 'π cm³';
+        note = '※πの前の整数だけ入力';
+        svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+          <ellipse cx="100" cy="84" rx="40" ry="12" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+          <polygon points="100,14 60,84 140,84" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+          <line x1="100" y1="14" x2="100" y2="84" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,3"/>
+          <line x1="100" y1="84" x2="140" y2="84" stroke="#dc2626" stroke-width="2"/>
+          <text x="120" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">${r}cm</text>
+          <text x="106" y="54" font-size="12" font-weight="bold" fill="#0284c7">${h}cm</text>
+        </svg>`;
+      }
+
+      currentAns = ans;
+      currentProblemText = pText;
+      currentExplanation = exp;
+      document.getElementById('problem').innerHTML =
+        `<div class="geo-badge" style="background:${badgeColor};">${badge}</div>
+         <div class="geo-svg-wrap">${svg}<div class="geo-note">${note}</div></div>`;
+      setupAnswerInput(prefix, suffix);
+    }
+  }
+
+  // トレーニング13：中2の図形（1°刻み・平行線の折れ線・三角形の外角・多角形の内角の和：〜8角形）
+  function generateJH2GeoProblem() {
+    const pattern = Math.floor(Math.random() * 4);
+    let badge = '', badgeColor = '#7c3aed', svg = '', ans = 0, pText = '', exp = '', prefix = '', suffix = '°';
+
+    if (pattern === 0) {
+      const a = Math.floor(Math.random() * 81) + 35;
+      const isSupp = Math.random() < 0.5;
+      ans = isSupp ? (180 - a) : a;
+      badge = '【平行線 l // m　角 x】';
+      pText = isSupp
+        ? `平行線 l // m で、同位角の隣（${a}°）から x を求める`
+        : `平行線 l // m の錯角（${a}°）`;
+      exp = isSupp
+        ? `同位角が ${a}° なので、x = 180 - ${a} = ${ans}°`
+        : `平行線の錯角は等しいので、x = ${ans}°`;
+      prefix = 'x = ';
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <line x1="20" y1="30" x2="180" y2="30" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="20" y1="80" x2="180" y2="80" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="125" y1="10" x2="75" y2="100" stroke="#475569" stroke-width="2.5"/>
+        <text x="15" y="34" text-anchor="end" font-size="12" font-weight="bold" fill="#475569">l</text>
+        <text x="15" y="84" text-anchor="end" font-size="12" font-weight="bold" fill="#475569">m</text>
+        <text x="106" y="47" font-size="14" font-weight="bold" fill="#1e293b">${a}°</text>
+        <text x="${isSupp ? 96 : 64}" y="74" font-size="15" font-weight="bold" fill="#ef4444">x°</text>
+      </svg>`;
+    } else if (pattern === 1) {
+      const a = Math.floor(Math.random() * 41) + 20;
+      const b = Math.floor(Math.random() * 41) + 20;
+      ans = a + b;
+      badge = '【平行線 l // m　折れ線の角 x】';
+      pText = `平行線 l // m の間で折れた角（上${a}°, 下${b}° → x°）`;
+      exp = `頂点を通る平行線を引くと、錯角の和 → ${a} + ${b} = ${ans}°`;
+      prefix = 'x = ';
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <line x1="20" y1="22" x2="180" y2="22" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="20" y1="88" x2="180" y2="88" stroke="#1e293b" stroke-width="2.5"/>
+        <polyline points="75,22 128,55 78,88" fill="none" stroke="#475569" stroke-width="2.5"/>
+        <text x="15" y="26" text-anchor="end" font-size="12" font-weight="bold" fill="#475569">l</text>
+        <text x="15" y="92" text-anchor="end" font-size="12" font-weight="bold" fill="#475569">m</text>
+        <text x="98" y="36" font-size="13" font-weight="bold" fill="#1e293b">${a}°</text>
+        <text x="100" y="83" font-size="13" font-weight="bold" fill="#1e293b">${b}°</text>
+        <text x="96" y="60" text-anchor="end" font-size="15" font-weight="bold" fill="#ef4444">x°</text>
+      </svg>`;
+    } else if (pattern === 2) {
+      const a = Math.floor(Math.random() * 46) + 25;
+      const b = Math.floor(Math.random() * 41) + 25;
+      ans = a + b;
+      badge = '【三角形の外角 x】';
+      pText = `三角形の2つの内角 ${a}°, ${b}° の外角 x`;
+      exp = `外角 = 隣り合わない2つの内角の和 → ${a} + ${b} = ${ans}°`;
+      prefix = 'x = ';
+      svg = `<svg width="200" height="110" viewBox="0 0 200 110">
+        <polygon points="80,20 25,88 135,88" fill="#f5f3ff" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="135" y1="88" x2="188" y2="88" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="80" y="44" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">${a}°</text>
+        <text x="45" y="82" font-size="14" font-weight="bold" fill="#1e293b">${b}°</text>
+        <text x="148" y="82" font-size="15" font-weight="bold" fill="#ef4444">x°</text>
+      </svg>`;
+    } else {
+      // 多角形の内角の和（四角形〜八角形）
+      const n = Math.floor(Math.random() * 5) + 4; // 4〜8角形
+      const names = { 4: '四角形', 5: '五角形', 6: '六角形', 7: '七角形', 8: '八角形' };
+      ans = 180 * (n - 2);
+      badge = '【多角形の内角の和】';
+      pText = `${names[n]}（${n}角形）の内角の和`;
+      exp = `180° × (${n} - 2) = 180° × ${n - 2} = ${ans}°`;
+      prefix = '合計 = ';
+      svg = `<div style="font-size:26px; font-weight:bold; color:#1e293b; padding:18px 0;">${names[n]}<br><span style="font-size:15px; color:#64748b;">の内角の和は？</span></div>`;
+    }
+
+    currentAns = ans;
+    currentProblemText = pText;
+    currentExplanation = exp;
+    document.getElementById('problem').innerHTML =
+      `<div class="geo-badge" style="background:${badgeColor};">${badge}</div>
+       <div class="geo-svg-wrap">${svg}<div class="geo-note">${pattern === 3 ? '公式: 180° × (n - 2)' : '※図はイメージ'}</div></div>`;
+    setupAnswerInput(prefix, suffix);
+  }
+
   function generateProblem() {
     if (selectedLevel === 7) return generatePowerProblem();
     if (selectedLevel === 8) return generateSubstitutionProblem();
     if (selectedLevel === 9) return generateLinearEquationLv9();
+    if (selectedLevel === 10) return generateElemAngleProblem();
+    if (selectedLevel === 11) return generateElemAreaProblem();
+    if (selectedLevel === 12) return generateJH1GeoProblem();
+    if (selectedLevel === 13) return generateJH2GeoProblem();
 
     const formatNum = n => n < 0 ? `(${n})` : n;
 
