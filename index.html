@@ -357,7 +357,7 @@
       width: 100%;
     }
 
-    #log {
+    #log, .battle-log-review {
       height: 120px;
       overflow-y: auto;
       background: #1e293b;
@@ -368,6 +368,10 @@
       font-size: 13px;
       line-height: 1.5;
       margin-top: 12px;
+    }
+    .battle-log-review {
+      height: 160px;
+      margin: 12px 0 18px 0;
     }
 
     .result-banner { font-size: 48px; margin: 15px 0 5px 0; }
@@ -529,6 +533,7 @@
       <p style="margin-top: 0; margin-bottom: 5px; font-size:14px; color:#64748b;">付与可能ポイント: <strong id="home-pt" style="font-size:18px; color:var(--primary);">0</strong> PT</p>
       
       <div class="record-badge">🏆 今月の対人戦: <span id="home-pvp-wins">0</span>勝 <span id="home-pvp-losses">0</span>敗 <span id="home-pvp-draws">0</span>分</div>
+      <div class="record-badge" style="background:#fef3c7; color:#b45309; margin-left:4px;">👑 殿堂入り: <span id="home-hof">0</span>回 (進行: <span id="home-league-stage">0</span>/5)</div>
 
       <div class="box-panel" style="margin: 15px 0; text-align:left;">
         <strong>ステータス概要:</strong><br>
@@ -724,6 +729,15 @@
           <span class="record-badge">🏆 今月の対人戦戦績: <span id="battle-pvp-wins">0</span>勝 <span id="battle-pvp-losses">0</span>敗 <span id="battle-pvp-draws">0</span>分</span>
         </div>
 
+        <div class="room-box" style="background:#fffbeb; border-color:#fcd34d;">
+          <div style="font-weight:bold; font-size:16px; color:#b45309; margin-bottom:4px;">👑 チャンピオンリーグ（<span id="league-round-text">1</span>周目）</div>
+          <div style="font-size:13px; color:#78350f; margin-bottom:8px;">
+            今月の殿堂入り: <strong id="league-hof-text">0</strong>回 ／ 次: <strong id="league-next-boss-text">第1戦</strong>
+          </div>
+          <button class="warning" style="width:100%; margin:0;" id="btn-league-challenge" onclick="startLeagueBattle()">👑 リーグに挑戦する</button>
+          <p style="font-size:11px; color:#92400e; margin:6px 0 0 0;">※ 連戦中はホームに戻れません。1戦ごとに最大HPの50%回復（バフ・デバフ・リジェネはリセット）</p>
+        </div>
+
         <div class="room-box cpu-box">
           <label style="font-weight: bold; display: block; margin-bottom: 5px;">🤖 CPUのレベル設定（付与PT）</label>
           <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 10px;">
@@ -794,9 +808,17 @@
     <div id="screen-win" class="screen">
       <div class="result-banner">🏆</div>
       <div class="result-title" style="color: #22c55e;">VICTORY!</div>
-      <p style="font-size: 18px; margin-bottom: 25px;"><strong id="win-enemy-name">相手</strong> に勝利した！</p>
-      <button onclick="resetBattleUI(); showScreen('screen-battle');">もう一度対戦する</button>
-      <button class="secondary" onclick="resetBattleUI(); showScreen('screen-home');">ホームへ戻る</button>
+      <p style="font-size: 18px; margin-bottom: 10px;"><strong id="win-enemy-name">相手</strong> に勝利した！</p>
+      <div style="text-align:left; font-size:12px; font-weight:bold; color:#475569;">📜 バトルログ振り返り</div>
+      <div id="win-log-review" class="battle-log-review"></div>
+      <div id="win-normal-btns">
+        <button onclick="resetBattleUI(); showScreen('screen-battle');">もう一度対戦する</button>
+        <button class="secondary" onclick="resetBattleUI(); showScreen('screen-home');">ホームへ戻る</button>
+      </div>
+      <div id="win-league-btns" style="display:none;">
+        <button class="warning" onclick="continueLeagueBattle()">👑 次の相手へ（HP50%回復）</button><br>
+        <button class="danger" style="font-size:14px;" onclick="retireLeague()">🏳️ リタイアしてホームへ</button>
+      </div>
     </div>
 
     <!-- 6. 敗北画面 -->
@@ -804,7 +826,21 @@
       <div class="result-banner">💀</div>
       <div class="result-title" style="color: #ef4444;">DEFEAT...</div>
       <p style="font-size: 18px;"><strong id="lose-enemy-name">相手</strong> に敗北してしまった...</p>
-      <p style="color: #6b7280; margin: 15px 0 25px 0;">トレーニングでステータスを強化して出直そう！</p>
+      <p id="lose-sub-msg" style="color: #6b7280; margin: 10px 0 10px 0;">トレーニングでステータスを強化して出直そう！</p>
+      <div style="text-align:left; font-size:12px; font-weight:bold; color:#475569;">📜 バトルログ振り返り</div>
+      <div id="lose-log-review" class="battle-log-review"></div>
+      <button onclick="resetBattleUI(); showScreen('screen-battle');">もう一度対戦する</button>
+      <button class="secondary" onclick="resetBattleUI(); showScreen('screen-home');">ホームへ戻る</button>
+    </div>
+
+    <!-- 7. 引き分け画面 -->
+    <div id="screen-draw" class="screen">
+      <div class="result-banner">🤝</div>
+      <div class="result-title" style="color: #64748b;">DRAW</div>
+      <p style="font-size: 18px;"><strong id="draw-enemy-name">相手</strong> と引き分けた！</p>
+      <p id="draw-sub-msg" style="color: #6b7280; margin: 10px 0 10px 0;">あと一歩！ステータスや技を見直して再挑戦しよう！</p>
+      <div style="text-align:left; font-size:12px; font-weight:bold; color:#475569;">📜 バトルログ振り返り</div>
+      <div id="draw-log-review" class="battle-log-review"></div>
       <button onclick="resetBattleUI(); showScreen('screen-battle');">もう一度対戦する</button>
       <button class="secondary" onclick="resetBattleUI(); showScreen('screen-home');">ホームへ戻る</button>
     </div>
@@ -824,8 +860,8 @@
 
   const AVATAR_DATA = {
     '🧙‍♂️': { name: '魔法使い', abilityName: '高速詠唱', desc: '変化技の優先度を＋１する。' },
-    '🥷':   { name: '忍者',     abilityName: '神出鬼没', desc: '毎ターン20％の確率で相手の技を回避する。' },
-    '😈':   { name: '悪魔',     abilityName: '悪魔の契り', desc: '解呪の制限時間が1秒になる。バトル開始時相手を「のろい」にする。' },
+    '🥷':   { name: '忍者',     abilityName: '神出鬼没', desc: '毎ターン20％の確率で相手の攻撃技を回避する。' },
+    '😈':   { name: '悪魔',     abilityName: '悪魔の契り', desc: '解呪の制限時間が1.5秒になる。バトル開始時相手を「のろい」にする。' },
     '🤖':   { name: 'ロボット', abilityName: '堅牢装甲', desc: 'HPが75%以上の時、必ず１耐える。' },
     '🐱':   { name: 'キャット', abilityName: 'きまぐれ', desc: '毎ターン20％の確率で素早さと優先度に関係なく、相手より先に行動する。' },
     '🐲':   { name: 'ドラゴン', abilityName: '竜の威圧', desc: '毎ターン10％の確率で相手は技が出せなくなる。' }
@@ -857,6 +893,45 @@
 
   const DEFAULT_CPU_SKILLS = ['attack', 'reversal_strike', 'late_bloomer', 'regen', 'guard', 'curse', 'power_up', 'power_down'];
 
+  const LEAGUE_BASE_LEVELS = [500, 750, 1000, 1250, 1500];
+  const LEAGUE_BOSSES = [
+    {
+      title: '第1戦',
+      name: '四天王 忍者',
+      avatar: '🥷',
+      ratios: { hp: 0.15, atk: 0.25, def: 0.05, spd: 0.55 },
+      skills: ['first_attack', 'speed_up', 'guard_down', 'attack']
+    },
+    {
+      title: '第2戦',
+      name: '四天王 ロボット',
+      avatar: '🤖',
+      ratios: { hp: 0.45, atk: 0.05, def: 0.45, spd: 0.05 },
+      skills: ['guard', 'counter', 'guard_up', 'regen']
+    },
+    {
+      title: '第3戦',
+      name: '四天王 魔法使い',
+      avatar: '🧙‍♂️',
+      ratios: { hp: 0.30, atk: 0.00, def: 0.00, spd: 0.70 },
+      skills: ['power_swap', 'guard_swap', 'power_up', 'attack']
+    },
+    {
+      title: '第4戦',
+      name: '四天王 悪魔',
+      avatar: '😈',
+      ratios: { hp: 0.55, atk: 0.00, def: 0.40, spd: 0.05 },
+      skills: ['curse', 'heal', 'regen', 'guard']
+    },
+    {
+      title: '最終戦',
+      name: 'チャンピオン ドラゴン',
+      avatar: '🐲',
+      ratios: { hp: 0.20, atk: 0.55, def: 0.05, spd: 0.20 },
+      skills: ['attack', 'charge', 'power_up', 'guard']
+    }
+  ];
+
   // ============================================================================
   // 2. Firebase 初期化
   // ============================================================================
@@ -883,6 +958,10 @@
   let pvpWins = 0;
   let pvpLosses = 0;
   let pvpDraws = 0;
+  let leagueStage = 0;      // 0〜4（現在の挑戦ステージ）
+  let hallOfFameCount = 0;  // 今月の殿堂入り回数
+  let isLeagueBattle = false;
+  let leagueCurrentHp = null; // 連戦中の残りHP引き継ぎ用
   let monthlyHistory = [];
   let lastResetMonth = "";
 
@@ -1074,13 +1153,16 @@
         rank: finalRank,
         wins: pvpWins,
         losses: pvpLosses,
-        draws: pvpDraws
+        draws: pvpDraws,
+        hof: hallOfFameCount
       });
 
       points = 0;
       pvpWins = 0;
       pvpLosses = 0;
       pvpDraws = 0;
+      leagueStage = 0;
+      hallOfFameCount = 0;
       player.maxHp = BASE_STATS.hp;
       player.hp = BASE_STATS.hp;
       player.atk = BASE_STATS.atk;
@@ -1101,6 +1183,8 @@
     pvpWins = data.pvpWins || 0;
     pvpLosses = data.pvpLosses || 0;
     pvpDraws = data.pvpDraws || 0;
+    leagueStage = data.leagueStage || 0;
+    hallOfFameCount = data.hallOfFameCount || 0;
     monthlyHistory = data.monthlyHistory || [];
     lastResetMonth = data.lastResetMonth || getCurrentYearMonth();
 
@@ -1130,6 +1214,8 @@
         pvpWins,
         pvpLosses,
         pvpDraws,
+        leagueStage,
+        hallOfFameCount,
         selectedSkills,
         monthlyHistory,
         lastResetMonth,
@@ -1264,7 +1350,8 @@
             users.push({
               playerName: val.playerName || '勇者',
               playerAvatar: val.playerAvatar || '🧙‍♂️',
-              level: Number(val.level) || 0
+              level: Number(val.level) || 0,
+              hof: Number(val.hallOfFameCount) || 0
             });
           }
         });
@@ -1293,7 +1380,7 @@
           const nameDiv = document.createElement('div');
           nameDiv.className = 'ranking-name';
           // textContentを使うことで特殊文字による表示崩れ・XSSを防止
-          nameDiv.textContent = `${userData.playerAvatar} ${userData.playerName}`;
+          nameDiv.textContent = userData.hof > 0 ? `${userData.playerAvatar} ${userData.playerName} (👑${userData.hof})` : `${userData.playerAvatar} ${userData.playerName}`;
 
           const lvlDiv = document.createElement('div');
           lvlDiv.className = 'ranking-lvl';
@@ -1325,7 +1412,7 @@
           <div style="font-weight: bold; width: 85px; color: #475569;">🗓️ ${item.month}</div>
           <div class="ranking-name" style="font-size: 13px; color: #64748b;">
             ${rankText}<br>
-            <span style="font-size: 11px;">対人: ${item.wins}勝 ${item.losses}敗 ${item.draws}分</span>
+            <span style="font-size: 11px;">対人: ${item.wins}勝 ${item.losses}敗 ${item.draws}分 ／ 👑殿堂入り: ${item.hof || 0}回</span>
           </div>
           <div class="ranking-lvl">最終 Lv.${item.level}</div>
         </div>
@@ -1489,6 +1576,12 @@
     document.getElementById('battle-pvp-wins').innerText = pvpWins;
     document.getElementById('battle-pvp-losses').innerText = pvpLosses;
     document.getElementById('battle-pvp-draws').innerText = pvpDraws;
+
+    const hofEl = document.getElementById('home-hof');
+    if (hofEl) hofEl.innerText = hallOfFameCount;
+    const stageEl = document.getElementById('home-league-stage');
+    if (stageEl) stageEl.innerText = leagueStage;
+    updateLeagueUI();
 
     document.getElementById('home-hp').innerText = player.maxHp;
     document.getElementById('home-atk').innerText = player.atk;
@@ -2095,7 +2188,91 @@
     startBattleTimers();
   }
 
+  function getLeagueMultiplier(hofCount) {
+    return Math.pow(2, hofCount);
+  }
+
+  function getLeagueBossLevel(stageIndex, hofCount) {
+    const base = LEAGUE_BASE_LEVELS[stageIndex] || 500;
+    return base * getLeagueMultiplier(hofCount);
+  }
+
+  function generateLeagueBossStats(level, ratios) {
+    const pts = Math.max(1, level);
+    const hpPts = Math.floor(pts * ratios.hp);
+    const atkPts = Math.floor(pts * ratios.atk);
+    const defPts = Math.floor(pts * ratios.def);
+    const spdPts = Math.max(0, pts - (hpPts + atkPts + defPts));
+    return {
+      hp: BASE_STATS.hp + hpPts,
+      atk: BASE_STATS.atk + atkPts,
+      def: BASE_STATS.def + defPts,
+      spd: BASE_STATS.spd + spdPts
+    };
+  }
+
+  function updateLeagueUI() {
+    const roundEl = document.getElementById('league-round-text');
+    const hofEl = document.getElementById('league-hof-text');
+    const nextBossEl = document.getElementById('league-next-boss-text');
+    const btnEl = document.getElementById('btn-league-challenge');
+    if (!roundEl || !hofEl || !nextBossEl || !btnEl) return;
+
+    const round = hallOfFameCount + 1;
+    const boss = LEAGUE_BOSSES[leagueStage] || LEAGUE_BOSSES[0];
+    const bossLv = getLeagueBossLevel(leagueStage, hallOfFameCount);
+
+    roundEl.innerText = round;
+    hofEl.innerText = hallOfFameCount;
+    nextBossEl.innerText = `${boss.title} ${boss.avatar}${boss.name} (Lv.${bossLv.toLocaleString()})`;
+    btnEl.innerText = `👑 ${boss.title}「${boss.name}」に挑戦！`;
+  }
+
+  function startLeagueBattle() {
+    isCpuBattle = true;
+    isLeagueBattle = true;
+    if (leagueStage === 0 || leagueCurrentHp === null) {
+      leagueCurrentHp = player.maxHp;
+    }
+    const boss = LEAGUE_BOSSES[leagueStage] || LEAGUE_BOSSES[0];
+    const lvl = getLeagueBossLevel(leagueStage, hallOfFameCount);
+    const bossStats = generateLeagueBossStats(lvl, boss.ratios);
+    const enemyName = `Lv.${lvl.toLocaleString()} ${boss.name}`;
+
+    initBattleState({
+      name: enemyName,
+      avatar: boss.avatar,
+      maxHp: bossStats.hp,
+      hp: bossStats.hp,
+      atk: bossStats.atk,
+      def: bossStats.def,
+      spd: bossStats.spd,
+      selectedSkills: boss.skills
+    }, `👑 チャンピオンリーグ ${boss.title}！<br>${enemyName} が 立ちはだかった！`);
+
+    // 連戦中は残りHPを引き継ぐ（バフ・デバフ・リジェネはinitBattleState内でリセット済み）
+    player.hp = Math.max(1, Math.min(player.maxHp, leagueCurrentHp));
+    updateHpDisplay();
+  }
+
+  function continueLeagueBattle() {
+    resetBattleUI();
+    showScreen('screen-battle');
+    startLeagueBattle();
+  }
+
+  function retireLeague() {
+    if (!confirm('リタイアすると第1戦からやり直しになります。よろしいですか？')) return;
+    leagueStage = 0;
+    leagueCurrentHp = null;
+    isLeagueBattle = false;
+    saveData();
+    resetBattleUI();
+    showScreen('screen-home');
+  }
+
   function startCpuBattle() {
+    isLeagueBattle = false;
     isCpuBattle = true;
     const lvl = parseInt(document.getElementById('cpu-level-input').value, 10) || 10;
     const cpuStats = generateCpuStats(lvl);
@@ -2295,19 +2472,19 @@
     document.getElementById('curse-modal').style.display = 'flex';
     document.getElementById('curse-answer').focus();
 
-    // 😈 悪魔の契り: 解呪の制限時間が1秒
-    curseTimeLeft = (enemy.avatar === '😈') ? 1 : 3;
-    document.getElementById('curse-timer').innerText = curseTimeLeft;
+    // 😈 悪魔の契り: 解呪の制限時間が1.5秒
+    curseTimeLeft = (enemy.avatar === '😈') ? 1.5 : 3.0;
+    document.getElementById('curse-timer').innerText = curseTimeLeft.toFixed(1);
 
     clearInterval(curseTimerInterval);
     curseTimerInterval = setInterval(() => {
-      curseTimeLeft--;
-      document.getElementById('curse-timer').innerText = curseTimeLeft;
+      curseTimeLeft = Math.max(0, curseTimeLeft - 0.1);
+      document.getElementById('curse-timer').innerText = curseTimeLeft.toFixed(1);
       if (curseTimeLeft <= 0) {
         clearInterval(curseTimerInterval);
         failCurseChallenge('時間切れ！');
       }
-    }, 1000);
+    }, 100);
   }
 
   function checkCurseAnswer() {
@@ -2336,7 +2513,7 @@
   function failCurseChallenge(reason) {
     closeCurseModal();
     const dmg = Math.max(1, Math.floor(player.maxHp / 8));
-    player.hp = Math.max(0, player.hp - dmg);
+    applyDamageWithArmor(player, dmg, '呪いの試練失敗ダメージを耐え、HP1で残った！');
     logMsg(`💀 試練失敗（${reason}）！ 呪いにより体力がさらに削られた！`);
     playEffect('player', 'slash', '', '#8b5cf6');
     updateHpDisplay();
@@ -2494,8 +2671,8 @@
     const targetSide = (actorSide === 'player') ? 'enemy' : 'player';
     const skillData = SKILLS[actionName] || { name: actionName };
 
-    // 🥷 忍者【神出鬼没】: 毎ターン20%の確率で相手の攻撃技を回避する
-    if (target.avatar === '🥷' && skillData.type === '攻撃' && Math.random() < 0.20) {
+    // 🥷 忍者【神出鬼没】: 毎ターン20%の確率で相手の攻撃技を回避する（ライフバーストは自傷後に判定）
+    if (actionName !== 'life_burst' && target.avatar === '🥷' && skillData.type === '攻撃' && Math.random() < 0.20) {
       logMsg(`🥷 【神出鬼没】発動！ ${target.name || actorLabel} の攻撃を華麗に回避した！`);
       playEffect(targetSide, 'guard');
       actor.lastAction = actionName;
@@ -2529,16 +2706,27 @@
         playEffect(actorSide, 'heal', '💖持続回復', '#22c55e');
         break;
 
-      case 'life_burst':
-        if (target.isGuarding) {
-          logMsg(`${actorLabel}の **${skillData.name}**！ ...しかし相手は **まもって** いる！`);
+      case 'life_burst': {
+        const selfCost = Math.floor(actor.maxHp * 0.2);
+        actor.hp = Math.max(0, actor.hp - selfCost);
+        logMsg(`${actorLabel}は **${skillData.name}** を発動！ 自身の命を削った！`);
+        playEffect(actorSide, 'slash', '', '#ef4444');
+        actor.lastAction = actionName;
+        updateHpDisplay();
+
+        // 削ったタイミングでHPが0になったら、相手へ攻撃せずそのまま敗北（戦闘終了）
+        if (actor.hp <= 0) {
+          logMsg(`💀 ${actorLabel}は反動で力尽き、攻撃できなかった！`);
+          return;
+        }
+
+        if (target.avatar === '🥷' && Math.random() < 0.20) {
+          logMsg(`🥷 【神出鬼没】発動！ ${target.name || actorLabel} の攻撃を華麗に回避した！`);
+          playEffect(targetSide, 'guard');
+        } else if (target.isGuarding) {
+          logMsg(`...しかし相手は **まもって** いる！`);
           playEffect(targetSide, 'guard');
         } else {
-          const selfCost = Math.floor(actor.maxHp * 0.2);
-          actor.hp = Math.max(0, actor.hp - selfCost);
-          logMsg(`${actorLabel}は **${skillData.name}** を発動！ 自身の命を削った！`);
-          playEffect(actorSide, 'slash', '', '#ef4444');
-
           const damage = Math.max(1, selfCost);
           logMsg(`${actorLabel}の命をかけた一撃！ 防御無視ダメージを与えた！`);
           applyDamageWithArmor(target, damage);
@@ -2548,6 +2736,7 @@
           setTimeout(() => playEffect(targetSide, 'shake'), 100);
         }
         break;
+      }
 
       case 'attack':
       case 'first_attack':
@@ -2667,6 +2856,17 @@
   }
 
   function endTurn() {
+    // すでに勝敗がついている場合は、ターン終了時の呪いダメージ等を行わず即決着
+    if (player.hp <= 0 || enemy.hp <= 0) {
+      player.isGuarding = false;
+      enemy.isGuarding = false;
+      updateHpDisplay();
+      if (player.hp <= 0 && enemy.hp <= 0) finishBattle('draw');
+      else if (player.hp <= 0) finishBattle('lose');
+      else finishBattle('win');
+      return;
+    }
+
     [player, enemy].forEach(unit => {
       const unitLabel = unit === player ? playerName : enemy.name;
 
@@ -2707,27 +2907,96 @@
   }
 
   function finishBattle(result) {
+    if (!inBattle && (document.getElementById('screen-win').classList.contains('active') || document.getElementById('screen-lose').classList.contains('active') || document.getElementById('screen-draw').classList.contains('active'))) return;
     inBattle = false;
     stopBattleTimers();
+    setAllButtonsDisabled(true);
+    updateHpDisplay();
 
-    if (!isCpuBattle) {
-      if (result === 'win') pvpWins++;
-      else if (result === 'lose') pvpLosses++;
-      else if (result === 'draw') pvpDraws++;
-      saveData();
-    }
+    // HPバーの減少アニメーションと最後の演出を見せきってから決着画面へ遷移
+    setTimeout(() => {
+      const logHtml = document.getElementById('log').innerHTML;
 
-    if (result === 'win') {
-      document.getElementById('win-enemy-name').innerText = enemy.name;
-      showScreen('screen-win');
-    } else if (result === 'lose') {
-      document.getElementById('lose-enemy-name').innerText = enemy.name;
-      showScreen('screen-lose');
-    } else {
-      alert('引き分けです！');
-      resetBattleUI();
-      showScreen('screen-battle');
-    }
+      let keepLeagueButtons = false;
+      const wasLeagueBattle = isLeagueBattle;
+      if (isLeagueBattle) {
+        if (result === 'win') {
+          if (leagueStage < LEAGUE_BOSSES.length - 1) {
+            leagueStage++;
+            const healAmt = Math.floor(player.maxHp * 0.5);
+            leagueCurrentHp = Math.min(player.maxHp, player.hp + healAmt);
+            keepLeagueButtons = true;
+            saveData();
+            alert(`🎉 勝利！ 次の相手が待ち構えている！（進行: ${leagueStage}/5）\n💖 最大HPの50%（+${healAmt}）回復！`);
+          } else {
+            hallOfFameCount++;
+            leagueStage = 0;
+            leagueCurrentHp = null;
+            isLeagueBattle = false;
+            saveData();
+            alert(`👑 チャンピオン撃破！ 殿堂入り達成！（今月 ${hallOfFameCount}回目）\n次は ${hallOfFameCount + 1}周目（レベル2倍）に挑戦できます！`);
+          }
+        } else {
+          leagueStage = 0;
+          leagueCurrentHp = null;
+          isLeagueBattle = false;
+          saveData();
+        }
+      } else if (!isCpuBattle) {
+        if (result === 'win') pvpWins++;
+        else if (result === 'lose') pvpLosses++;
+        else if (result === 'draw') pvpDraws++;
+        saveData();
+      }
+
+      if (result === 'win') {
+        document.getElementById('win-enemy-name').innerText = enemy.name;
+        const winLogEl = document.getElementById('win-log-review');
+        if (winLogEl) {
+          winLogEl.innerHTML = logHtml;
+          winLogEl.scrollTop = winLogEl.scrollHeight;
+        }
+        const normalBtns = document.getElementById('win-normal-btns');
+        const leagueBtns = document.getElementById('win-league-btns');
+        if (normalBtns && leagueBtns) {
+          normalBtns.style.display = keepLeagueButtons ? 'none' : 'block';
+          leagueBtns.style.display = keepLeagueButtons ? 'block' : 'none';
+        }
+        showScreen('screen-win');
+      } else if (result === 'lose') {
+        document.getElementById('lose-enemy-name').innerText = enemy.name;
+        const loseSubMsg = document.getElementById('lose-sub-msg');
+        if (loseSubMsg) {
+          loseSubMsg.innerText = wasLeagueBattle
+            ? '💀 敗北のため、チャンピオンリーグは第1戦からやり直しになります。'
+            : 'トレーニングでステータスを強化して出直そう！';
+          loseSubMsg.style.color = wasLeagueBattle ? '#dc2626' : '#6b7280';
+          loseSubMsg.style.fontWeight = wasLeagueBattle ? 'bold' : 'normal';
+        }
+        const loseLogEl = document.getElementById('lose-log-review');
+        if (loseLogEl) {
+          loseLogEl.innerHTML = logHtml;
+          loseLogEl.scrollTop = loseLogEl.scrollHeight;
+        }
+        showScreen('screen-lose');
+      } else {
+        document.getElementById('draw-enemy-name').innerText = enemy.name;
+        const drawSubMsg = document.getElementById('draw-sub-msg');
+        if (drawSubMsg) {
+          drawSubMsg.innerText = wasLeagueBattle
+            ? '💀 引き分けのため、チャンピオンリーグは第1戦からやり直しになります。'
+            : 'あと一歩！ステータスや技を見直して再挑戦しよう！';
+          drawSubMsg.style.color = wasLeagueBattle ? '#dc2626' : '#6b7280';
+          drawSubMsg.style.fontWeight = wasLeagueBattle ? 'bold' : 'normal';
+        }
+        const drawLogEl = document.getElementById('draw-log-review');
+        if (drawLogEl) {
+          drawLogEl.innerHTML = logHtml;
+          drawLogEl.scrollTop = drawLogEl.scrollHeight;
+        }
+        showScreen('screen-draw');
+      }
+    }, 1000);
   }
 
   function surrender() {
